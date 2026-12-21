@@ -94,6 +94,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
                 + ", ингредиентов = " + ingredientItems.ids().size()
                 + ", рецептов семян = " + seedRecipes.seedCount()
                 + ", рецептов ингредиентов = " + seedRecipes.ingredientCount()
+                + ", рецептов из эссенций = " + seedRecipes.essenceCount()
                 + ", посаженных ферм = " + farmManager.size()
                 + ", кастомных пашен = " + farmlandManager.size()
                 + ", дроп инферия с мобов = " + (mobDropListener.isEnabled() ? "вкл" : "выкл"));
@@ -121,7 +122,8 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
     /** Пишет итог по рецептам семян в журнал и полный список рецептов в plugins/MysticalFarms/recipes.txt. */
     private void logSeedRecipes() {
         getLogger().info("Рецептов семян: " + seedRecipes.seedCount() + ", рецептов ингредиентов: "
-                + seedRecipes.ingredientCount() + " (шаблонов Bukkit: " + seedRecipes.templateCount() + ")");
+                + seedRecipes.ingredientCount() + ", рецептов из эссенций: "
+                + seedRecipes.essenceCount() + " (шаблонов Bukkit: " + seedRecipes.templateCount() + ")");
         try {
             Files.write(getDataFolder().toPath().resolve("recipes.txt"), seedRecipes.describe(), StandardCharsets.UTF_8);
         } catch (IOException ex) {

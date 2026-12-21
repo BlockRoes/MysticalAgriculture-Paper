@@ -53,9 +53,15 @@ public final class SeedRecipes implements Listener {
     /** Ингредиент рецепта: проверка предмета + материал для Bukkit-шаблона. */
     private record Ing(String spec, Predicate<ItemStack> test, RecipeChoice choice, String sig) { }
 
+    private enum Kind { SEED, INGREDIENT, ESSENCE }
+
     /** Рецепт: shaped (rows + keys) или shapeless (list). */
-    private record Def(String id, boolean seed, List<String> rows, Map<Character, Ing> keys, List<Ing> shapeless,
-                       Supplier<ItemStack> result, int amount, String resultName, String describe) { }
+    private record Def(String id, Kind kind, List<String> rows, Map<Character, Ing> keys, List<Ing> shapeless,
+                       Supplier<ItemStack> result, int amount, String resultName, String describe) {
+        boolean seed() {
+            return kind == Kind.SEED;
+        }
+    }
 
     /** Совпадение: рецепт и слоты сетки, которые расходуются. */
     private record Match(Def def, List<Integer> slots) { }
@@ -73,6 +79,7 @@ public final class SeedRecipes implements Listener {
     private final List<NamespacedKey> keys = new ArrayList<>();
     private int seedCount;
     private int ingredientCount;
+    private int essenceCount;
 
     public SeedRecipes(MysticalFarmsPlugin plugin, CropRegistry crops, SeedItem seedItem, EssenceItem essenceItem,
                        TierItems tierItems, IngredientItems ingredients) {
@@ -94,6 +101,10 @@ public final class SeedRecipes implements Listener {
         return ingredientCount;
     }
 
+    public int essenceCount() {
+        return essenceCount;
+    }
+
     public int templateCount() {
         return keys.size();
     }
@@ -108,12 +119,14 @@ public final class SeedRecipes implements Listener {
         recipes.clear();
         seedCount = 0;
         ingredientCount = 0;
+        essenceCount = 0;
         loadIngredientRecipes(config.getConfigurationSection("ingredient_recipes"));
         loadSoulJarRecipes(config.getConfigurationSection("soul_jars"));
         loadSeedRecipes(config.getConfigurationSection("seed_recipes"));
+        loadEssenceRecipes(config.getConfigurationSection("essence_recipes"));
         registerTemplates();
         for (IngredientItems.Def d : ingredients.all()) {
-            boolean craftable = recipes.stream().anyMatch(r -> !r.seed() && r.id().equals(d.id()));
+            boolean craftable = recipes.stream().anyMatch(r -> r.kind() == Kind.INGREDIENT && r.id().equals(d.id()));
             if (!craftable) {
                 log.warning("Ингредиент " + d.id() + " не имеет рецепта крафта (только /mf give).");
             }
@@ -151,7 +164,7 @@ public final class SeedRecipes implements Listener {
                 if (list == null || list.isEmpty() || list.size() > 9) {
                     continue;
                 }
-                def = new Def(resultId, false, null, null, list, () -> ingredients.create(out, 1), amount,
+                def = new Def(resultId, Kind.INGREDIENT, null, null, list, () -> ingredients.create(out, 1), amount,
                         out.displayName(), "shapeless " + specs(list));
             } else {
                 List<String> rows = c.getStringList("shape");
@@ -160,7 +173,7 @@ public final class SeedRecipes implements Listener {
                 if (map == null) {
                     continue;
                 }
-                def = new Def(resultId, false, rows, map, null, () -> ingredients.create(out, 1), amount,
+                def = new Def(resultId, Kind.INGREDIENT, rows, map, null, () -> ingredients.create(out, 1), amount,
                         out.displayName(), String.join("/", rows) + " " + keyDesc(map));
             }
             recipes.add(def);
@@ -192,7 +205,7 @@ public final class SeedRecipes implements Listener {
             map.put('J', jar);
             List<String> rows = List.of(" D ", "DJD", " D ");
             int amount = Math.max(1, Math.min(64, c.getInt("amount", 1)));
-            recipes.add(new Def(out.id(), false, rows, map, null, () -> ingredients.create(out, 1), amount,
+            recipes.add(new Def(out.id(), Kind.INGREDIENT, rows, map, null, () -> ingredients.create(out, 1), amount,
                     out.displayName(), String.join("/", rows) + " " + keyDesc(map)));
             ingredientCount++;
         }
@@ -232,7 +245,7 @@ public final class SeedRecipes implements Listener {
             map.put('E', essence);
             map.put('S', base);
             List<String> rows = List.of("MEM", "ESE", "MEM");
-            recipes.add(new Def(crop.seedKey(), true, rows, map, null, () -> seedItem.create(crop, 1), 1,
+            recipes.add(new Def(crop.seedKey(), Kind.SEED, rows, map, null, () -> seedItem.create(crop, 1), 1,
                     crop.seedName(), "MEM/ESE/MEM " + keyDesc(map)));
             seen.add(crop.id());
             seedCount++;
@@ -240,6 +253,83 @@ public final class SeedRecipes implements Listener {
         for (CropDefinition crop : crops.all()) {
             if (!seen.contains(crop.id())) {
                 log.warning("Культура " + crop.id() + " без рецепта семени (seed_recipes.crops).");
+            }
+        }
+    }
+
+    /** Рецепты крафта ванильных предметов и ресурсов из эссенций культур (раздел essence_recipes). */
+    private void loadEssenceRecipes(ConfigurationSection root) {
+        if (root == null) {
+            log.warning("В config.yml нет раздела essence_recipes — крафт предметов из эссенций не загружен.");
+            return;
+        }
+        Set<String> coveredEssences = new HashSet<>();
+        Set<String> seenPatterns = new HashSet<>();
+        for (String id : root.getKeys(false)) {
+            ConfigurationSection c = root.getConfigurationSection(id);
+            if (c == null) {
+                continue;
+            }
+            String where = "essence_recipes." + id;
+            String rawMat = c.getString("result", "").trim();
+            Material mat = Material.matchMaterial(rawMat);
+            if (mat == null || !mat.isItem() || mat.isAir()) {
+                log.warning(where + ": неизвестный ванильный результат «" + rawMat + "» — пропущен.");
+                continue;
+            }
+            int amount = Math.max(1, Math.min(mat.getMaxStackSize(), c.getInt("amount", 1)));
+            List<String> rows = c.getStringList("shape");
+            if (rows.isEmpty() || rows.size() > 3) {
+                log.warning(where + ": shape должен содержать 1..3 строки — пропущен.");
+                continue;
+            }
+            Map<Character, Ing> map;
+            String essenceId = c.getString("essence", "").trim().toLowerCase(Locale.ROOT);
+            if (!essenceId.isEmpty()) {
+                Ing ess = ing("mf:" + essenceId, where + ".essence");
+                if (ess == null) {
+                    continue;
+                }
+                map = new LinkedHashMap<>();
+                map.put('E', ess);
+                boolean validChars = true;
+                for (String row : rows) {
+                    if (row.length() > 3) {
+                        validChars = false;
+                        break;
+                    }
+                    for (char ch : row.toCharArray()) {
+                        if (ch != ' ' && ch != 'E') {
+                            validChars = false;
+                            break;
+                        }
+                    }
+                }
+                if (!validChars) {
+                    log.warning(where + ": при указании essence в shape допустимы только 'E' и пробел — пропущен.");
+                    continue;
+                }
+                String patternKey = essenceId + "|" + String.join("/", rows);
+                if (!seenPatterns.add(patternKey)) {
+                    log.warning(where + ": дублирующаяся форма рецепта для " + essenceId + " (" + String.join("/", rows) + ") — пропущен.");
+                    continue;
+                }
+                coveredEssences.add(essenceId);
+            } else {
+                map = shapedKeys(rows, c.getConfigurationSection("keys"), where);
+                if (map == null) {
+                    continue;
+                }
+            }
+            Material outMat = mat;
+            recipes.add(new Def(id.toLowerCase(Locale.ROOT), Kind.ESSENCE, rows, map, null,
+                    () -> new ItemStack(outMat, 1), amount, outMat.name(),
+                    String.join("/", rows) + " " + keyDesc(map)));
+            essenceCount++;
+        }
+        for (CropDefinition crop : crops.all()) {
+            if (!crop.id().equals(TierItems.INFERIUM_ESSENCE) && !coveredEssences.contains(crop.id())) {
+                log.warning("Эссенция " + crop.id() + " не имеет рецепта крафта предмета (essence_recipes).");
             }
         }
     }
@@ -392,7 +482,12 @@ public final class SeedRecipes implements Listener {
         int n = 0;
         for (Map.Entry<String, Def> e : unique.entrySet()) {
             Def d = e.getValue();
-            NamespacedKey key = new NamespacedKey(plugin, (d.seed() ? "seed_tpl_" : "ingredient_tpl_") + (n++));
+            String prefix = switch (d.kind()) {
+                case SEED -> "seed_tpl_";
+                case INGREDIENT -> "ingredient_tpl_";
+                case ESSENCE -> "essence_tpl_";
+            };
+            NamespacedKey key = new NamespacedKey(plugin, prefix + (n++));
             Recipe recipe;
             ItemStack icon = d.result().get();
             if (d.shapeless() != null) {
@@ -705,7 +800,12 @@ public final class SeedRecipes implements Listener {
     public List<String> describe() {
         List<String> out = new ArrayList<>();
         for (Def d : recipes) {
-            out.add((d.seed() ? "[семя] " : "[ингредиент] ") + d.id() + (d.amount() > 1 ? " ×" + d.amount() : "")
+            String tag = switch (d.kind()) {
+                case SEED -> "[семя] ";
+                case INGREDIENT -> "[ингредиент] ";
+                case ESSENCE -> "[эссенция] ";
+            };
+            out.add(tag + d.id() + (d.amount() > 1 ? " ×" + d.amount() : "")
                     + " ← " + d.describe());
         }
         return out;
