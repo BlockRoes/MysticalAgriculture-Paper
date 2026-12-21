@@ -1,0 +1,992 @@
+# MysticalFarms — конфигурация / configuration (UTF-8)
+# Ключи эссенций и семян совпадают 1-в-1 с ресурс-паком "lol":
+#   assets/minecraft/items/sugar.json       (эссенции, custom_model_data = ключ эссенции)
+#   assets/minecraft/items/wheat_seeds.json (семена,   custom_model_data = ключ семени)
+#   assets/minecraft/items/paper.json       (3D-модели стадий роста фермы, см. раздел models)
+
+settings:
+  # Как часто (в тиках сервера) запускается задача случайного роста. 20 тиков = 1 секунда.
+  growth_tick_interval: 100
+  # Как часто (в минутах) автосохранять farms.yml. 0 = только при выключении.
+  autosave_minutes: 5
+
+# 3D-модели фермы. Ферма — это ItemDisplay (предмет display_material со строковым
+# custom_model_data) + невидимый хитбокс Interaction над грядкой; блок над грядкой остаётся воздухом.
+# Ключи должны совпадать с "when" в lol/assets/minecraft/items/paper.json.
+models:
+  display_material: PAPER
+  # Незрелые стадии 0..4 (ресурсные культуры, crop_type: resource)
+  resource_stages:
+    0: crop_resource_0
+    1: crop_resource_1
+    2: crop_resource_2
+    3: crop_resource_3
+    4: crop_resource_4
+  # Незрелые стадии 0..4 (мобовые культуры, crop_type: mob)
+  mob_stages:
+    0: crop_mob_0
+    1: crop_mob_1
+    2: crop_mob_2
+    3: crop_mob_3
+    4: crop_mob_4
+  # Зрелая стадия 5: модель по flower_type культуры, цветок красится в color культуры
+  mature_flowers:
+    ingot: crop_mature_ingot
+    rock: crop_mature_rock
+    dust: crop_mature_dust
+    face: crop_mature_face
+    dye: "crop_mature_dye"
+    coral: "crop_mature_coral"
+  # Необязательно: числовой custom_model_data (floats[0]) дополнительно к строковому —
+  # для паков со старым range_dispatch. По умолчанию выключено (пак lol использует строки).
+  numeric_cmd:
+    enabled: false
+    values:
+      crop_resource_0: 1000
+      crop_resource_1: 1001
+      crop_resource_2: 1002
+      crop_resource_3: 1003
+      crop_resource_4: 1004
+      crop_mob_0: 1010
+      crop_mob_1: 1011
+      crop_mob_2: 1012
+      crop_mob_3: 1013
+      crop_mob_4: 1014
+      crop_mature_ingot: 1020
+      crop_mature_rock: 1021
+      crop_mature_dust: 1022
+      crop_mature_face: 1023
+
+# Поля каждой культуры:
+#   display_name   — русское название эссенции (item_name)
+#   seed_key       — ключ семени (custom_model_data семени)
+#   seed_name      — русское название семени (item_name)
+#   growth_stages  — число стадий роста (0..N-1, последняя = созрело), по умолчанию 6
+#   growth_chance  — шанс роста на одну задачу (0.0 .. 1.0)
+#   drop_amount    — сколько эссенций выпадает при сборе урожая
+#   crop_type      — resource (ресурсный куст) или mob (мобовый куст)
+#   flower_type    — цветок зрелой стадии: ingot, rock, dust или face
+#   color          — цвет цветка зрелой стадии "#RRGGBB" (обязательно в кавычках)
+#   min_farmland_tier — (необязательно) минимальный тир пашни из раздела farmlands; по умолчанию 0 = любая пашня
+#   required_farmland — (необязательно) ключ конкретной пашни из раздела farmlands (например supremium); по умолчанию любая
+crops:
+  copper_essence:
+    display_name: "Медная эссенция"
+    seed_key: "copper_seeds"
+    seed_name: "Медное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: ingot
+    color: "#E77C56"
+  iron_essence:
+    display_name: "Железная эссенция"
+    seed_key: "iron_seeds"
+    seed_name: "Железное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: ingot
+    color: "#C9C9C9"
+  gold_essence:
+    display_name: "Золотая эссенция"
+    seed_key: "gold_seeds"
+    seed_name: "Золотое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: ingot
+    color: "#F7D53C"
+  coal_essence:
+    display_name: "Угольная эссенция"
+    seed_key: "coal_seeds"
+    seed_name: "Угольное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#3A3A3A"
+  lapis_lazuli_essence:
+    display_name: "Лазуритовая эссенция"
+    seed_key: "lapis_lazuli_seeds"
+    seed_name: "Лазуритовое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#2A5FC7"
+  diamond_essence:
+    display_name: "Алмазная эссенция"
+    seed_key: "diamond_seeds"
+    seed_name: "Алмазное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#4FE3D6"
+  emerald_essence:
+    display_name: "Изумрудная эссенция"
+    seed_key: "emerald_seeds"
+    seed_name: "Изумрудное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#2FD15B"
+  obsidian_essence:
+    display_name: "Обсидиановая эссенция"
+    seed_key: "obsidian_seeds"
+    seed_name: "Обсидиановое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#3B2A57"
+  dirt_essence:
+    display_name: "Земляная эссенция"
+    seed_key: "dirt_seeds"
+    seed_name: "Земляное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#8B5A2B"
+  stone_essence:
+    display_name: "Каменная эссенция"
+    seed_key: "stone_seeds"
+    seed_name: "Каменное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#8F8F8F"
+  quartz_essence:
+    display_name: "Кварцевая эссенция"
+    seed_key: "quartz_seeds"
+    seed_name: "Кварцевое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#EDE6DA"
+  redstone_essence:
+    display_name: "Редстоуновая эссенция"
+    seed_key: "redstone_seeds"
+    seed_name: "Редстоуновое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#D61E1E"
+  wood_essence:
+    display_name: "Деревянная эссенция"
+    seed_key: "wood_seeds"
+    seed_name: "Деревянное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#A07D4B"
+  netherite_essence:
+    display_name: "Незеритовая эссенция"
+    seed_key: "netherite_seeds"
+    seed_name: "Незеритовое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: ingot
+    color: "#4D3F40"
+  inferium_essence:
+    display_name: "Инфериум эссенция"
+    seed_key: "inferium_seeds"
+    seed_name: "Инфериум семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#748E00"
+  ice_essence:
+    display_name: "Ледяная эссенция"
+    seed_key: "ice_seeds"
+    seed_name: "Ледяное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#9CC8FF"
+  amethyst_essence:
+    display_name: "Аметистовая эссенция"
+    seed_key: "amethyst_seeds"
+    seed_name: "Аметистовое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#9A5CC6"
+  end_essence:
+    display_name: "Эссенция Энда"
+    seed_key: "end_seeds"
+    seed_name: "Семя Энда"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#E3E8A6"
+  glowstone_essence:
+    display_name: "Эссенция светокамня"
+    seed_key: "glowstone_seeds"
+    seed_name: "Семя светокамня"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#FFC94D"
+  basalt_essence:
+    display_name: "Базальтовая эссенция"
+    seed_key: "basalt_seeds"
+    seed_name: "Базальтовое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#55555C"
+  blaze_essence:
+    display_name: "Пылающая эссенция"
+    seed_key: "blaze_seeds"
+    seed_name: "Пылающее семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#FFA21F"
+  chicken_essence:
+    display_name: "Куриная эссенция"
+    seed_key: "chicken_seeds"
+    seed_name: "Куриное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#EDEDED"
+  coral_essence:
+    display_name: "Коралловая эссенция"
+    seed_key: "coral_seeds"
+    seed_name: "Коралловое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: coral
+    color: "#F05BA0"
+  cow_essence:
+    display_name: "Коровья эссенция"
+    seed_key: "cow_seeds"
+    seed_name: "Коровье семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#5E4A33"
+  creeper_essence:
+    display_name: "Эссенция крипера"
+    seed_key: "creeper_seeds"
+    seed_name: "Семя крипера"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#4CB84C"
+  dipslate_essence:
+    display_name: "Эссенция глубинного сланца"
+    seed_key: "deepslate_seeds"
+    seed_name: "Семя глубинного сланца"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#4D4D52"
+  enderman_essence:
+    display_name: "Эссенция эндермена"
+    seed_key: "enderman_seeds"
+    seed_name: "Семя эндермена"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#2E9C7F"
+  experience_essence:
+    display_name: "Эссенция опыта"
+    seed_key: "experience_seeds"
+    seed_name: "Семя опыта"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#BEF33F"
+  fire_essence:
+    display_name: "Огненная эссенция"
+    seed_key: "fire_seeds"
+    seed_name: "Огненное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#FF6A00"
+  fish_essence:
+    display_name: "Рыбная эссенция"
+    seed_key: "fish_seeds"
+    seed_name: "Рыбное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#D69E52"
+  ghast_essence:
+    display_name: "Эссенция гаста"
+    seed_key: "ghast_seeds"
+    seed_name: "Семя гаста"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#F2F2F2"
+  honey_essence:
+    display_name: "Медовая эссенция"
+    seed_key: "honey_seeds"
+    seed_name: "Медовое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#F3B12B"
+  dye_essence:
+    display_name: "Эссенция красителя"
+    seed_key: "dye_seeds"
+    seed_name: "Семя красителя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dye
+    color: "#E34BCF"
+  nature_essence:
+    display_name: "Природная эссенция"
+    seed_key: "nature_seeds"
+    seed_name: "Природное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#3FA33F"
+  nether_essence:
+    display_name: "Эссенция Незера"
+    seed_key: "nether_seeds"
+    seed_name: "Семя Незера"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#7A2B2B"
+  water_essence:
+    display_name: "Водяная эссенция"
+    seed_key: "water_seeds"
+    seed_name: "Водяное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: dust
+    color: "#3F76E4"
+  prismarine_essence:
+    display_name: "Призмариновая эссенция"
+    seed_key: "prismarine_seeds"
+    seed_name: "Призмариновое семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#5CA8A1"
+  sculk_essence:
+    display_name: "Эссенция скалка"
+    seed_key: "sculk_seeds"
+    seed_name: "Семя скалка"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: resource
+    flower_type: rock
+    color: "#0D5D66"
+  skeleton_essence:
+    display_name: "Эссенция скелета"
+    seed_key: "skeleton_seeds"
+    seed_name: "Семя скелета"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#C7C7C7"
+  wither_skeleton_essence:
+    display_name: "Эссенция визер-скелета"
+    seed_key: "wither_skeleton_seeds"
+    seed_name: "Семя визер-скелета"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#2B2B2B"
+  spider_essence:
+    display_name: "Эссенция паука"
+    seed_key: "spider_seeds"
+    seed_name: "Семя паука"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#4A3E35"
+  zombie_essence:
+    display_name: "Эссенция зомби"
+    seed_key: "zombie_seeds"
+    seed_name: "Семя зомби"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#4F7A36"
+  slime_essence:
+    display_name: "Эссенция слизи"
+    seed_key: "slime_seeds"
+    seed_name: "Семя слизи"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#7CC86A"
+  squid_essence:
+    display_name: "Эссенция спрута"
+    seed_key: "squid_seeds"
+    seed_name: "Семя спрута"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#2E4A63"
+  phantom_essence:
+    display_name: "Эссенция фантома"
+    seed_key: "phantom_seeds"
+    seed_name: "Семя фантома"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#6A7BBF"
+  pig_essence:
+    display_name: "Свиная эссенция"
+    seed_key: "pig_seeds"
+    seed_name: "Свиное семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#F2A6A6"
+  sheep_essence:
+    display_name: "Овечья эссенция"
+    seed_key: "sheep_seeds"
+    seed_name: "Овечье семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#EDEDED"
+  rabbit_essence:
+    display_name: "Кроличья эссенция"
+    seed_key: "rabbit_seeds"
+    seed_name: "Кроличье семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#B88F5C"
+  turtle_essence:
+    display_name: "Черепашья эссенция"
+    seed_key: "turtle_seeds"
+    seed_name: "Черепашье семя"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#3FA35A"
+  armadillo_essence:
+    display_name: "Эссенция броненосца"
+    seed_key: "armadillo_seeds"
+    seed_name: "Семя броненосца"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#A8625B"
+  breeze_essence:
+    display_name: "Эссенция вихря"
+    seed_key: "breeze_seeds"
+    seed_name: "Семя вихря"
+    growth_stages: 6
+    growth_chance: 0.15
+    drop_amount: 1
+    crop_type: mob
+    flower_type: face
+    color: "#A6A6E8"
+
+# ===========================================================================================
+# Кастомные пашни (ЧЕРНОВИК модификаторов — обсуждаются с Блоком, цифры можно менять).
+# Пашня — ванильная FARMLAND (влажность 7) + ItemDisplay с моделью model_key + Interaction-хитбокс.
+# Выдать предмет: /mf give farmland <ключ> [игрок]. Обычная ванильная пашня работает как встроенная пашня по умолчанию
+# (тир 1, рост ×1.0, урожай ×1.0, без вторичного семени) и в этом разделе не описывается.
+#
+# Поля каждой пашни:
+#   display_name             — русское название предмета пашни
+#   tier                     — тир (1 — inferium, 2..5 — prudentium, tercium, imperium, supremium);
+#                              культура с min_farmland_tier выше тира пашни на ней не растёт
+#   model_key                — строковый custom_model_data (ключ "when" в lol/assets/minecraft/items/paper.json)
+#   color                    — (необязательно) цвет-тинт "#RRGGBB", если несколько пашен делят одну модель
+#   growth_speed_multiplier  — множитель шанса роста культуры (0.0 = рост стоит)
+#   yield_multiplier         — множитель урожая: эссенций при сборе = drop_amount культуры × это число
+#                              (у всех 51 культур drop_amount = 1, поэтому 1.0 / 2.0 / 3.0 / 4.0 = 1 / 2 / 3 / 4 эссенции)
+#   secondary_seed_chance    — шанс (0.0 .. 1.0) получить при сборе ещё одно семя этой же культуры
+#   allow_planting           — можно ли сажать на пашню (false — ничего не вырастет)
+#   allowed_crops            — какие культуры допустимы: ["*"] — все, либо ключи ["copper", "iron_essence", "gold_seeds"]
+#
+# Текстуры: в MysticalSeed отдельных текстур пашни нет. Кандидаты для моделей farmland_*:
+#   inferium → block/inferium_block.png, prudentium → block/prudentium_block.png,
+#   tercium → block/tertium_block.png (в файлах MysticalSeed — «tertium»),
+#   imperium → block/imperium_block.png, supremium → block/supremium_block.png
+#   (+ *_growth_accelerator.png и *_ingot_block.png / *_gemstone_block.png тех же тиров).
+#   Текстуры пашен пака lol (farmland_<ключ>_top / _side) — тонированные ванильные земля и пашня в цвет тира.
+# ===========================================================================================
+farmlands:
+  # Inferium — 1 эссенция за сбор (yield 1.0), первый (низший) тир кастомных пашен
+  inferium:
+    display_name: "Инфириумная пашня"
+    tier: 1
+    model_key: "farmland_inferium"
+    growth_speed_multiplier: 1.1
+    yield_multiplier: 1.0
+    secondary_seed_chance: 0.05
+    allow_planting: true
+    allowed_crops: ["*"]
+  # Prudentium — 1 эссенция за сбор (yield 1.0)
+  prudentium:
+    display_name: "Пашня Prudentium"
+    tier: 2
+    model_key: "farmland_prudentium"
+    growth_speed_multiplier: 1.25
+    yield_multiplier: 1.0
+    secondary_seed_chance: 0.10
+    allow_planting: true
+    allowed_crops: ["*"]
+  # Tercium — 2 эссенции за сбор (yield 2.0)
+  tercium:
+    display_name: "Пашня Tercium"
+    tier: 3
+    model_key: "farmland_tercium"
+    growth_speed_multiplier: 1.5
+    yield_multiplier: 2.0
+    secondary_seed_chance: 0.15
+    allow_planting: true
+    allowed_crops: ["*"]
+  # Imperium — 3 эссенции за сбор (yield 3.0)
+  imperium:
+    display_name: "Пашня Imperium"
+    tier: 4
+    model_key: "farmland_imperium"
+    growth_speed_multiplier: 1.75
+    yield_multiplier: 3.0
+    secondary_seed_chance: 0.20
+    allow_planting: true
+    allowed_crops: ["*"]
+  # Supremium — 4 эссенции за сбор (yield 4.0)
+  supremium:
+    display_name: "Пашня Supremium"
+    tier: 5
+    model_key: "farmland_supremium"
+    growth_speed_multiplier: 2.0
+    yield_multiplier: 4.0
+    secondary_seed_chance: 0.25
+    allow_planting: true
+    allowed_crops: ["*"]
+
+# Тировые эссенции и Камень инфузии (предметы SUGAR, строковый custom_model_data = <id>_essence / infusion_stone,
+# модели в lol/assets/minecraft/items/sugar.json). Inferium — обычная культура из раздела crops (inferium_essence).
+# Крафт (крест: слоты сетки 1,3,5,7; центр — слот 4):
+#   Prudentium  = 4 × Inferium (центр пуст или Камень инфузии)
+#   Камень инфузии = 4 × Prudentium + алмаз в центре (многоразовый, при крафте не расходуется)
+#   Tercium     = 4 × Prudentium + Камень инфузии в центре
+#   Imperium    = 4 × Tercium    + Камень инфузии в центре
+#   Supremium   = 4 × Imperium   + Камень инфузии в центре
+# ПКМ любой эссенцией тира (inferium…supremium) по пашне превращает её в пашню этого тира (тратится 1 эссенция).
+tier_items:
+  prudentium:
+    display_name: "Эссенция прудентиума"
+    color: "#46BE3C"
+  tercium:
+    display_name: "Эссенция терциума"
+    color: "#FA9628"
+  imperium:
+    display_name: "Эссенция империума"
+    color: "#32AAF0"
+  supremium:
+    display_name: "Эссенция супремиума"
+    color: "#F03C32"
+  infusion_stone:
+    display_name: "Камень инфузии"
+    color: "#C850FF"
+
+# ===========================================================================================
+# Рецепты семян (как в Mystical Agriculture 1.21, рецепт "seeds_vanilla" для верстака 3×3):
+#
+#     M E M     M — материал культуры (seed_recipes.crops.<культура>.material)
+#     E S E     E — эссенция тира культуры: 1 inferium_essence, 2 prudentium, 3 tercium, 4 imperium, 5 supremium
+#     M E M     S — основа семян: процветания (crop_type: resource) или сулиума (crop_type: mob)
+#
+# Тиры и материалы — из BlakeBr0/MysticalAgriculture (lib/ModCrops.java, ветка 1.21). Стихийные культуры
+# (water, fire; тир ELEMENTAL) используют inferium, как в оригинале. Отличия от мода (в Paper нет этих предметов):
+#   wood — любое бревно (#logs, как тег minecraft:logs в моде); basalt — ванильный базальт (в моде тег chisel:basalt);
+#   мобовые культуры — наполненный «Сосуд душ» моба (в моде soul_jar с душами); experience — «Капсула опыта».
+# Форматы ингредиента: MATERIAL (ванильный предмет без тегов MysticalFarms), #tag (тег предметов),
+#   mf:<id> (ингредиент / эссенция культуры / тировая эссенция), tier:N (эссенция тира N).
+# Предметы MysticalFarms проверяются по PDC: обычный сахар или семена пшеницы никогда их не заменят.
+# ===========================================================================================
+
+# Предметы-ингредиенты: SUGAR + строковый custom_model_data = model_key (по умолчанию = ключ), модели в sugar.json пака lol.
+ingredient_items:
+  prosperity_shard:
+    display_name: "Осколок процветания"
+    color: "#9CE6E6"
+    lore:
+      - "Крафт (без руды в Paper): кварц + осколок аметиста + светокаменная пыль → 2 шт."
+  prosperity_seed_base:
+    display_name: "Основа семян процветания"
+    color: "#B4F0F0"
+    lore:
+      - "Основа семян ресурсных культур (центр рецепта семени)"
+      - "Крафт: 4 × осколок процветания крестом + семена пшеницы в центре"
+  soulium_dust:
+    display_name: "Пыль сулиума"
+    color: "#A0785A"
+    lore:
+      - "Крафт (без руды в Paper): песок душ + почва душ + Инфериум эссенция → 2 шт."
+  soulium_seed_base:
+    display_name: "Основа семян сулиума"
+    color: "#C8966E"
+    lore:
+      - "Основа семян мобовых культур (центр рецепта семени)"
+      - "Крафт: основа семян процветания + 2 × пыль сулиума"
+  water_agglomeratio:
+    display_name: "Агломератио воды"
+    color: "#4D7EDA"
+    lore:
+      - "Крафт 2×2: ведро воды, гравий, земля, глина (ведро возвращается)"
+  fire_agglomeratio:
+    display_name: "Агломератио огня"
+    color: "#DA4D4D"
+    lore:
+      - "Крафт 2×2: ведро лавы, гравий, земля, глина (ведро возвращается)"
+  nature_agglomeratio:
+    display_name: "Агломератио природы"
+    color: "#54DA4D"
+    lore:
+      - "Крафт 2×2: тыква, картофель, кактус, сахарный тростник"
+  dye_agglomeratio:
+    display_name: "Агломератио красителей"
+    color: "#E34BCF"
+    lore:
+      - "Крафт 2×2: бирюзовый, оранжевый, розовый и лаймовый красители"
+  nether_agglomeratio:
+    display_name: "Агломератио Незера"
+    color: "#B03A3A"
+    lore:
+      - "Крафт 2×2: незерак, песок душ, незерские кирпичи, незерский нарост"
+  coral_agglomeratio:
+    display_name: "Агломератио кораллов"
+    color: "#F05BA0"
+    lore:
+      - "Крафт 2×2: блоки мозгового, трубчатого, огненного и рогового кораллов"
+  honey_agglomeratio:
+    display_name: "Агломератио мёда"
+    color: "#F3B12B"
+    lore:
+      - "Крафт 2×2: 2 × бутылочка мёда + 2 × соты (бутылочки возвращаются)"
+  prismarine_agglomeratio:
+    display_name: "Агломератио призмарина"
+    color: "#5CA8A1"
+    lore:
+      - "Крафт 2×2: 2 × призмариновый кристалл + 2 × осколок призмарина"
+  end_agglomeratio:
+    display_name: "Агломератио Энда"
+    color: "#E3E8A6"
+    lore:
+      - "Крафт 2×2: 2 × эндерняк, плод хоруса, пурпурный блок"
+  soul_jar:
+    display_name: "Сосуд душ"
+    color: "#B18CFF"
+    lore:
+      - "Пустой. Крафт: пыль сулиума сверху + 3 стекла (как бутылка)"
+      - "Наполнение: 4 дропа моба крестом вокруг сосуда"
+  experience_capsule:
+    display_name: "Капсула опыта"
+    color: "#BEF33F"
+    lore:
+      - "Заполнена опытом"
+      - "Крафт: 6 × пузырёк опыта + 2 × пыль сулиума + стекло в центре"
+
+# Наполненные сосуды душ (ключ предмета soul_jar_<моб>, общая модель soul_jar_filled; души красятся в color).
+# Крафт: 4 × drop крестом вокруг пустого Сосуда душ → amount шт. (у визер-скелета 4 — черепа редкие).
+soul_jars:
+  pig:
+    display_name: "Сосуд душ: свинья"
+    mob_name: "Свинья"
+    color: "#F2A6A6"
+    drop: PORKCHOP
+  chicken:
+    display_name: "Сосуд душ: курица"
+    mob_name: "Курица"
+    color: "#EDEDED"
+    drop: CHICKEN
+  cow:
+    display_name: "Сосуд душ: корова"
+    mob_name: "Корова"
+    color: "#5E4A33"
+    drop: BEEF
+  sheep:
+    display_name: "Сосуд душ: овца"
+    mob_name: "Овца"
+    color: "#EDEDED"
+    drop: MUTTON
+  squid:
+    display_name: "Сосуд душ: спрут"
+    mob_name: "Спрут"
+    color: "#2E4A63"
+    drop: INK_SAC
+  fish:
+    display_name: "Сосуд душ: рыба"
+    mob_name: "Рыба"
+    color: "#D69E52"
+    drop: COD
+  slime:
+    display_name: "Сосуд душ: слизень"
+    mob_name: "Слизень"
+    color: "#7CC86A"
+    drop: SLIME_BALL
+  turtle:
+    display_name: "Сосуд душ: черепаха"
+    mob_name: "Черепаха"
+    color: "#3FA35A"
+    drop: TURTLE_SCUTE
+  armadillo:
+    display_name: "Сосуд душ: броненосец"
+    mob_name: "Броненосец"
+    color: "#A8625B"
+    drop: ARMADILLO_SCUTE
+  zombie:
+    display_name: "Сосуд душ: зомби"
+    mob_name: "Зомби"
+    color: "#4F7A36"
+    drop: ROTTEN_FLESH
+  skeleton:
+    display_name: "Сосуд душ: скелет"
+    mob_name: "Скелет"
+    color: "#C7C7C7"
+    drop: BONE
+  creeper:
+    display_name: "Сосуд душ: крипер"
+    mob_name: "Крипер"
+    color: "#4CB84C"
+    drop: GUNPOWDER
+  spider:
+    display_name: "Сосуд душ: паук"
+    mob_name: "Паук"
+    color: "#4A3E35"
+    drop: STRING
+  phantom:
+    display_name: "Сосуд душ: фантом"
+    mob_name: "Фантом"
+    color: "#6A7BBF"
+    drop: PHANTOM_MEMBRANE
+  rabbit:
+    display_name: "Сосуд душ: кролик"
+    mob_name: "Кролик"
+    color: "#B88F5C"
+    drop: RABBIT_HIDE
+  breeze:
+    display_name: "Сосуд душ: вихрь"
+    mob_name: "Вихрь"
+    color: "#A6A6E8"
+    drop: BREEZE_ROD
+  blaze:
+    display_name: "Сосуд душ: ифрит"
+    mob_name: "Ифрит"
+    color: "#FFA21F"
+    drop: BLAZE_ROD
+  ghast:
+    display_name: "Сосуд душ: гаст"
+    mob_name: "Гаст"
+    color: "#F2F2F2"
+    drop: GHAST_TEAR
+  enderman:
+    display_name: "Сосуд душ: эндермен"
+    mob_name: "Эндермен"
+    color: "#2E9C7F"
+    drop: ENDER_PEARL
+  wither_skeleton:
+    display_name: "Сосуд душ: визер-скелет"
+    mob_name: "Визер-скелет"
+    color: "#2B2B2B"
+    drop: WITHER_SKELETON_SKULL
+    amount: 4
+
+# Рецепты ингредиентов: shape (1..3 строки) + keys, либо shapeless (список). amount — сколько штук получается.
+ingredient_recipes:
+  prosperity_shard:          # адаптация: в Paper нет руды процветания
+    amount: 2
+    shapeless: [QUARTZ, AMETHYST_SHARD, GLOWSTONE_DUST]
+  prosperity_seed_base:      # как в моде
+    shape: [" S ", "SWS", " S "]
+    keys: {S: "mf:prosperity_shard", W: WHEAT_SEEDS}
+  soulium_dust:              # адаптация: в Paper нет руды сулиума (soulstone)
+    amount: 2
+    shapeless: [SOUL_SAND, SOUL_SOIL, "mf:inferium_essence"]
+  soulium_seed_base:         # как в моде
+    shapeless: ["mf:prosperity_seed_base", "mf:soulium_dust", "mf:soulium_dust"]
+  water_agglomeratio:        # как в моде
+    shape: ["WG", "DC"]
+    keys: {W: WATER_BUCKET, G: GRAVEL, D: DIRT, C: CLAY_BALL}
+  fire_agglomeratio:         # как в моде
+    shape: ["LG", "DC"]
+    keys: {L: LAVA_BUCKET, G: GRAVEL, D: DIRT, C: CLAY_BALL}
+  nature_agglomeratio:       # как в моде
+    shape: ["PO", "CS"]
+    keys: {P: PUMPKIN, O: POTATO, C: CACTUS, S: SUGAR_CANE}
+  dye_agglomeratio:          # как в моде
+    shape: ["CO", "PL"]
+    keys: {C: CYAN_DYE, O: ORANGE_DYE, P: PINK_DYE, L: LIME_DYE}
+  nether_agglomeratio:       # как в моде
+    shape: ["NS", "BW"]
+    keys: {N: NETHERRACK, S: SOUL_SAND, B: NETHER_BRICKS, W: NETHER_WART}
+  coral_agglomeratio:        # как в моде
+    shape: ["CO", "PL"]
+    keys: {C: BRAIN_CORAL_BLOCK, O: TUBE_CORAL_BLOCK, P: FIRE_CORAL_BLOCK, L: HORN_CORAL_BLOCK}
+  honey_agglomeratio:        # как в моде
+    shape: ["BC", "CB"]
+    keys: {B: HONEY_BOTTLE, C: HONEYCOMB}
+  prismarine_agglomeratio:   # как в моде
+    shape: ["CS", "SC"]
+    keys: {C: PRISMARINE_CRYSTALS, S: PRISMARINE_SHARD}
+  end_agglomeratio:          # как в моде
+    shape: ["SC", "PS"]
+    keys: {S: END_STONE, C: CHORUS_FRUIT, P: PURPUR_BLOCK}
+  soul_jar:                  # адаптация: в моде слиток сулиума + стекло душ
+    shape: [" S ", "G G", " G "]
+    keys: {S: "mf:soulium_dust", G: GLASS}
+  experience_capsule:        # адаптация: в моде капсула наполняется сферами опыта
+    shape: ["BSB", "BGB", "BSB"]
+    keys: {B: EXPERIENCE_BOTTLE, S: "mf:soulium_dust", G: GLASS}
+
+seed_recipes:
+  resource_seed_base: "mf:prosperity_seed_base"
+  mob_seed_base: "mf:soulium_seed_base"
+  crops:
+    copper_essence: {tier: 3, material: "COPPER_INGOT"}
+    iron_essence: {tier: 3, material: "IRON_INGOT"}
+    gold_essence: {tier: 4, material: "GOLD_INGOT"}
+    coal_essence: {tier: 2, material: "COAL"}
+    lapis_lazuli_essence: {tier: 4, material: "LAPIS_LAZULI"}
+    diamond_essence: {tier: 5, material: "DIAMOND"}
+    emerald_essence: {tier: 5, material: "EMERALD"}
+    obsidian_essence: {tier: 3, material: "OBSIDIAN"}
+    dirt_essence: {tier: 1, material: "DIRT"}
+    stone_essence: {tier: 1, material: "STONE"}
+    quartz_essence: {tier: 3, material: "QUARTZ"}
+    redstone_essence: {tier: 3, material: "REDSTONE"}
+    wood_essence: {tier: 1, material: "#logs"}
+    netherite_essence: {tier: 5, material: "NETHERITE_INGOT"}
+    inferium_essence: {tier: 1, material: "mf:inferium_essence"}
+    ice_essence: {tier: 1, material: "ICE"}
+    amethyst_essence: {tier: 2, material: "AMETHYST_SHARD"}
+    end_essence: {tier: 4, material: "mf:end_agglomeratio"}
+    glowstone_essence: {tier: 3, material: "GLOWSTONE_DUST"}
+    basalt_essence: {tier: 2, material: "BASALT"}
+    blaze_essence: {tier: 4, material: "mf:soul_jar_blaze"}
+    chicken_essence: {tier: 2, material: "mf:soul_jar_chicken"}
+    coral_essence: {tier: 2, material: "mf:coral_agglomeratio"}
+    cow_essence: {tier: 2, material: "mf:soul_jar_cow"}
+    creeper_essence: {tier: 3, material: "mf:soul_jar_creeper"}
+    dipslate_essence: {tier: 1, material: "DEEPSLATE"}
+    enderman_essence: {tier: 4, material: "mf:soul_jar_enderman"}
+    experience_essence: {tier: 4, material: "mf:experience_capsule"}
+    fire_essence: {tier: 1, material: "mf:fire_agglomeratio"}
+    fish_essence: {tier: 2, material: "mf:soul_jar_fish"}
+    ghast_essence: {tier: 4, material: "mf:soul_jar_ghast"}
+    honey_essence: {tier: 2, material: "mf:honey_agglomeratio"}
+    dye_essence: {tier: 2, material: "mf:dye_agglomeratio"}
+    nature_essence: {tier: 2, material: "mf:nature_agglomeratio"}
+    nether_essence: {tier: 2, material: "mf:nether_agglomeratio"}
+    water_essence: {tier: 1, material: "mf:water_agglomeratio"}
+    prismarine_essence: {tier: 3, material: "mf:prismarine_agglomeratio"}
+    sculk_essence: {tier: 3, material: "SCULK"}
+    skeleton_essence: {tier: 3, material: "mf:soul_jar_skeleton"}
+    wither_skeleton_essence: {tier: 5, material: "mf:soul_jar_wither_skeleton"}
+    spider_essence: {tier: 3, material: "mf:soul_jar_spider"}
+    zombie_essence: {tier: 3, material: "mf:soul_jar_zombie"}
+    slime_essence: {tier: 2, material: "mf:soul_jar_slime"}
+    squid_essence: {tier: 2, material: "mf:soul_jar_squid"}
+    phantom_essence: {tier: 3, material: "mf:soul_jar_phantom"}
+    pig_essence: {tier: 2, material: "mf:soul_jar_pig"}
+    sheep_essence: {tier: 2, material: "mf:soul_jar_sheep"}
+    rabbit_essence: {tier: 3, material: "mf:soul_jar_rabbit"}
+    turtle_essence: {tier: 2, material: "mf:soul_jar_turtle"}
+    armadillo_essence: {tier: 2, material: "mf:soul_jar_armadillo"}
+    breeze_essence: {tier: 4, material: "mf:soul_jar_breeze"}

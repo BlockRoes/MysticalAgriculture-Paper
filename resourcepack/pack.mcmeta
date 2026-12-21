@@ -1,0 +1,10 @@
+{
+	"pack": {
+		"pack_format": 15,
+		"description": "Made by §a§bBlockRoes \n§6V0.8 §aⒸ§r§2§l",
+		"supported_formats": {
+			"min_inclusive": 1,
+			"max_inclusive": 99
+		}
+	}
+}

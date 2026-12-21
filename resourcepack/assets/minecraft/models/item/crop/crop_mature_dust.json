@@ -1,0 +1,205 @@
+{
+    "ambientocclusion":  false,
+    "textures":  {
+                     "particle":  "minecraft:block/crop/mystical_resource_crop_7",
+                     "cross":  "minecraft:block/crop/mystical_resource_crop_7",
+                     "flower":  "minecraft:block/crop/flower_dust"
+                 },
+    "elements":  [
+                     {
+                         "from":  [
+                                      0.8,
+                                      0,
+                                      8
+                                  ],
+                         "to":  [
+                                    15.2,
+                                    16,
+                                    8
+                                ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "y",
+                                          "angle":  45,
+                                          "rescale":  true
+                                      },
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#cross"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#cross"
+                                                 }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      0.8,
+                                      0,
+                                      8
+                                  ],
+                         "to":  [
+                                    15.2,
+                                    16,
+                                    8
+                                ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "y",
+                                          "angle":  -45,
+                                          "rescale":  true
+                                      },
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#cross"
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#cross"
+                                                 }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      0.8,
+                                      0,
+                                      7.98
+                                  ],
+                         "to":  [
+                                    15.2,
+                                    16,
+                                    8.02
+                                ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "y",
+                                          "angle":  45,
+                                          "rescale":  true
+                                      },
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#flower",
+                                                     "tintindex":  0
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#flower",
+                                                     "tintindex":  0
+                                                 }
+                                   }
+                     },
+                     {
+                         "from":  [
+                                      0.8,
+                                      0,
+                                      7.98
+                                  ],
+                         "to":  [
+                                    15.2,
+                                    16,
+                                    8.02
+                                ],
+                         "rotation":  {
+                                          "origin":  [
+                                                         8,
+                                                         8,
+                                                         8
+                                                     ],
+                                          "axis":  "y",
+                                          "angle":  -45,
+                                          "rescale":  true
+                                      },
+                         "shade":  false,
+                         "faces":  {
+                                       "north":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#flower",
+                                                     "tintindex":  0
+                                                 },
+                                       "south":  {
+                                                     "uv":  [
+                                                                0,
+                                                                0,
+                                                                16,
+                                                                16
+                                                            ],
+                                                     "texture":  "#flower",
+                                                     "tintindex":  0
+                                                 }
+                                   }
+                     }
+                 ],
+    "display":  {
+                    "fixed":  {
+                                  "rotation":  [
+                                                   0,
+                                                   0,
+                                                   0
+                                               ],
+                                  "translation":  [
+                                                      0,
+                                                      -1.2,
+                                                      0
+                                                  ],
+                                  "scale":  [
+                                                0.85,
+                                                0.85,
+                                                0.85
+                                            ]
+                              }
+                }
+}

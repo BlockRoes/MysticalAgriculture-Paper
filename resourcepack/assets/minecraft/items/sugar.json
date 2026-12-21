@@ -1,0 +1,595 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/sugar"
+    },
+    "cases": [
+      {
+        "when": "copper_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/copper_essence"
+        },
+        "item_name": "Медная эссенция"
+      },
+      {
+        "when": "iron_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/iron_essence"
+        },
+        "item_name": "Железная эссенция"
+      },
+      {
+        "when": "gold_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/gold_essence"
+        },
+        "item_name": "Золотая эссенция"
+      },
+      {
+        "when": "coal_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/coal_essence"
+        },
+        "item_name": "Угольная эссенция"
+      },
+      {
+        "when": "lapis_lazuli_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/lapis_lazuli_essence"
+        },
+        "item_name": "Лазуритовая эссенция"
+      },
+      {
+        "when": "diamond_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/diamond_essence"
+        },
+        "item_name": "Алмазная эссенция"
+      },
+      {
+        "when": "emerald_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/emerald_essence"
+        },
+        "item_name": "Изумрудная эссенция"
+      },
+      {
+        "when": "obsidian_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/obsidian_essence"
+        },
+        "item_name": "Обсидиановая эссенция"
+      },
+      {
+        "when": "dirt_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/dirt_essence"
+        },
+        "item_name": "Земляная эссенция"
+      },
+      {
+        "when": "stone_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/stone_essence"
+        },
+        "item_name": "Каменная эссенция"
+      },
+      {
+        "when": "quartz_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/quartz_essence"
+        },
+        "item_name": "Кварцевая эссенция"
+      },
+      {
+        "when": "redstone_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/redstone_essence"
+        },
+        "item_name": "Редстоуновая эссенция"
+      },
+      {
+        "when": "wood_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/wood_essence"
+        },
+        "item_name": "Деревянная эссенция"
+      },
+      {
+        "when": "netherite_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/netherite_essence"
+        },
+        "item_name": "Незеритовая эссенция"
+      },
+      {
+        "when": "inferium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/inferium_essence"
+        },
+        "item_name": "Инфериум эссенция"
+      },
+      {
+        "when": "ice_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/ice_essence"
+        },
+        "item_name": "Ледяная эссенция"
+      },
+      {
+        "when": "amethyst_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/amethyst_essence"
+        },
+        "item_name": "Аметистовая эссенция"
+      },
+      {
+        "when": "end_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/end_essence"
+        },
+        "item_name": "Эссенция Энда"
+      },
+      {
+        "when": "glowstone_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/glowstone_essence"
+        },
+        "item_name": "Эссенция светокамня"
+      },
+      {
+        "when": "basalt_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/basalt_essence"
+        },
+        "item_name": "Базальтовая эссенция"
+      },
+      {
+        "when": "blaze_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/blaze_essence"
+        },
+        "item_name": "Пылающая эссенция"
+      },
+      {
+        "when": "chicken_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/chicken_essence"
+        },
+        "item_name": "Куриная эссенция"
+      },
+      {
+        "when": "coral_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/coral_essence"
+        },
+        "item_name": "Коралловая эссенция"
+      },
+      {
+        "when": "cow_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/cow_essence"
+        },
+        "item_name": "Коровья эссенция"
+      },
+      {
+        "when": "creeper_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/creeper_essence"
+        },
+        "item_name": "Эссенция крипера"
+      },
+      {
+        "when": "dipslate_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/dipslate_essence"
+        },
+        "item_name": "Эссенция глубинного сланца"
+      },
+      {
+        "when": "enderman_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/enderman_essence"
+        },
+        "item_name": "Эссенция эндермена"
+      },
+      {
+        "when": "experience_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/experience_essence"
+        },
+        "item_name": "Эссенция опыта"
+      },
+      {
+        "when": "fire_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/fire_essence"
+        },
+        "item_name": "Огненная эссенция"
+      },
+      {
+        "when": "fish_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/fish_essence"
+        },
+        "item_name": "Рыбная эссенция"
+      },
+      {
+        "when": "ghast_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/ghast_essence"
+        },
+        "item_name": "Эссенция гаста"
+      },
+      {
+        "when": "honey_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/honey_essence"
+        },
+        "item_name": "Медовая эссенция"
+      },
+      {
+        "when": "dye_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/dye_essence"
+        },
+        "item_name": "Эссенция красителя"
+      },
+      {
+        "when": "nature_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/nature_essence"
+        },
+        "item_name": "Природная эссенция"
+      },
+      {
+        "when": "nether_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/nether_essence"
+        },
+        "item_name": "Эссенция Незера"
+      },
+      {
+        "when": "water_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/water_essence"
+        },
+        "item_name": "Водяная эссенция"
+      },
+      {
+        "when": "prismarine_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/prismarine_essence"
+        },
+        "item_name": "Призмариновая эссенция"
+      },
+      {
+        "when": "sculk_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/sculk_essence"
+        },
+        "item_name": "Эссенция скалка"
+      },
+      {
+        "when": "skeleton_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/skeleton_essence"
+        },
+        "item_name": "Эссенция скелета"
+      },
+      {
+        "when": "wither_skeleton_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/wither_skeleton_essence"
+        },
+        "item_name": "Эссенция визер-скелета"
+      },
+      {
+        "when": "spider_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/spider_essence"
+        },
+        "item_name": "Эссенция паука"
+      },
+      {
+        "when": "zombie_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/zombie_essence"
+        },
+        "item_name": "Эссенция зомби"
+      },
+      {
+        "when": "slime_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/slime_essence"
+        },
+        "item_name": "Эссенция слизи"
+      },
+      {
+        "when": "squid_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/squid_essence"
+        },
+        "item_name": "Эссенция спрута"
+      },
+      {
+        "when": "phantom_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/phantom_essence"
+        },
+        "item_name": "Эссенция фантома"
+      },
+      {
+        "when": "pig_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/pig_essence"
+        },
+        "item_name": "Свиная эссенция"
+      },
+      {
+        "when": "sheep_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/sheep_essence"
+        },
+        "item_name": "Овечья эссенция"
+      },
+      {
+        "when": "rabbit_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/rabbit_essence"
+        },
+        "item_name": "Кроличья эссенция"
+      },
+      {
+        "when": "turtle_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/turtle_essence"
+        },
+        "item_name": "Черепашья эссенция"
+      },
+      {
+        "when": "armadillo_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/armadillo_essence"
+        },
+        "item_name": "Эссенция броненосца"
+      },
+      {
+        "when": "breeze_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/breeze_essence"
+        },
+        "item_name": "Эссенция вихря"
+      },
+      {
+        "when": "prudentium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/prudentium_essence"
+        },
+        "item_name": "Эссенция прудентиума"
+      },
+      {
+        "when": "tercium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/tercium_essence"
+        },
+        "item_name": "Эссенция терциума"
+      },
+      {
+        "when": "imperium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/imperium_essence"
+        },
+        "item_name": "Эссенция империума"
+      },
+      {
+        "when": "supremium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/supremium_essence"
+        },
+        "item_name": "Эссенция супремиума"
+      },
+      {
+        "when": "infusion_stone",
+        "model": {
+          "type": "model",
+          "model": "item/essence/infusion_stone"
+        },
+        "item_name": "Камень инфузии"
+      },
+      {
+        "when": "prosperity_shard",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prosperity_shard"
+        },
+        "item_name": "Осколок процветания"
+      },
+      {
+        "when": "prosperity_seed_base",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prosperity_seed_base"
+        },
+        "item_name": "Основа семян процветания"
+      },
+      {
+        "when": "soulium_dust",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/soulium_dust"
+        },
+        "item_name": "Пыль сулиума"
+      },
+      {
+        "when": "soulium_seed_base",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/soulium_seed_base"
+        },
+        "item_name": "Основа семян сулиума"
+      },
+      {
+        "when": "water_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/water_agglomeratio"
+        },
+        "item_name": "Агломератио воды"
+      },
+      {
+        "when": "fire_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/fire_agglomeratio"
+        },
+        "item_name": "Агломератио огня"
+      },
+      {
+        "when": "nature_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/nature_agglomeratio"
+        },
+        "item_name": "Агломератио природы"
+      },
+      {
+        "when": "dye_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/dye_agglomeratio"
+        },
+        "item_name": "Агломератио красителей"
+      },
+      {
+        "when": "nether_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/nether_agglomeratio"
+        },
+        "item_name": "Агломератио Незера"
+      },
+      {
+        "when": "coral_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/coral_agglomeratio"
+        },
+        "item_name": "Агломератио кораллов"
+      },
+      {
+        "when": "honey_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/honey_agglomeratio"
+        },
+        "item_name": "Агломератио мёда"
+      },
+      {
+        "when": "prismarine_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prismarine_agglomeratio"
+        },
+        "item_name": "Агломератио призмарина"
+      },
+      {
+        "when": "end_agglomeratio",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/end_agglomeratio"
+        },
+        "item_name": "Агломератио Энда"
+      },
+      {
+        "when": "soul_jar",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/soul_jar"
+        },
+        "item_name": "Сосуд душ"
+      },
+      {
+        "when": "experience_capsule",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/experience_capsule"
+        },
+        "item_name": "Капсула опыта"
+      },
+      {
+        "when": "soul_jar_filled",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/soul_jar_filled",
+          "tints": [
+            {
+              "type": "minecraft:custom_model_data",
+              "index": 0,
+              "default": 16777215
+            }
+          ]
+        },
+        "item_name": "Сосуд душ (наполненный)"
+      }
+    ]
+  }
+}

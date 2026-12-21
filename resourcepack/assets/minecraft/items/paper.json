@@ -1,0 +1,188 @@
+{
+    "model": {
+        "type": "minecraft:select",
+        "property": "minecraft:custom_model_data",
+        "index": 0,
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/paper"
+        },
+        "cases": [
+            {
+                "when": "crop_resource_0",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_resource_0"
+                }
+            },
+            {
+                "when": "crop_resource_1",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_resource_1"
+                }
+            },
+            {
+                "when": "crop_resource_2",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_resource_2"
+                }
+            },
+            {
+                "when": "crop_resource_3",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_resource_3"
+                }
+            },
+            {
+                "when": "crop_resource_4",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_resource_4"
+                }
+            },
+            {
+                "when": "crop_mob_0",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mob_0"
+                }
+            },
+            {
+                "when": "crop_mob_1",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mob_1"
+                }
+            },
+            {
+                "when": "crop_mob_2",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mob_2"
+                }
+            },
+            {
+                "when": "crop_mob_3",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mob_3"
+                }
+            },
+            {
+                "when": "crop_mob_4",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mob_4"
+                }
+            },
+            {
+                "when": "crop_mature_ingot",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_ingot",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": 16777215
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "crop_mature_rock",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_rock",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": 16777215
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "crop_mature_dust",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_dust",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": 16777215
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "crop_mature_face",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_face",
+                    "tints": [
+                        {
+                            "type": "minecraft:custom_model_data",
+                            "index": 0,
+                            "default": 16777215
+                        }
+                    ]
+                }
+            },
+            {
+                "when": "crop_mature_dye",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_dye"
+                }
+            },
+            {
+                "when": "crop_mature_coral",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/crop/crop_mature_coral"
+                }
+            },
+            {
+                "when": "farmland_inferium",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/farmland/farmland_inferium"
+                }
+            },
+            {
+                "when": "farmland_prudentium",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/farmland/farmland_prudentium"
+                }
+            },
+            {
+                "when": "farmland_tercium",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/farmland/farmland_tercium"
+                }
+            },
+            {
+                "when": "farmland_imperium",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/farmland/farmland_imperium"
+                }
+            },
+            {
+                "when": "farmland_supremium",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/farmland/farmland_supremium"
+                }
+            }
+        ]
+    }
+}

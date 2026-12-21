@@ -1,0 +1,24 @@
+# Maven build output
+target/
+plugin/target/
+
+# Backups & temp files
+backup_*/
+backup-*/
+_backup_*/
+*.bak
+*.bak*
+*.orig
+*.log
+
+# IDE & Editor
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,420 @@
+{
+    "model":  {
+                  "type":  "select",
+                  "property":  "custom_model_data",
+                  "fallback":  {
+                                   "type":  "model",
+                                   "model":  "item/wheat_seeds"
+                               },
+                  "cases":  [
+                                {
+                                    "when":  "copper_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/copper_seeds"
+                                              },
+                                    "item_name":  "Медное семя"
+                                },
+                                {
+                                    "when":  "iron_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/iron_seeds"
+                                              },
+                                    "item_name":  "Железное семя"
+                                },
+                                {
+                                    "when":  "gold_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/gold_seeds"
+                                              },
+                                    "item_name":  "Золотое семя"
+                                },
+                                {
+                                    "when":  "coal_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/coal_seeds"
+                                              },
+                                    "item_name":  "Угольное семя"
+                                },
+                                {
+                                    "when":  "lapis_lazuli_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/lapis_lazuli_seeds"
+                                              },
+                                    "item_name":  "Лазуритовое семя"
+                                },
+                                {
+                                    "when":  "diamond_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/diamond_seeds"
+                                              },
+                                    "item_name":  "Алмазное семя"
+                                },
+                                {
+                                    "when":  "emerald_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/emerald_seeds"
+                                              },
+                                    "item_name":  "Изумрудное семя"
+                                },
+                                {
+                                    "when":  "obsidian_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/obsidian_seeds"
+                                              },
+                                    "item_name":  "Обсидиановое семя"
+                                },
+                                {
+                                    "when":  "dirt_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/dirt_seeds"
+                                              },
+                                    "item_name":  "Земляное семя"
+                                },
+                                {
+                                    "when":  "stone_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/stone_seeds"
+                                              },
+                                    "item_name":  "Каменное семя"
+                                },
+                                {
+                                    "when":  "quartz_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/quartz_seeds"
+                                              },
+                                    "item_name":  "Кварцевое семя"
+                                },
+                                {
+                                    "when":  "redstone_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/redstone_seeds"
+                                              },
+                                    "item_name":  "Редстоуновое семя"
+                                },
+                                {
+                                    "when":  "wood_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/wood_seeds"
+                                              },
+                                    "item_name":  "Деревянное семя"
+                                },
+                                {
+                                    "when":  "netherite_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/netherite_seeds"
+                                              },
+                                    "item_name":  "Незеритовое семя"
+                                },
+                                {
+                                    "when":  "inferium_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/inferium_seeds"
+                                              },
+                                    "item_name":  "Инфериум семя"
+                                },
+                                {
+                                    "when":  "ice_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/ice_seeds"
+                                              },
+                                    "item_name":  "Ледяное семя"
+                                },
+                                {
+                                    "when":  "amethyst_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/amethyst_seeds"
+                                              },
+                                    "item_name":  "Аметистовое семя"
+                                },
+                                {
+                                    "when":  "end_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/end_seeds"
+                                              },
+                                    "item_name":  "Семя Энда"
+                                },
+                                {
+                                    "when":  "dye_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/dye_seeds"
+                                              },
+                                    "item_name":  "Семя красителя"
+                                },
+                                {
+                                    "when":  "glowstone_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/glowstone_seeds"
+                                              },
+                                    "item_name":  "Семя светокамня"
+                                },
+                                {
+                                    "when":  "basalt_seeds",
+                                    "item_name":  "Базальтовое семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/basalt_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "blaze_seeds",
+                                    "item_name":  "Пылающее семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/blaze_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "chicken_seeds",
+                                    "item_name":  "Куриное семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/chicken_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "coral_seeds",
+                                    "item_name":  "Коралловое семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/coral_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "cow_seeds",
+                                    "item_name":  "Коровье семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/cow_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "creeper_seeds",
+                                    "item_name":  "Семя крипера",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/creeper_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "deepslate_seeds",
+                                    "item_name":  "Семя глубинного сланца",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/deepslate_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "enderman_seeds",
+                                    "item_name":  "Семя эндермена",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/enderman_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "experience_seeds",
+                                    "item_name":  "Семя опыта",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/experience_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "fire_seeds",
+                                    "item_name":  "Огненное семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/fire_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "fish_seeds",
+                                    "item_name":  "Рыбное семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/fish_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "ghast_seeds",
+                                    "item_name":  "Семя гаста",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/ghast_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "honey_seeds",
+                                    "item_name":  "Медовое семя",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/honey_seeds"
+                                              }
+                                },
+                                {
+                                    "when":  "nature_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/nature_seeds"
+                                              },
+                                    "item_name":  "Природное семя"
+                                },
+                                {
+                                    "when":  "nether_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/nether_seeds"
+                                              },
+                                    "item_name":  "Семя Незера"
+                                },
+                                {
+                                    "when":  "water_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/water_seeds"
+                                              },
+                                    "item_name":  "Водяное семя"
+                                },
+                                {
+                                    "when":  "prismarine_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/prismarine_seeds"
+                                              },
+                                    "item_name":  "Призмариновое семя"
+                                },
+                                {
+                                    "when":  "sculk_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/sculk_seeds"
+                                              },
+                                    "item_name":  "Семя скалка"
+                                },
+                                {
+                                    "when":  "skeleton_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/skeleton_seeds"
+                                              },
+                                    "item_name":  "Семя скелета"
+                                },
+                                {
+                                    "when":  "wither_skeleton_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/wither_skeleton_seeds"
+                                              },
+                                    "item_name":  "Семя визер-скелета"
+                                },
+                                {
+                                    "when":  "spider_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/spider_seeds"
+                                              },
+                                    "item_name":  "Семя паука"
+                                },
+                                {
+                                    "when":  "zombie_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/zombie_seeds"
+                                              },
+                                    "item_name":  "Семя зомби"
+                                },
+                                {
+                                    "when":  "slime_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/slime_seeds"
+                                              },
+                                    "item_name":  "Семя слизи"
+                                },
+                                {
+                                    "when":  "squid_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/squid_seeds"
+                                              },
+                                    "item_name":  "Семя спрута"
+                                },
+                                {
+                                    "when":  "phantom_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/phantom_seeds"
+                                              },
+                                    "item_name":  "Семя фантома"
+                                },
+                                {
+                                    "when":  "pig_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/pig_seeds"
+                                              },
+                                    "item_name":  "Свиное семя"
+                                },
+                                {
+                                    "when":  "sheep_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/sheep_seeds"
+                                              },
+                                    "item_name":  "Овечье семя"
+                                },
+                                {
+                                    "when":  "rabbit_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/rabbit_seeds"
+                                              },
+                                    "item_name":  "Кроличье семя"
+                                },
+                                {
+                                    "when":  "turtle_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/turtle_seeds"
+                                              },
+                                    "item_name":  "Черепашье семя"
+                                },
+                                {
+                                    "when":  "armadillo_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/armadillo_seeds"
+                                              },
+                                    "item_name":  "Семя броненосца"
+                                },
+                                {
+                                    "when":  "breeze_seeds",
+                                    "model":  {
+                                                  "type":  "model",
+                                                  "model":  "item/seeds/breeze_seeds"
+                                              },
+                                    "item_name":  "Семя вихря"
+                                }
+                            ]
+              }
+}
