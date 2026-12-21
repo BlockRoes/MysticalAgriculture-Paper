@@ -62,10 +62,10 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         mobDropListener.load(getConfig());
         getServer().getPluginManager().registerEvents(mobDropListener, this);
 
-        tierRecipes = new TierRecipes(this, tierItems);
+        tierRecipes = new TierRecipes(this, tierItems, ingredientItems);
         int templates = tierRecipes.register();
         getServer().getPluginManager().registerEvents(tierRecipes, this);
-        getLogger().info("Рецептов тировых эссенций и камня инфузии: " + TierRecipes.recipeCount()
+        getLogger().info("Рецептов тировых эссенций и кристаллов инфузии: " + TierRecipes.recipeCount()
                 + " (шаблонов Bukkit: " + templates + ")");
 
         seedRecipes = new SeedRecipes(this, cropRegistry, seedItem, essenceItem, tierItems, ingredientItems);

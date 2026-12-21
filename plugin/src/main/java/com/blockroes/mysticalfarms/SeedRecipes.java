@@ -539,11 +539,14 @@ public final class SeedRecipes implements Listener {
                 return new Ing(id, s -> id.equals(essenceItem.essenceId(s)) && tierItems.tierEssenceId(s) == null,
                         sugar, "SUGAR");
             }
-            if (id.equals(TierItems.INFUSION_STONE)) {
-                return new Ing(id, tierItems::isStone, sugar, "SUGAR");
+            if (id.equals(TierItems.INFUSION_CRYSTAL)) {
+                return new Ing(id, tierItems::isInfusionCrystal, sugar, "SUGAR");
+            }
+            if (id.equals(TierItems.MASTER_INFUSION_CRYSTAL)) {
+                return new Ing(id, tierItems::isMasterInfusionCrystal, sugar, "SUGAR");
             }
             TierItems.Def t = tierItems.resolve(id);
-            if (t != null && !t.stone()) {
+            if (t != null && !t.isCrystal()) {
                 String tid = t.id();
                 return new Ing(t.modelKey(), s -> tid.equals(tierItems.tierEssenceId(s)), sugar, "SUGAR");
             }

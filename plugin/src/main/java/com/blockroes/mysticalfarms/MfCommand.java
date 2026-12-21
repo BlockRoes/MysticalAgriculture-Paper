@@ -20,12 +20,12 @@ import org.bukkit.inventory.ItemStack;
  *
  * <p>Выдача: {@code /mf give <essence|seed|farmland|item> <ключ> [игрок]}; игрока можно указать и первым
  * ({@code /mf give BlockRoes essence prudentium}), а тип можно опустить для тировых предметов:
- * {@code /mf give prudentium [игрок]}, {@code /mf give infusion_stone [игрок]}.
+ * {@code /mf give prudentium [игрок]}, {@code /mf give infusion_crystal [игрок]}, {@code /mf give master_infusion_crystal [игрок]}.
  */
 public final class MfCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "mysticalfarms.admin";
-    private static final String USAGE = "/mf give [игрок] <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_stone|ингредиент> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload";
+    private static final String USAGE = "/mf give [игрок] <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_crystal|master_infusion_crystal|ингредиент> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload";
     private static final Set<String> TYPES = Set.of("essence", "seed", "farmland", "item");
 
     private final MysticalFarmsPlugin plugin;

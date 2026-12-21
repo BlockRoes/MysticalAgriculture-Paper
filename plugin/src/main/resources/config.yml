@@ -675,14 +675,17 @@ farmlands:
     allow_planting: true
     allowed_crops: ["*"]
 
-# Тировые эссенции и Камень инфузии (предметы SUGAR, строковый custom_model_data = <id>_essence / infusion_stone,
-# модели в lol/assets/minecraft/items/sugar.json). Inferium — обычная культура из раздела crops (inferium_essence).
-# Крафт (крест: слоты сетки 1,3,5,7; центр — слот 4):
-#   Prudentium  = 4 × Inferium (центр пуст или Камень инфузии)
-#   Камень инфузии = 4 × Prudentium + алмаз в центре (многоразовый, при крафте не расходуется)
-#   Tercium     = 4 × Prudentium + Камень инфузии в центре
-#   Imperium    = 4 × Tercium    + Камень инфузии в центре
-#   Supremium   = 4 × Imperium   + Камень инфузии в центре
+# Тировые эссенции и Кристаллы инфузии (оригинальная система Mystical Agriculture 1.21; предметы SUGAR,
+# строковый custom_model_data = <id>_essence / infusion_crystal / master_infusion_crystal, модели в sugar.json).
+# Inferium — обычная культура из раздела crops (inferium_essence).
+# Крафт кристаллов инфузии (верстак 3×3):
+#   Кристалл инфузии        = 4 × Inferium по углам + 4 × Осколок процветания крестом + Алмаз в центре (1000 использований, −1 за крафт)
+#   Мастер-кристалл инфузии = 4 × Supremium по углам + 4 × Осколок процветания крестом + Супремиевый самоцвет в центре (бесконечный)
+# Крафт тировых эссенций (крест: слоты 1,3,5,7; центр — слот 4: Кристалл инфузии или Мастер-кристалл инфузии):
+#   Prudentium = 4 × Inferium   + Кристалл в центре
+#   Tercium    = 4 × Prudentium + Кристалл в центре
+#   Imperium   = 4 × Tercium    + Кристалл в центре
+#   Supremium  = 4 × Imperium   + Кристалл в центре
 # ПКМ любой эссенцией тира (inferium…supremium) по пашне превращает её в пашню этого тира (тратится 1 эссенция).
 tier_items:
   prudentium:
@@ -697,8 +700,12 @@ tier_items:
   supremium:
     display_name: "Супремиевая эссенция"
     color: "#F03C32"
-  infusion_stone:
-    display_name: "Камень инфузии"
+  infusion_crystal:
+    display_name: "Кристалл инфузии"
+    color: "#55E678"
+    max_uses: 1000
+  master_infusion_crystal:
+    display_name: "Мастер-кристалл инфузии"
     color: "#C850FF"
 
 # ===========================================================================================
@@ -730,6 +737,18 @@ ingredient_items:
     lore:
       - "Основа семян ресурсных культур (центр рецепта семени)"
       - "Крафт: 4 × осколок процветания крестом + семена пшеницы в центре"
+  prosperity_gemstone:
+    display_name: "Самоцвет процветания"
+    color: "#B4F0F0"
+    lore:
+      - "Используется для крафта Супремиевого самоцвета"
+      - "Крафт: 4 × осколок процветания крестом + алмаз в центре"
+  supremium_gemstone:
+    display_name: "Супремиевый самоцвет"
+    color: "#F03C32"
+    lore:
+      - "Используется для крафта Мастер-кристалла инфузии"
+      - "Крафт: Самоцвет процветания + 2 × Супремиевая эссенция"
   soulium_dust:
     display_name: "Пыль сулиума"
     color: "#A0785A"
@@ -912,6 +931,11 @@ ingredient_recipes:
   prosperity_seed_base:      # как в моде
     shape: [" S ", "SWS", " S "]
     keys: {S: "mf:prosperity_shard", W: WHEAT_SEEDS}
+  prosperity_gemstone:       # как в моде (BlakeBr0/MysticalAgriculture 1.21)
+    shape: [" S ", "SDS", " S "]
+    keys: {S: "mf:prosperity_shard", D: DIAMOND}
+  supremium_gemstone:        # как в моде (BlakeBr0/MysticalAgriculture 1.21)
+    shapeless: ["mf:prosperity_gemstone", "tier:5", "tier:5"]
   soulium_dust:              # адаптация: в Paper нет руды сулиума (soulstone)
     amount: 2
     shapeless: [SOUL_SAND, SOUL_SOIL, "mf:inferium_essence"]

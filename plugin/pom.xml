@@ -6,7 +6,7 @@
 
     <groupId>com.blockroes</groupId>
     <artifactId>MysticalFarms</artifactId>
-    <version>0.2.1</version>
+    <version>0.3.0</version>
     <packaging>jar</packaging>
     <name>MysticalFarms</name>
     <description>Mystical Agriculture-style essences and seeds for Paper 1.21.4</description>

@@ -589,6 +589,38 @@
           ]
         },
         "item_name": "Сосуд душ (наполненный)"
+      },
+      {
+        "when": "infusion_crystal",
+        "model": {
+          "type": "model",
+          "model": "item/essence/infusion_crystal"
+        },
+        "item_name": "Кристалл инфузии"
+      },
+      {
+        "when": "master_infusion_crystal",
+        "model": {
+          "type": "model",
+          "model": "item/essence/master_infusion_crystal"
+        },
+        "item_name": "Мастер-кристалл инфузии"
+      },
+      {
+        "when": "prosperity_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prosperity_gemstone"
+        },
+        "item_name": "Самоцвет процветания"
+      },
+      {
+        "when": "supremium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/supremium_gemstone"
+        },
+        "item_name": "Супремиевый самоцвет"
       }
     ]
   }
