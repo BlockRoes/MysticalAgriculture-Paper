@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_axe"
+    },
+    "cases": [
+      {
+        "when": "inferium_axe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_axe"
+        },
+        "item_name": "Инфериевый топор"
+      },
+      {
+        "when": "prudentium_axe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_axe"
+        },
+        "item_name": "Прудентиевый топор"
+      },
+      {
+        "when": "tercium_axe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_axe"
+        },
+        "item_name": "Терциевый топор"
+      },
+      {
+        "when": "imperium_axe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_axe"
+        },
+        "item_name": "Империевый топор"
+      }
+    ]
+  }
+}

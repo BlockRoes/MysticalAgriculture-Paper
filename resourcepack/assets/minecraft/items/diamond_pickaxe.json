@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_pickaxe"
+    },
+    "cases": [
+      {
+        "when": "inferium_pickaxe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_pickaxe"
+        },
+        "item_name": "Инфериевая кирка"
+      },
+      {
+        "when": "prudentium_pickaxe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_pickaxe"
+        },
+        "item_name": "Прудентиевая кирка"
+      },
+      {
+        "when": "tercium_pickaxe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_pickaxe"
+        },
+        "item_name": "Терциевая кирка"
+      },
+      {
+        "when": "imperium_pickaxe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_pickaxe"
+        },
+        "item_name": "Империевая кирка"
+      }
+    ]
+  }
+}

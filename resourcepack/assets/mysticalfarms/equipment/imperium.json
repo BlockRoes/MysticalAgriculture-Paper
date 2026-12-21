@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mysticalfarms:imperium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mysticalfarms:imperium"
+      }
+    ]
+  }
+}

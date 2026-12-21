@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_sword"
+    },
+    "cases": [
+      {
+        "when": "inferium_sword",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_sword"
+        },
+        "item_name": "Инфериевый меч"
+      },
+      {
+        "when": "prudentium_sword",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_sword"
+        },
+        "item_name": "Прудентиевый меч"
+      },
+      {
+        "when": "tercium_sword",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_sword"
+        },
+        "item_name": "Терциевый меч"
+      },
+      {
+        "when": "imperium_sword",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_sword"
+        },
+        "item_name": "Империевый меч"
+      }
+    ]
+  }
+}

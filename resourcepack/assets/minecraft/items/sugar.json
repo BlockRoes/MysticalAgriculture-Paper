@@ -621,6 +621,86 @@
           "model": "item/ingredient/supremium_gemstone"
         },
         "item_name": "Супремиевый самоцвет"
+      },
+      {
+        "when": "prosperity_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prosperity_ingot"
+        },
+        "item_name": "Слиток процветания"
+      },
+      {
+        "when": "inferium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/inferium_ingot"
+        },
+        "item_name": "Инфериевый слиток"
+      },
+      {
+        "when": "inferium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/inferium_gemstone"
+        },
+        "item_name": "Инфериевый самоцвет"
+      },
+      {
+        "when": "prudentium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prudentium_ingot"
+        },
+        "item_name": "Прудентиевый слиток"
+      },
+      {
+        "when": "prudentium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/prudentium_gemstone"
+        },
+        "item_name": "Прудентиевый самоцвет"
+      },
+      {
+        "when": "tercium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/tercium_ingot"
+        },
+        "item_name": "Терциевый слиток"
+      },
+      {
+        "when": "tercium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/tercium_gemstone"
+        },
+        "item_name": "Терциевый самоцвет"
+      },
+      {
+        "when": "imperium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/imperium_ingot"
+        },
+        "item_name": "Империевый слиток"
+      },
+      {
+        "when": "imperium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/imperium_gemstone"
+        },
+        "item_name": "Империевый самоцвет"
+      },
+      {
+        "when": "supremium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/supremium_ingot"
+        },
+        "item_name": "Супремиевый слиток"
       }
     ]
   }

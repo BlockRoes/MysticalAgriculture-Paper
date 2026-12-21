@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_shovel"
+    },
+    "cases": [
+      {
+        "when": "inferium_shovel",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_shovel"
+        },
+        "item_name": "Инфериевая лопата"
+      },
+      {
+        "when": "prudentium_shovel",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_shovel"
+        },
+        "item_name": "Прудентиевая лопата"
+      },
+      {
+        "when": "tercium_shovel",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_shovel"
+        },
+        "item_name": "Терциевая лопата"
+      },
+      {
+        "when": "imperium_shovel",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_shovel"
+        },
+        "item_name": "Империевая лопата"
+      }
+    ]
+  }
+}

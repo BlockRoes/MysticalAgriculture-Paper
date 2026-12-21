@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_leggings"
+    },
+    "cases": [
+      {
+        "when": "inferium_leggings",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_leggings"
+        },
+        "item_name": "Инфериевые поножи"
+      },
+      {
+        "when": "prudentium_leggings",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_leggings"
+        },
+        "item_name": "Прудентиевые поножи"
+      },
+      {
+        "when": "tercium_leggings",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_leggings"
+        },
+        "item_name": "Терциевые поножи"
+      },
+      {
+        "when": "imperium_leggings",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_leggings"
+        },
+        "item_name": "Империевые поножи"
+      }
+    ]
+  }
+}

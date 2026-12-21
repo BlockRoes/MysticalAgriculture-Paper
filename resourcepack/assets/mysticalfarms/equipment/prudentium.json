@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mysticalfarms:prudentium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mysticalfarms:prudentium"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_boots"
+    },
+    "cases": [
+      {
+        "when": "inferium_boots",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_boots"
+        },
+        "item_name": "Инфериевые ботинки"
+      },
+      {
+        "when": "prudentium_boots",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_boots"
+        },
+        "item_name": "Прудентиевые ботинки"
+      },
+      {
+        "when": "tercium_boots",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_boots"
+        },
+        "item_name": "Терциевые ботинки"
+      },
+      {
+        "when": "imperium_boots",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_boots"
+        },
+        "item_name": "Империевые ботинки"
+      }
+    ]
+  }
+}

@@ -1,7 +1,6 @@
 package com.blockroes.mysticalfarms;
 
 import java.util.ArrayList;
-import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 import java.util.Set;
@@ -16,17 +15,15 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Команда /mf give, /mf gui, /mf mobdrops и /mf reload.
- *
- * <p>Выдача: {@code /mf give <essence|seed|farmland|item> <ключ> [игрок]}; игрока можно указать и первым
- * ({@code /mf give BlockRoes essence prudentium}), а тип можно опустить для тировых предметов:
- * {@code /mf give prudentium [игрок]}, {@code /mf give infusion_crystal [игрок]}, {@code /mf give master_infusion_crystal [игрок]}.
+ * Команды плагина:
+ * /mf gui, /mf give <seed|essence|farmland|item|furnace|tool|armor> <ключ> [игрок],
+ * /mf give <ключ> [игрок], /mf mobdrops [on|off|toggle|status], /mf reload.
  */
 public final class MfCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "mysticalfarms.admin";
-    private static final String USAGE = "/mf give [игрок] <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_crystal|master_infusion_crystal|ингредиент> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload";
-    private static final Set<String> TYPES = Set.of("essence", "seed", "farmland", "item");
+    private static final Set<String> TYPES = Set.of("seed", "essence", "farmland", "item", "furnace", "tool", "armor");
+    private static final String USAGE = "/mf give <seed|essence|farmland|item|furnace|tool|armor> <ключ> [игрок]";
 
     private final MysticalFarmsPlugin plugin;
     private final CropRegistry registry;
@@ -36,14 +33,15 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     private final FarmlandItem farmlandItem;
     private final TierItems tierItems;
     private final IngredientItems ingredients;
+    private final EssenceFurnaceItems furnaces;
+    private final GearItems gear;
     private final MfGui gui;
     private final MobDropListener mobDrops;
 
-    public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry,
-                     SeedItem seedItem, EssenceItem essenceItem,
-                     FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem,
-                     TierItems tierItems, IngredientItems ingredients, MfGui gui,
-                     MobDropListener mobDrops) {
+    public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
+                     FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
+                     IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
+                     MfGui gui, MobDropListener mobDrops) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -52,59 +50,61 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         this.farmlandItem = farmlandItem;
         this.tierItems = tierItems;
         this.ingredients = ingredients;
+        this.furnaces = furnaces;
+        this.gear = gear;
         this.gui = gui;
         this.mobDrops = mobDrops;
-    }
-
-    private static void msg(CommandSender to, String text, NamedTextColor color) {
-        to.sendMessage(Component.text(text, color));
     }
 
     @Override
     public boolean onCommand(CommandSender sender, Command command, String label, String[] args) {
         if (!sender.hasPermission(PERMISSION)) {
-            msg(sender, "У вас нет прав на эту команду.", NamedTextColor.RED);
+            msg(sender, "Недостаточно прав (" + PERMISSION + ").", NamedTextColor.RED);
             return true;
         }
         if (args.length == 0) {
-            msg(sender, "Использование: " + USAGE, NamedTextColor.YELLOW);
+            msg(sender, "Использование: /mf gui | " + USAGE + " | /mf mobdrops [on|off|toggle|status] | /mf reload",
+                    NamedTextColor.YELLOW);
             return true;
         }
         String sub = args[0].toLowerCase(Locale.ROOT);
-        if (sub.equals("reload")) {
-            plugin.reloadAll();
-            msg(sender, "Конфиг MysticalFarms перезагружен. Культур: " + registry.all().size()
-                    + ", типов пашен: " + farmlandRegistry.all().size()
-                    + ", тировых предметов: " + tierItems.ids().size(), NamedTextColor.GREEN);
-            return true;
-        }
         if (sub.equals("gui")) {
-            if (!(sender instanceof Player self)) {
-                msg(sender, "Команда /mf gui доступна только игрокам.", NamedTextColor.RED);
+            if (!(sender instanceof Player player)) {
+                msg(sender, "Команда /mf gui доступна только игроку.", NamedTextColor.RED);
                 return true;
             }
-            gui.open(self);
+            gui.open(player);
+            return true;
+        }
+        if (sub.equals("reload")) {
+            plugin.reloadAll();
+            msg(sender, "MysticalFarms: конфиг перезагружен (культур: " + registry.all().size()
+                    + ", пашен: " + farmlandRegistry.all().size() + ").", NamedTextColor.GREEN);
             return true;
         }
         if (sub.equals("mobdrops")) {
-            return mobDrops(sender, args);
+            return mobdrops(sender, args);
         }
-        if (!sub.equals("give")) {
-            msg(sender, "Неизвестная подкоманда. Использование: " + USAGE, NamedTextColor.RED);
-            return true;
+        if (sub.equals("give")) {
+            List<String> tokens = new ArrayList<>();
+            for (int i = 1; i < args.length; i++) {
+                tokens.add(args[i]);
+            }
+            return give(sender, tokens);
         }
-        return give(sender, new ArrayList<>(Arrays.asList(args).subList(1, args.length)));
+        msg(sender, "Неизвестная подкоманда. Использование: /mf gui | " + USAGE + " | /mf mobdrops | /mf reload",
+                NamedTextColor.YELLOW);
+        return true;
     }
 
-    private boolean mobDrops(CommandSender sender, String[] args) {
-        if (args.length == 1 || args[1].equalsIgnoreCase("status")) {
-            String state = mobDrops.isEnabled() ? "включён" : "выключен";
-            int hostilePct = (int) Math.round(mobDrops.hostileChance() * 100.0);
-            int passivePct = (int) Math.round(mobDrops.passiveChance() * 100.0);
+    private boolean mobdrops(CommandSender sender, String[] args) {
+        if (args.length < 2 || args[1].equalsIgnoreCase("status")) {
+            String hostilePct = String.format(Locale.US, "%.1f", mobDrops.hostileChance() * 100.0);
+            String passivePct = String.format(Locale.US, "%.1f", mobDrops.passiveChance() * 100.0);
             String amountRange = mobDrops.minAmount() == mobDrops.maxAmount()
                     ? String.valueOf(mobDrops.minAmount())
                     : mobDrops.minAmount() + "–" + mobDrops.maxAmount();
-            msg(sender, "Дроп Инфериевой эссенции с мобов: " + state
+            msg(sender, "Дроп Инфериевой эссенции с мобов: " + (mobDrops.isEnabled() ? "ВКЛ" : "ВЫКЛ")
                     + " (враждебные: " + hostilePct + "%, мирные: " + passivePct + "%"
                     + ", боссы: " + mobDrops.bossGuaranteedAmount() + " шт., кол-во: " + amountRange
                     + ", только от игрока: " + (mobDrops.isRequirePlayerKill() ? "да" : "нет") + ").",
@@ -133,12 +133,18 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         return true;
     }
 
+    private boolean isKnownDirectKey(String token) {
+        return tierItems.resolve(token) != null
+                || ingredients.resolve(token) != null
+                || furnaces.get(token) != null
+                || gear.get(token) != null;
+    }
+
     private boolean give(CommandSender sender, List<String> t) {
         Player target = null;
-        // игрок первым: /mf give BlockRoes essence prudentium
         if (t.size() >= 2 && !TYPES.contains(t.get(0).toLowerCase(Locale.ROOT))) {
             Player first = Bukkit.getPlayerExact(t.get(0));
-            if (first != null && tierItems.resolve(t.get(0)) == null && ingredients.resolve(t.get(0)) == null) {
+            if (first != null && !isKnownDirectKey(t.get(0))) {
                 target = first;
                 t.remove(0);
             }
@@ -163,46 +169,108 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
             rest = t.subList(1, t.size());
         }
 
-        CropDefinition def = null;
-        FarmlandDefinition soil = null;
-        TierItems.Def tier = null;
-        IngredientItems.Def ingredient = null;
+        ItemStack stack = null;
+        String name = null;
+
         switch (type) {
             case "farmland" -> {
-                soil = farmlandRegistry.get(key);
+                FarmlandDefinition soil = farmlandRegistry.get(key);
                 if (soil == null) {
                     msg(sender, "Неизвестная пашня: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
                     return true;
                 }
+                stack = farmlandItem.create(soil, 1);
+                name = soil.displayName();
             }
             case "seed" -> {
-                def = registry.resolve(key);
+                CropDefinition def = registry.resolve(key);
                 if (def == null) {
                     msg(sender, "Неизвестный ключ: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
                     return true;
                 }
+                stack = seedItem.create(def, 1);
+                name = def.seedName();
+            }
+            case "furnace" -> {
+                EssenceFurnaceItems.Def f = furnaces.get(key);
+                if (f == null) {
+                    msg(sender, "Неизвестная печь: «" + key + "». Доступно: " + String.join(", ", furnaces.tiers()),
+                            NamedTextColor.RED);
+                    return true;
+                }
+                stack = furnaces.create(f.tier(), 1);
+                name = f.displayName();
+            }
+            case "tool" -> {
+                GearItems.Def g = gear.get(key);
+                if (g == null || g.piece().kind != GearItems.Kind.TOOL) {
+                    msg(sender, "Неизвестный инструмент: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
+                    return true;
+                }
+                stack = gear.create(g.id());
+                name = g.displayName();
+            }
+            case "armor" -> {
+                GearItems.Def g = gear.get(key);
+                if (g == null || g.piece().kind != GearItems.Kind.ARMOR) {
+                    msg(sender, "Неизвестная броня: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
+                    return true;
+                }
+                stack = gear.create(g.id());
+                name = g.displayName();
             }
             case "item" -> {
-                tier = tierItems.resolve(key);
-                if (tier == null) {
-                    ingredient = ingredients.resolve(key);
+                TierItems.Def tier = tierItems.resolve(key);
+                if (tier != null) {
+                    stack = tierItems.create(tier, 1);
+                    name = tier.displayName();
+                } else {
+                    IngredientItems.Def ing = ingredients.resolve(key);
+                    if (ing != null) {
+                        stack = ingredients.create(ing, 1);
+                        name = ing.displayName();
+                    }
                 }
-                if (tier == null && ingredient == null) {
-                    msg(sender, "Неизвестный предмет: «" + key + "». Доступно: " + String.join(", ", tierItems.ids())
-                            + ", " + String.join(", ", ingredients.ids()), NamedTextColor.RED);
+                if (stack == null) {
+                    msg(sender, "Неизвестный предмет: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
                     return true;
                 }
             }
             default -> {
-                // essence или тип опущен: сперва тировые предметы, затем эссенции культур
-                tier = tierItems.resolve(key);
-                if (tier == null) {
-                    ingredient = ingredients.resolve(key);
+                TierItems.Def tier = tierItems.resolve(key);
+                if (tier != null) {
+                    stack = tierItems.create(tier, 1);
+                    name = tier.displayName();
                 }
-                if (tier == null && ingredient == null) {
-                    def = registry.resolve(key);
+                if (stack == null) {
+                    IngredientItems.Def ing = ingredients.resolve(key);
+                    if (ing != null) {
+                        stack = ingredients.create(ing, 1);
+                        name = ing.displayName();
+                    }
                 }
-                if (tier == null && ingredient == null && def == null) {
+                if (stack == null) {
+                    GearItems.Def g = gear.get(key);
+                    if (g != null) {
+                        stack = gear.create(g.id());
+                        name = g.displayName();
+                    }
+                }
+                if (stack == null && key.toLowerCase(Locale.ROOT).endsWith("_furnace")) {
+                    EssenceFurnaceItems.Def f = furnaces.get(key);
+                    if (f != null) {
+                        stack = furnaces.create(f.tier(), 1);
+                        name = f.displayName();
+                    }
+                }
+                if (stack == null) {
+                    CropDefinition def = registry.resolve(key);
+                    if (def != null) {
+                        stack = essenceItem.create(def, 1);
+                        name = def.displayName();
+                    }
+                }
+                if (stack == null) {
                     msg(sender, "Неизвестный ключ: «" + key + "». Нажмите Tab для списка.", NamedTextColor.RED);
                     return true;
                 }
@@ -224,24 +292,6 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
             }
         }
 
-        ItemStack stack;
-        String name;
-        if (soil != null) {
-            stack = farmlandItem.create(soil, 1);
-            name = soil.displayName();
-        } else if (tier != null) {
-            stack = tierItems.create(tier, 1);
-            name = tier.displayName();
-        } else if (ingredient != null) {
-            stack = ingredients.create(ingredient, 1);
-            name = ingredient.displayName();
-        } else if (type.equals("seed")) {
-            stack = seedItem.create(def, 1);
-            name = def.seedName();
-        } else {
-            stack = essenceItem.create(def, 1);
-            name = def.displayName();
-        }
         for (ItemStack left : target.getInventory().addItem(stack).values()) {
             target.getWorld().dropItemNaturally(target.getLocation(), left);
         }
@@ -260,6 +310,10 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         return names;
     }
 
+    private static void msg(CommandSender sender, String text, NamedTextColor color) {
+        sender.sendMessage(Component.text(text, color));
+    }
+
     @Override
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (!sender.hasPermission(PERMISSION)) {
@@ -267,23 +321,13 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         }
         List<String> options = new ArrayList<>();
         if (args.length == 1) {
-            options.add("give");
-            options.add("gui");
-            options.add("mobdrops");
-            options.add("reload");
-        } else if (args[0].equalsIgnoreCase("mobdrops")) {
-            if (args.length == 2) {
-                options.add("on");
-                options.add("off");
-                options.add("toggle");
-                options.add("status");
-            }
+            options.addAll(List.of("gui", "give", "mobdrops", "reload"));
+        } else if (args.length == 2 && args[0].equalsIgnoreCase("mobdrops")) {
+            options.addAll(List.of("on", "off", "toggle", "status"));
         } else if (args[0].equalsIgnoreCase("give")) {
-            // базовый индекс типа: 1, либо 2, если первым указан игрок
             int base = 1;
             if (args.length > 2 && !TYPES.contains(args[1].toLowerCase(Locale.ROOT))
-                    && Bukkit.getPlayerExact(args[1]) != null && tierItems.resolve(args[1]) == null
-                    && ingredients.resolve(args[1]) == null) {
+                    && Bukkit.getPlayerExact(args[1]) != null && !isKnownDirectKey(args[1])) {
                 base = 2;
             }
             int idx = args.length - 1;
@@ -291,6 +335,8 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 options.addAll(TYPES);
                 options.addAll(tierItems.ids());
                 options.addAll(ingredients.ids());
+                options.addAll(furnaces.ids());
+                options.addAll(gear.allIds());
                 if (base == 1) {
                     options.addAll(players());
                 }
@@ -308,6 +354,9 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                                 options.addAll(ingredients.ids());
                             }
                             case "seed" -> options.addAll(registry.seedKeys());
+                            case "furnace" -> options.addAll(furnaces.tiers());
+                            case "tool" -> options.addAll(gear.toolIds());
+                            case "armor" -> options.addAll(gear.armorIds());
                             default -> options.addAll(farmlandRegistry.ids());
                         }
                     } else if (idx == base + 2 && base == 1) {
@@ -323,4 +372,3 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         return options;
     }
 }
-

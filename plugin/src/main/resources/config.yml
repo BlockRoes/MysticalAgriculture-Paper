@@ -747,8 +747,63 @@ ingredient_items:
     display_name: "Супремиевый самоцвет"
     color: "#F03C32"
     lore:
-      - "Используется для крафта Мастер-кристалла инфузии"
+      - "Используется для крафта Мастер-кристалла инфузии, Супремиевой печи и снаряжения"
       - "Крафт: Самоцвет процветания + 2 × Супремиевая эссенция"
+  inferium_gemstone:
+    display_name: "Инфериевый самоцвет"
+    color: "#82D628"
+    lore:
+      - "Используется для крафта Инфериевой печи, инструментов и брони"
+      - "Крафт: Самоцвет процветания + 2 × Инфериевая эссенция"
+  prudentium_gemstone:
+    display_name: "Прудентиевый самоцвет"
+    color: "#46BE3C"
+    lore:
+      - "Используется для крафта Прудентиевой печи, инструментов и брони"
+      - "Крафт: Самоцвет процветания + 2 × Прудентиевая эссенция"
+  tercium_gemstone:
+    display_name: "Терциевый самоцвет"
+    color: "#E68228"
+    lore:
+      - "Используется для крафта Терциевой печи, инструментов и брони"
+      - "Крафт: Самоцвет процветания + 2 × Терциевая эссенция"
+  imperium_gemstone:
+    display_name: "Империевый самоцвет"
+    color: "#3CB4F0"
+    lore:
+      - "Используется для крафта Империевой печи, инструментов и брони"
+      - "Крафт: Самоцвет процветания + 2 × Империевая эссенция"
+  prosperity_ingot:
+    display_name: "Слиток процветания"
+    color: "#B4F0F0"
+    lore:
+      - "Основа для слитков эссенции (печи, инструменты, броня)"
+      - "Крафт: 4 × Осколок процветания крестом + Железный слиток в центре"
+  inferium_ingot:
+    display_name: "Инфериевый слиток"
+    color: "#82D628"
+    lore:
+      - "Крафт: Слиток процветания + 2 × Инфериевая эссенция"
+  prudentium_ingot:
+    display_name: "Прудентиевый слиток"
+    color: "#46BE3C"
+    lore:
+      - "Крафт: Слиток процветания + 2 × Прудентиевая эссенция"
+  tercium_ingot:
+    display_name: "Терциевый слиток"
+    color: "#E68228"
+    lore:
+      - "Крафт: Слиток процветания + 2 × Терциевая эссенция"
+  imperium_ingot:
+    display_name: "Империевый слиток"
+    color: "#3CB4F0"
+    lore:
+      - "Крафт: Слиток процветания + 2 × Империевая эссенция"
+  supremium_ingot:
+    display_name: "Супремиевый слиток"
+    color: "#F03C32"
+    lore:
+      - "Крафт: Слиток процветания + 2 × Супремиевая эссенция"
   soulium_dust:
     display_name: "Пыль сулиума"
     color: "#A0785A"
@@ -934,8 +989,29 @@ ingredient_recipes:
   prosperity_gemstone:       # как в моде (BlakeBr0/MysticalAgriculture 1.21)
     shape: [" S ", "SDS", " S "]
     keys: {S: "mf:prosperity_shard", D: DIAMOND}
-  supremium_gemstone:        # как в моде (BlakeBr0/MysticalAgriculture 1.21)
+  inferium_gemstone:         # как в моде (BlakeBr0/MysticalAgriculture 1.21)
+    shapeless: ["mf:prosperity_gemstone", "tier:1", "tier:1"]
+  prudentium_gemstone:
+    shapeless: ["mf:prosperity_gemstone", "tier:2", "tier:2"]
+  tercium_gemstone:
+    shapeless: ["mf:prosperity_gemstone", "tier:3", "tier:3"]
+  imperium_gemstone:
+    shapeless: ["mf:prosperity_gemstone", "tier:4", "tier:4"]
+  supremium_gemstone:
     shapeless: ["mf:prosperity_gemstone", "tier:5", "tier:5"]
+  prosperity_ingot:          # как в моде (BlakeBr0/MysticalAgriculture 1.21)
+    shape: [" S ", "SIS", " S "]
+    keys: {S: "mf:prosperity_shard", I: IRON_INGOT}
+  inferium_ingot:
+    shapeless: ["mf:prosperity_ingot", "tier:1", "tier:1"]
+  prudentium_ingot:
+    shapeless: ["mf:prosperity_ingot", "tier:2", "tier:2"]
+  tercium_ingot:
+    shapeless: ["mf:prosperity_ingot", "tier:3", "tier:3"]
+  imperium_ingot:
+    shapeless: ["mf:prosperity_ingot", "tier:4", "tier:4"]
+  supremium_ingot:
+    shapeless: ["mf:prosperity_ingot", "tier:5", "tier:5"]
   soulium_dust:              # адаптация: в Paper нет руды сулиума (soulstone)
     amount: 2
     shapeless: [SOUL_SAND, SOUL_SOIL, "mf:inferium_essence"]

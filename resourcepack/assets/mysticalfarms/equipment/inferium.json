@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mysticalfarms:inferium"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mysticalfarms:inferium"
+      }
+    ]
+  }
+}

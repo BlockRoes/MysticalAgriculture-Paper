@@ -20,13 +20,12 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * Сундук-GUI команды /mf gui: меню категорий («Семена» / «Эссенции» / «Пашни») и постраничный каталог.
+ * Сундук-GUI команды /mf gui: меню категорий и постраничный каталог.
  * Клик по предмету каталога выдаёт 1 шт. Все клики и перетаскивания внутри GUI отменяются.
  *
- * <p>Раскладка меню (27 слотов): 11 — «Семена», 13 — «Эссенции», 15 — «Пашни», 22 — «Ингредиенты семян».
- *
- * <p>Раскладка каталога (54 слота): 0..44 — предметы (45 на страницу), нижний ряд 45..53 — навигация:
- * 45 — предыдущая страница, 49 — назад к категориям, 53 — следующая страница.
+ * <p>Раскладка меню (27 слотов):
+ * верхний ряд категорий — 10 «Семена», 12 «Эссенции», 14 «Пашни», 16 «Ингредиенты»;
+ * нижний ряд категорий — 20 «Печи», 22 «Инструменты», 24 «Броня».
  */
 public final class MfGui implements Listener {
 
@@ -37,15 +36,16 @@ public final class MfGui implements Listener {
     public static final int SLOT_BACK = 49;
     public static final int SLOT_NEXT = 53;
     private static final int MENU_SIZE = 27;
-    private static final int SLOT_SEEDS = 11;
-    private static final int SLOT_ESSENCES = 13;
-    private static final int SLOT_FARMLANDS = 15;
-    private static final int SLOT_INGREDIENTS = 22;
+    private static final int SLOT_SEEDS = 10;
+    private static final int SLOT_ESSENCES = 12;
+    private static final int SLOT_FARMLANDS = 14;
+    private static final int SLOT_INGREDIENTS = 16;
+    private static final int SLOT_FURNACES = 20;
+    private static final int SLOT_TOOLS = 22;
+    private static final int SLOT_ARMOR = 24;
 
-    /** Какой экран GUI открыт. */
-    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS }
+    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS, FURNACES, TOOLS, ARMOR }
 
-    /** Владелец инвентаря GUI: хранит экран, страницу и ключи (культур или пашен) каталога. */
     public static final class Holder implements InventoryHolder {
         private final View view;
         private final int page;
@@ -72,10 +72,12 @@ public final class MfGui implements Listener {
     private final FarmlandItem farmlandItem;
     private final TierItems tierItems;
     private final IngredientItems ingredients;
+    private final EssenceFurnaceItems furnaces;
+    private final GearItems gear;
 
     public MfGui(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                  FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
-                 IngredientItems ingredients) {
+                 IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -84,14 +86,13 @@ public final class MfGui implements Listener {
         this.farmlandItem = farmlandItem;
         this.tierItems = tierItems;
         this.ingredients = ingredients;
+        this.furnaces = furnaces;
+        this.gear = gear;
     }
 
-    /** Открывает игроку меню категорий. */
     public void open(Player player) {
         openMenu(player);
     }
-
-    // ---------- построение экранов ----------
 
     private void openMenu(Player player) {
         Holder holder = new Holder(View.MENU, 0, List.of());
@@ -116,8 +117,22 @@ public final class MfGui implements Listener {
         IngredientItems.Def firstIngredient = ingredients.all().stream().findFirst().orElse(null);
         ItemStack ingredientIcon = firstIngredient == null
                 ? new ItemStack(Material.AMETHYST_SHARD) : ingredients.create(firstIngredient, 1);
-        inv.setItem(SLOT_INGREDIENTS, icon(ingredientIcon, "Ингредиенты семян", NamedTextColor.LIGHT_PURPLE,
-                "Предметов: " + ingredients.ids().size(), "Нажмите, чтобы открыть каталог"));
+        inv.setItem(SLOT_INGREDIENTS, icon(ingredientIcon, "Ингредиенты", NamedTextColor.LIGHT_PURPLE,
+                "Слитки, самоцветы, основы: " + ingredients.ids().size(), "Нажмите, чтобы открыть каталог"));
+
+        ItemStack furnaceIcon = furnaces.create("supremium", 1);
+        inv.setItem(SLOT_FURNACES, icon(furnaceIcon != null ? furnaceIcon : new ItemStack(Material.FURNACE),
+                "Печи", NamedTextColor.RED,
+                "Тиров печей: " + furnaces.tiers().size(), "Нажмите, чтобы открыть каталог"));
+        ItemStack toolIcon = gear.create("supremium_sword");
+        inv.setItem(SLOT_TOOLS, icon(toolIcon != null ? toolIcon : new ItemStack(Material.NETHERITE_SWORD),
+                "Инструменты", NamedTextColor.YELLOW,
+                "Инструментов: " + gear.toolIds().size(), "Нажмите, чтобы открыть каталог"));
+        ItemStack armorIcon = gear.create("supremium_chestplate");
+        inv.setItem(SLOT_ARMOR, icon(armorIcon != null ? armorIcon : new ItemStack(Material.NETHERITE_CHESTPLATE),
+                "Броня", NamedTextColor.BLUE,
+                "Комплектов: 5 (" + gear.armorIds().size() + " предметов)", "Нажмите, чтобы открыть каталог"));
+
         player.openInventory(inv);
     }
 
@@ -127,26 +142,35 @@ public final class MfGui implements Listener {
             case ESSENCES -> "Эссенции";
             case FARMLANDS -> "Пашни";
             case INGREDIENTS -> "Ингредиенты";
+            case FURNACES -> "Печи";
+            case TOOLS -> "Инструменты";
+            case ARMOR -> "Броня";
             default -> "MysticalFarms";
         };
     }
 
     private void openCatalog(Player player, View view, int requestedPage) {
         List<String> ids = new ArrayList<>();
-        if (view == View.INGREDIENTS) {
-            ids.addAll(ingredients.ids());
-        } else if (view == View.FARMLANDS) {
-            // динамически из реестра: новые типы из farmlands в config.yml появятся сами после /mf reload
-            for (FarmlandDefinition def : farmlandRegistry.all()) {
-                ids.add(def.id());
+        switch (view) {
+            case INGREDIENTS -> ids.addAll(ingredients.ids());
+            case FARMLANDS -> {
+                for (FarmlandDefinition def : farmlandRegistry.all()) {
+                    ids.add(def.id());
+                }
             }
-        } else {
-            if (view == View.ESSENCES) {
-                // тировые эссенции и Камень инфузии — в начале каталога эссенций
+            case FURNACES -> ids.addAll(furnaces.tiers());
+            case TOOLS -> ids.addAll(gear.toolIds());
+            case ARMOR -> ids.addAll(gear.armorIds());
+            case ESSENCES -> {
                 ids.addAll(tierItems.ids());
+                for (CropDefinition def : registry.all()) {
+                    ids.add(def.id());
+                }
             }
-            for (CropDefinition def : registry.all()) {
-                ids.add(def.id());
+            default -> {
+                for (CropDefinition def : registry.all()) {
+                    ids.add(def.id());
+                }
             }
         }
         int pages = Math.max(1, (ids.size() + PAGE_SIZE - 1) / PAGE_SIZE);
@@ -164,50 +188,49 @@ public final class MfGui implements Listener {
             if (index >= ids.size()) {
                 break;
             }
-            if (view == View.INGREDIENTS) {
-                IngredientItems.Def ing = ingredients.get(ids.get(index));
-                if (ing == null) {
-                    continue;
+            String id = ids.get(index);
+            if (view == View.FURNACES) {
+                ItemStack stack = furnaces.create(id, 1);
+                if (stack != null) {
+                    appendHint(stack, id + "_furnace");
+                    inv.setItem(slot, stack);
                 }
-                ItemStack ingStack = ingredients.create(ing, 1);
-                ItemMeta ingMeta = ingStack.getItemMeta();
-                List<Component> ingLore = ingMeta.lore() == null ? new ArrayList<>() : new ArrayList<>(ingMeta.lore());
-                ingLore.add(line("Ключ: " + ing.id(), NamedTextColor.DARK_GRAY));
-                ingLore.add(line("Клик — получить 1 шт.", NamedTextColor.YELLOW));
-                ingMeta.lore(ingLore);
-                ingStack.setItemMeta(ingMeta);
-                inv.setItem(slot, ingStack);
+                continue;
+            }
+            if (view == View.TOOLS || view == View.ARMOR) {
+                ItemStack stack = gear.create(id);
+                if (stack != null) {
+                    appendHint(stack, id);
+                    inv.setItem(slot, stack);
+                }
+                continue;
+            }
+            if (view == View.INGREDIENTS) {
+                IngredientItems.Def ing = ingredients.get(id);
+                if (ing != null) {
+                    ItemStack stack = ingredients.create(ing, 1);
+                    appendHint(stack, ing.id());
+                    inv.setItem(slot, stack);
+                }
                 continue;
             }
             if (view == View.FARMLANDS) {
-                FarmlandDefinition def = farmlandRegistry.get(ids.get(index));
-                if (def == null) {
-                    continue;
+                FarmlandDefinition def = farmlandRegistry.get(id);
+                if (def != null) {
+                    ItemStack stack = farmlandItem.create(def, 1);
+                    appendHint(stack, def.id());
+                    inv.setItem(slot, stack);
                 }
-                // настоящий предмет пашни: кастомная модель, русское имя и лор с модификаторами
-                ItemStack stack = farmlandItem.create(def, 1);
-                ItemMeta meta = stack.getItemMeta();
-                List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
-                lore.add(line("Ключ: " + def.id(), NamedTextColor.DARK_GRAY));
-                lore.add(line("Клик — получить 1 шт.", NamedTextColor.YELLOW));
-                meta.lore(lore);
-                stack.setItemMeta(meta);
+                continue;
+            }
+            TierItems.Def tierDef = view == View.ESSENCES ? tierItems.get(id) : null;
+            if (tierDef != null) {
+                ItemStack stack = tierItems.create(tierDef, 1);
+                appendHint(stack, tierDef.id());
                 inv.setItem(slot, stack);
                 continue;
             }
-            TierItems.Def tierDef = view == View.ESSENCES ? tierItems.get(ids.get(index)) : null;
-            if (tierDef != null) {
-                ItemStack tierStack = tierItems.create(tierDef, 1);
-                ItemMeta tierMeta = tierStack.getItemMeta();
-                List<Component> tierLore = tierMeta.lore() == null ? new ArrayList<>() : new ArrayList<>(tierMeta.lore());
-                tierLore.add(line("Ключ: " + tierDef.id(), NamedTextColor.DARK_GRAY));
-                tierLore.add(line("Клик — получить 1 шт.", NamedTextColor.YELLOW));
-                tierMeta.lore(tierLore);
-                tierStack.setItemMeta(tierMeta);
-                inv.setItem(slot, tierStack);
-                continue;
-            }
-            CropDefinition def = registry.byId(ids.get(index));
+            CropDefinition def = registry.byId(id);
             if (def == null) {
                 continue;
             }
@@ -237,6 +260,15 @@ public final class MfGui implements Listener {
         player.openInventory(inv);
     }
 
+    private static void appendHint(ItemStack stack, String key) {
+        ItemMeta meta = stack.getItemMeta();
+        List<Component> lore = meta.lore() == null ? new ArrayList<>() : new ArrayList<>(meta.lore());
+        lore.add(line("Ключ: " + key, NamedTextColor.DARK_GRAY));
+        lore.add(line("Клик — получить 1 шт.", NamedTextColor.YELLOW));
+        meta.lore(lore);
+        stack.setItemMeta(meta);
+    }
+
     private static ItemStack filler() {
         ItemStack pane = new ItemStack(Material.GRAY_STAINED_GLASS_PANE);
         ItemMeta meta = pane.getItemMeta();
@@ -262,15 +294,12 @@ public final class MfGui implements Listener {
         return Component.text(text, color).decoration(TextDecoration.ITALIC, false);
     }
 
-    // ---------- события ----------
-
     @EventHandler(priority = EventPriority.HIGH)
     public void onClick(InventoryClickEvent e) {
         Inventory top = e.getView().getTopInventory();
         if (!(top.getHolder() instanceof Holder holder)) {
             return;
         }
-        // внутри GUI ничего нельзя ни забрать, ни положить (в том числе шифтом из своего инвентаря)
         e.setCancelled(true);
         if (!(e.getWhoClicked() instanceof Player player) || e.getRawSlot() < 0 || e.getRawSlot() >= top.getSize()) {
             return;
@@ -287,14 +316,15 @@ public final class MfGui implements Listener {
         int slot = e.getRawSlot();
 
         if (holder.view == View.MENU) {
-            if (slot == SLOT_SEEDS) {
-                later(() -> openCatalog(player, View.SEEDS, 0));
-            } else if (slot == SLOT_ESSENCES) {
-                later(() -> openCatalog(player, View.ESSENCES, 0));
-            } else if (slot == SLOT_FARMLANDS) {
-                later(() -> openCatalog(player, View.FARMLANDS, 0));
-            } else if (slot == SLOT_INGREDIENTS) {
-                later(() -> openCatalog(player, View.INGREDIENTS, 0));
+            switch (slot) {
+                case SLOT_SEEDS -> later(() -> openCatalog(player, View.SEEDS, 0));
+                case SLOT_ESSENCES -> later(() -> openCatalog(player, View.ESSENCES, 0));
+                case SLOT_FARMLANDS -> later(() -> openCatalog(player, View.FARMLANDS, 0));
+                case SLOT_INGREDIENTS -> later(() -> openCatalog(player, View.INGREDIENTS, 0));
+                case SLOT_FURNACES -> later(() -> openCatalog(player, View.FURNACES, 0));
+                case SLOT_TOOLS -> later(() -> openCatalog(player, View.TOOLS, 0));
+                case SLOT_ARMOR -> later(() -> openCatalog(player, View.ARMOR, 0));
+                default -> { }
             }
             return;
         }
@@ -318,7 +348,6 @@ public final class MfGui implements Listener {
         }
     }
 
-    /** Открываем следующий экран на следующем тике — нельзя менять инвентарь прямо из обработчика клика. */
     private void later(Runnable action) {
         plugin.getServer().getScheduler().runTask(plugin, action);
     }
@@ -328,6 +357,20 @@ public final class MfGui implements Listener {
             return;
         }
         String id = holder.ids.get(index);
+        if (holder.view == View.FURNACES) {
+            EssenceFurnaceItems.Def def = furnaces.get(id);
+            if (def != null) {
+                deliver(player, furnaces.create(def.tier(), 1), def.displayName());
+            }
+            return;
+        }
+        if (holder.view == View.TOOLS || holder.view == View.ARMOR) {
+            GearItems.Def def = gear.get(id);
+            if (def != null) {
+                deliver(player, gear.create(def.id()), def.displayName());
+            }
+            return;
+        }
         if (holder.view == View.INGREDIENTS) {
             IngredientItems.Def ing = ingredients.get(id);
             if (ing != null) {
@@ -337,10 +380,9 @@ public final class MfGui implements Listener {
         }
         if (holder.view == View.FARMLANDS) {
             FarmlandDefinition def = farmlandRegistry.get(id);
-            if (def == null) {
-                return;
+            if (def != null) {
+                deliver(player, farmlandItem.create(def, 1), def.displayName());
             }
-            deliver(player, farmlandItem.create(def, 1), def.displayName());
             return;
         }
         if (holder.view == View.ESSENCES) {
@@ -359,7 +401,6 @@ public final class MfGui implements Listener {
                 seeds ? def.seedName() : def.displayName());
     }
 
-    /** Кладёт предмет игроку (при полном инвентаре — под ноги) и пишет подтверждение в actionbar. */
     private static void deliver(Player player, ItemStack stack, String name) {
         for (ItemStack left : player.getInventory().addItem(stack).values()) {
             player.getWorld().dropItemNaturally(player.getLocation(), left);
@@ -367,5 +408,3 @@ public final class MfGui implements Listener {
         player.sendActionBar(Component.text("Выдано: " + name, NamedTextColor.GREEN));
     }
 }
-
-

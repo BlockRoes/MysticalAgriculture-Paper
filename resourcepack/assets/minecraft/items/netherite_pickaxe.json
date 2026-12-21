@@ -1,0 +1,20 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/netherite_pickaxe"
+    },
+    "cases": [
+      {
+        "when": "supremium_pickaxe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/supremium_pickaxe"
+        },
+        "item_name": "Супремиевая кирка"
+      }
+    ]
+  }
+}

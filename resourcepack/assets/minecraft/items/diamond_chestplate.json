@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_chestplate"
+    },
+    "cases": [
+      {
+        "when": "inferium_chestplate",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_chestplate"
+        },
+        "item_name": "Инфериевый нагрудник"
+      },
+      {
+        "when": "prudentium_chestplate",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_chestplate"
+        },
+        "item_name": "Прудентиевый нагрудник"
+      },
+      {
+        "when": "tercium_chestplate",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_chestplate"
+        },
+        "item_name": "Терциевый нагрудник"
+      },
+      {
+        "when": "imperium_chestplate",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_chestplate"
+        },
+        "item_name": "Империевый нагрудник"
+      }
+    ]
+  }
+}

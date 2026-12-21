@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_hoe"
+    },
+    "cases": [
+      {
+        "when": "inferium_hoe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_hoe"
+        },
+        "item_name": "Инфериевая мотыга"
+      },
+      {
+        "when": "prudentium_hoe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_hoe"
+        },
+        "item_name": "Прудентиевая мотыга"
+      },
+      {
+        "when": "tercium_hoe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_hoe"
+        },
+        "item_name": "Терциевая мотыга"
+      },
+      {
+        "when": "imperium_hoe",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_hoe"
+        },
+        "item_name": "Империевая мотыга"
+      }
+    ]
+  }
+}

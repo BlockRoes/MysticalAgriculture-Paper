@@ -20,6 +20,10 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
     private TierRecipes tierRecipes;
     private IngredientItems ingredientItems;
     private SeedRecipes seedRecipes;
+    private EssenceFurnaceItems furnaceItems;
+    private GearItems gearItems;
+    private GearRecipes gearRecipes;
+    private GearListener gearListener;
     private FarmlandManager farmlandManager;
     private FarmManager farmManager;
     private MobDropListener mobDropListener;
@@ -40,6 +44,8 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         tierItems.load(getConfig());
         ingredientItems = new IngredientItems(this);
         ingredientItems.load(getConfig());
+        furnaceItems = new EssenceFurnaceItems(this);
+        gearItems = new GearItems(this);
 
         farmlandManager = new FarmlandManager(this, farmlandRegistry, cropRegistry, farmlandItem);
         farmlandManager.load();
@@ -48,7 +54,6 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         farmManager = new FarmManager(this, cropRegistry, seedItem, essenceItem, farmlandManager);
         farmManager.load();
         farmManager.startTasks();
-        // через тик: мигрировать старые фермы (WHEAT → воздух) и поднять ItemDisplay/Interaction в загруженных чанках
         getServer().getScheduler().runTask(this, () -> {
             farmlandManager.refreshAll();
             farmManager.refreshAll();
@@ -62,11 +67,26 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         mobDropListener.load(getConfig());
         getServer().getPluginManager().registerEvents(mobDropListener, this);
 
+        getServer().getPluginManager().registerEvents(new EssenceFurnaceListener(furnaceItems), this);
+
+        gearListener = new GearListener(this, gearItems);
+        gearListener.start();
+        getServer().getPluginManager().registerEvents(gearListener, this);
+
         tierRecipes = new TierRecipes(this, tierItems, ingredientItems);
         int templates = tierRecipes.register();
         getServer().getPluginManager().registerEvents(tierRecipes, this);
         getLogger().info("Рецептов тировых эссенций и кристаллов инфузии: " + TierRecipes.recipeCount()
                 + " (шаблонов Bukkit: " + templates + ")");
+
+        gearRecipes = new GearRecipes(this, tierItems, ingredientItems, furnaceItems, gearItems);
+        int gearTemplates = gearRecipes.register();
+        getServer().getPluginManager().registerEvents(gearRecipes, this);
+        getLogger().info("Рецептов печей, инструментов и брони: " + GearRecipes.recipeCount()
+                + " (печей: " + furnaceItems.tiers().size()
+                + ", инструментов: " + gearItems.toolIds().size()
+                + ", брони: " + gearItems.armorIds().size()
+                + "; шаблонов Bukkit: " + gearTemplates + ")");
 
         seedRecipes = new SeedRecipes(this, cropRegistry, seedItem, essenceItem, tierItems, ingredientItems);
         seedRecipes.load(getConfig());
@@ -74,34 +94,38 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         logSeedRecipes();
 
         MfGui gui = new MfGui(this, cropRegistry, seedItem, essenceItem, farmlandRegistry, farmlandItem, tierItems,
-                ingredientItems);
+                ingredientItems, furnaceItems, gearItems);
         getServer().getPluginManager().registerEvents(gui, this);
 
         PluginCommand command = getCommand("mf");
         if (command != null) {
             MfCommand mf = new MfCommand(this, cropRegistry, seedItem, essenceItem,
-                    farmlandRegistry, farmlandItem, tierItems, ingredientItems, gui, mobDropListener);
+                    farmlandRegistry, farmlandItem, tierItems, ingredientItems,
+                    furnaceItems, gearItems, gui, mobDropListener);
             command.setExecutor(mf);
             command.setTabCompleter(mf);
         } else {
             getLogger().severe("Команда /mf не найдена в plugin.yml!");
         }
 
-        getLogger().info("MysticalFarms включён: культур = " + cropRegistry.all().size()
-                + ", типов пашен = " + farmlandRegistry.all().size()
-                + ", тировых предметов = " + tierItems.ids().size()
-                + ", рецептов тиров = " + TierRecipes.recipeCount()
-                + ", ингредиентов = " + ingredientItems.ids().size()
-                + ", рецептов семян = " + seedRecipes.seedCount()
-                + ", рецептов ингредиентов = " + seedRecipes.ingredientCount()
-                + ", рецептов из эссенций = " + seedRecipes.essenceCount()
-                + ", посаженных ферм = " + farmManager.size()
-                + ", кастомных пашен = " + farmlandManager.size()
+        int totalRecipes = TierRecipes.recipeCount() + GearRecipes.recipeCount()
+                + seedRecipes.seedCount() + seedRecipes.ingredientCount() + seedRecipes.essenceCount();
+        getLogger().info("MysticalFarms запущен: культур = " + cropRegistry.all().size()
+                + ", пашен = " + farmlandRegistry.all().size()
+                + ", печей = " + furnaceItems.tiers().size()
+                + ", снаряжения = " + gearItems.allIds().size()
+                + ", всего рецептов = " + totalRecipes
                 + ", дроп инферия с мобов = " + (mobDropListener.isEnabled() ? "вкл" : "выкл"));
     }
 
     @Override
     public void onDisable() {
+        if (gearListener != null) {
+            gearListener.stop();
+        }
+        if (gearRecipes != null) {
+            gearRecipes.unregister();
+        }
         if (tierRecipes != null) {
             tierRecipes.unregister();
         }
@@ -119,7 +143,6 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         getLogger().info("MysticalFarms выключен.");
     }
 
-    /** Пишет итог по рецептам семян в журнал и полный список рецептов в plugins/MysticalFarms/recipes.txt. */
     private void logSeedRecipes() {
         getLogger().info("Рецептов семян: " + seedRecipes.seedCount() + ", рецептов ингредиентов: "
                 + seedRecipes.ingredientCount() + ", рецептов из эссенций: "
@@ -131,7 +154,6 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         }
     }
 
-    /** Перечитывает config.yml (команда /mf reload). */
     public void reloadAll() {
         reloadConfig();
         cropRegistry.load(getConfig());
@@ -146,5 +168,3 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         farmManager.refreshAll();
     }
 }
-
-

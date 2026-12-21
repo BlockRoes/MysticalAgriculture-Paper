@@ -1,0 +1,44 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/diamond_helmet"
+    },
+    "cases": [
+      {
+        "when": "inferium_helmet",
+        "model": {
+          "type": "model",
+          "model": "item/gear/inferium_helmet"
+        },
+        "item_name": "Инфериевый шлем"
+      },
+      {
+        "when": "prudentium_helmet",
+        "model": {
+          "type": "model",
+          "model": "item/gear/prudentium_helmet"
+        },
+        "item_name": "Прудентиевый шлем"
+      },
+      {
+        "when": "tercium_helmet",
+        "model": {
+          "type": "model",
+          "model": "item/gear/tercium_helmet"
+        },
+        "item_name": "Терциевый шлем"
+      },
+      {
+        "when": "imperium_helmet",
+        "model": {
+          "type": "model",
+          "model": "item/gear/imperium_helmet"
+        },
+        "item_name": "Империевый шлем"
+      }
+    ]
+  }
+}
