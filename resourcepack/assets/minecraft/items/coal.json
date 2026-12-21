@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/coal"
+    },
+    "cases": [
+      {
+        "when": "inferium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/inferium_coal"
+        }
+      },
+      {
+        "when": "prudentium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/prudentium_coal"
+        }
+      },
+      {
+        "when": "tercium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/tercium_coal"
+        }
+      },
+      {
+        "when": "imperium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/imperium_coal"
+        }
+      },
+      {
+        "when": "supremium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/supremium_coal"
+        }
+      },
+      {
+        "when": "insanium_coal",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/insanium_coal"
+        }
+      }
+    ]
+  }
+}

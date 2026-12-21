@@ -1,0 +1,390 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+      "type": "minecraft:select",
+      "property": "minecraft:charge_type",
+      "cases": [
+        {
+          "when": "arrow",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/crossbow_arrow"
+          }
+        },
+        {
+          "when": "rocket",
+          "model": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/crossbow_firework"
+          }
+        }
+      ],
+      "fallback": {
+        "type": "minecraft:condition",
+        "property": "minecraft:using_item",
+        "on_false": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/crossbow"
+        },
+        "on_true": {
+          "type": "minecraft:range_dispatch",
+          "property": "minecraft:crossbow/pull",
+          "fallback": {
+            "type": "minecraft:model",
+            "model": "minecraft:item/crossbow_pulling_0"
+          },
+          "entries": [
+            {
+              "threshold": 0.58,
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/crossbow_pulling_1"
+              }
+            },
+            {
+              "threshold": 1.0,
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/crossbow_pulling_2"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "cases": [
+      {
+        "when": "inferium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/inferium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/inferium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/inferium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/inferium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/inferium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/inferium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "when": "prudentium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/prudentium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/prudentium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/prudentium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/prudentium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/prudentium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/prudentium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "when": "tercium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/tercium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/tercium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/tercium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/tercium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/tercium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/tercium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "when": "imperium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/imperium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/imperium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/imperium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/imperium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/imperium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/imperium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "when": "supremium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/supremium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/supremium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/supremium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/supremium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/supremium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/supremium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "when": "awakened_supremium_crossbow",
+        "model": {
+          "type": "minecraft:select",
+          "property": "minecraft:charge_type",
+          "cases": [
+            {
+              "when": "arrow",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/awakened_supremium_crossbow_arrow"
+              }
+            },
+            {
+              "when": "rocket",
+              "model": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/awakened_supremium_crossbow_firework"
+              }
+            }
+          ],
+          "fallback": {
+            "type": "minecraft:condition",
+            "property": "minecraft:using_item",
+            "on_false": {
+              "type": "minecraft:model",
+              "model": "minecraft:item/gear/awakened_supremium_crossbow"
+            },
+            "on_true": {
+              "type": "minecraft:range_dispatch",
+              "property": "minecraft:crossbow/pull",
+              "fallback": {
+                "type": "minecraft:model",
+                "model": "minecraft:item/gear/awakened_supremium_crossbow_pulling_0"
+              },
+              "entries": [
+                {
+                  "threshold": 0.58,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/awakened_supremium_crossbow_pulling_1"
+                  }
+                },
+                {
+                  "threshold": 1.0,
+                  "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/gear/awakened_supremium_crossbow_pulling_2"
+                  }
+                }
+              ]
+            }
+          }
+        }
+      }
+    ]
+  }
+}

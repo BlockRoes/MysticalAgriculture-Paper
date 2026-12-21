@@ -92,9 +92,9 @@ public final class TierRecipes implements Listener {
         keys.clear();
     }
 
-    /** Число настоящих рецептов игры (6 штук: 4 тировых эссенции + 2 кристалла инфузии). */
+    /** Число настоящих рецептов игры (7 штук: 5 тировых эссенций Prudentium..Insanium + 2 кристалла инфузии). */
     public static int recipeCount() {
-        return 6;
+        return 7;
     }
 
     private boolean isOurs(Recipe recipe) {
@@ -151,6 +151,7 @@ public final class TierRecipes implements Listener {
                 case "prudentium" -> new Match("tercium", false, action);
                 case "tercium" -> new Match("imperium", false, action);
                 case "imperium" -> new Match("supremium", false, action);
+                case "supremium" -> new Match("insanium", false, action);
                 default -> null;
             };
         }

@@ -21,14 +21,17 @@ import org.bukkit.inventory.ShapedRecipe;
 import org.bukkit.inventory.meta.ItemMeta;
 
 /**
- * Рецепты тировых печей (5), инструментов (25) и брони (20) на верстаке 3×3 по оригиналу Mystical Agriculture:
+ * Рецепты тировых печей (5), инструментов (25), луков/арбалетов (12) и брони (20) на верстаке 3×3:
  * <ul>
  *   <li>Печи: {@code " E " / "IFI" / " G "} — сверху эссенция тира, по бокам слитки тира,
  *       снизу самоцвет тира, в центре предыдущая печь (обычная для Инфериевой).</li>
- *   <li>Инструменты и броня: {@code " G " / "ISI" / " G "} — сверху и снизу самоцвет тира,
- *       по бокам слитки тира, в центре предмет предыдущего тира (алмазный для Инфериевого).
- *       Зачарования с центрального предмета переносятся на улучшенный.</li>
+ *   <li>Инструменты, луки, арбалеты и броня (Inferium..Supremium): {@code " G " / "ISI" / " G "} —
+ *       сверху и снизу самоцвет тира, по бокам слитки тира, в центре предмет предыдущего тира
+ *       (алмазный / ванильный лук / арбалет для Инфериевого).</li>
+ *   <li>Пробуждённый Супремиевый лук / арбалет: {@code " E " / "ISI" / " E "} — сверху и снизу
+ *       Инсаниумовая эссенция, по бокам Супремиевые слитки, в центре Супремиевый лук / арбалет.</li>
  * </ul>
+ * Зачарования с центрального предмета переносятся на улучшенный.
  */
 public final class GearRecipes implements Listener {
 
@@ -60,8 +63,7 @@ public final class GearRecipes implements Listener {
         unregister();
         // Шаблон печей: SUGAR крестом + FURNACE в центре
         addCross("mf_furnace_upgrade", Material.FURNACE);
-        // Шаблоны инструментов и брони: SUGAR крестом + DIAMOND_* в центре (все 9 типов покрывают апгрейды всех 5 тиров,
-        // т.к. inferium..imperium тоже имеют базу DIAMOND_*)
+        // Шаблоны инструментов, луков, арбалетов и брони: SUGAR крестом + базовый предмет в центре
         Set<Material> centers = EnumSet.noneOf(Material.class);
         for (GearItems.Piece p : GearItems.Piece.values()) {
             centers.add(p.diamondBase);
@@ -90,9 +92,9 @@ public final class GearRecipes implements Listener {
         keys.clear();
     }
 
-    /** Число реальных рецептов (5 печей + 25 инструментов + 20 брони = 50). */
+    /** Число реальных рецептов (5 печей + 25 инструментов + 6 луков + 6 арбалетов + 20 брони = 62). */
     public static int recipeCount() {
-        return 50;
+        return 62;
     }
 
     private boolean isOurs(Recipe recipe) {
@@ -117,8 +119,30 @@ public final class GearRecipes implements Listener {
         }
         String leftId = ingredients.ingredientId(m[LEFT]);
         String rightId = ingredients.ingredientId(m[RIGHT]);
+        if (leftId == null || !leftId.equals(rightId) || !leftId.endsWith("_ingot")) {
+            return null;
+        }
+        ItemStack center = m[CENTER];
+
+        // 0) Пробуждённый Супремиевый лук / арбалет:
+        //    сверху и снизу Инсаниумовая эссенция, по бокам Супремиевые слитки, в центре Супремиевый лук/арбалет
+        if ("supremium_ingot".equals(leftId)
+                && "insanium".equals(tierItems.tierEssenceId(m[TOP]))
+                && "insanium".equals(tierItems.tierEssenceId(m[BOTTOM]))) {
+            String centerGear = gear.gearId(center);
+            if ("supremium_bow".equals(centerGear) || "supremium_crossbow".equals(centerGear)) {
+                String suffix = "supremium_bow".equals(centerGear) ? "bow" : "crossbow";
+                ItemStack result = gear.create(GearItems.AWAKENED_SUPREMIUM + "_" + suffix);
+                if (result != null && center.hasItemMeta()) {
+                    transferEnchants(center, result);
+                }
+                return result;
+            }
+            return null;
+        }
+
         String bottomId = ingredients.ingredientId(m[BOTTOM]);
-        if (leftId == null || !leftId.equals(rightId) || !leftId.endsWith("_ingot") || bottomId == null || !bottomId.endsWith("_gemstone")) {
+        if (bottomId == null || !bottomId.endsWith("_gemstone")) {
             return null;
         }
         String tier = leftId.substring(0, leftId.length() - "_ingot".length());
@@ -129,11 +153,10 @@ public final class GearRecipes implements Listener {
         if (tierIdx < 0) {
             return null;
         }
-        ItemStack center = m[CENTER];
 
         // 1) Печи: сверху эссенция того же тира, в центре предыдущая печь
         if (center.getType() == Material.FURNACE) {
-            String topTier = tierItems.tierEssenceId(m[TOP]);
+            String topTier = tierItems.tierOf(m[TOP]);
             if (!tier.equals(topTier)) {
                 return null;
             }
@@ -144,7 +167,7 @@ public final class GearRecipes implements Listener {
             return prevTier.equals(furnaces.tierId(center)) ? furnaces.create(tier, 1) : null;
         }
 
-        // 2) Инструменты и броня: сверху тоже самоцвет этого тира, в центре предмет предыдущего тира
+        // 2) Инструменты, луки, арбалеты и броня: сверху тоже самоцвет этого тира, в центре предмет предыдущего тира
         String topId = ingredients.ingredientId(m[TOP]);
         if (!bottomId.equals(topId)) {
             return null;

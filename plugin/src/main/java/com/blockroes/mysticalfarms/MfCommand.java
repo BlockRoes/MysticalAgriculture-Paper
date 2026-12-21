@@ -22,8 +22,8 @@ import org.bukkit.inventory.ItemStack;
 public final class MfCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "mysticalfarms.admin";
-    private static final Set<String> TYPES = Set.of("seed", "essence", "farmland", "item", "furnace", "tool", "armor");
-    private static final String USAGE = "/mf give <seed|essence|farmland|item|furnace|tool|armor> <ключ> [игрок]";
+    private static final Set<String> TYPES = Set.of("seed", "essence", "farmland", "item", "furnace", "tool", "armor", "coal", "apple");
+    private static final String USAGE = "/mf give <seed|essence|farmland|item|furnace|tool|armor|coal|apple> <ключ> [игрок]";
 
     private final MysticalFarmsPlugin plugin;
     private final CropRegistry registry;
@@ -35,13 +35,14 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     private final IngredientItems ingredients;
     private final EssenceFurnaceItems furnaces;
     private final GearItems gear;
+    private final AgradditionsItems agradditions;
     private final MfGui gui;
     private final MobDropListener mobDrops;
 
     public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                      FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
                      IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
-                     MfGui gui, MobDropListener mobDrops) {
+                     AgradditionsItems agradditions, MfGui gui, MobDropListener mobDrops) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -52,6 +53,7 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         this.ingredients = ingredients;
         this.furnaces = furnaces;
         this.gear = gear;
+        this.agradditions = agradditions;
         this.gui = gui;
         this.mobDrops = mobDrops;
     }
@@ -134,10 +136,13 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     }
 
     private boolean isKnownDirectKey(String token) {
+        String low = token.toLowerCase(Locale.ROOT);
         return tierItems.resolve(token) != null
                 || ingredients.resolve(token) != null
                 || furnaces.get(token) != null
-                || gear.get(token) != null;
+                || gear.get(token) != null
+                || (low.endsWith("_coal") && agradditions.getCoal(low) != null)
+                || (low.endsWith("_apple") && agradditions.getApple(low) != null);
     }
 
     private boolean give(CommandSender sender, List<String> t) {
@@ -219,6 +224,26 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 stack = gear.create(g.id());
                 name = g.displayName();
             }
+            case "coal" -> {
+                AgradditionsItems.CoalDef c = agradditions.getCoal(key);
+                if (c == null) {
+                    msg(sender, "Неизвестный уголь: «" + key + "». Доступно: " + String.join(", ", agradditions.coalTiers()),
+                            NamedTextColor.RED);
+                    return true;
+                }
+                stack = agradditions.createCoal(c.tier(), 1);
+                name = c.displayName();
+            }
+            case "apple" -> {
+                AgradditionsItems.AppleDef a = agradditions.getApple(key);
+                if (a == null) {
+                    msg(sender, "Неизвестное яблоко: «" + key + "». Доступно: " + String.join(", ", agradditions.appleTiers()),
+                            NamedTextColor.RED);
+                    return true;
+                }
+                stack = agradditions.createApple(a.tier(), 1);
+                name = a.displayName();
+            }
             case "item" -> {
                 TierItems.Def tier = tierItems.resolve(key);
                 if (tier != null) {
@@ -261,6 +286,20 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                     if (f != null) {
                         stack = furnaces.create(f.tier(), 1);
                         name = f.displayName();
+                    }
+                }
+                if (stack == null && key.toLowerCase(Locale.ROOT).endsWith("_coal")) {
+                    AgradditionsItems.CoalDef c = agradditions.getCoal(key);
+                    if (c != null) {
+                        stack = agradditions.createCoal(c.tier(), 1);
+                        name = c.displayName();
+                    }
+                }
+                if (stack == null && key.toLowerCase(Locale.ROOT).endsWith("_apple")) {
+                    AgradditionsItems.AppleDef a = agradditions.getApple(key);
+                    if (a != null) {
+                        stack = agradditions.createApple(a.tier(), 1);
+                        name = a.displayName();
                     }
                 }
                 if (stack == null) {
@@ -337,6 +376,7 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 options.addAll(ingredients.ids());
                 options.addAll(furnaces.ids());
                 options.addAll(gear.allIds());
+                options.addAll(agradditions.allIds());
                 if (base == 1) {
                     options.addAll(players());
                 }
@@ -357,6 +397,8 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                             case "furnace" -> options.addAll(furnaces.tiers());
                             case "tool" -> options.addAll(gear.toolIds());
                             case "armor" -> options.addAll(gear.armorIds());
+                            case "coal" -> options.addAll(agradditions.coalTiers());
+                            case "apple" -> options.addAll(agradditions.appleTiers());
                             default -> options.addAll(farmlandRegistry.ids());
                         }
                     } else if (idx == base + 2 && base == 1) {

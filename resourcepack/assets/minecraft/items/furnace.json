@@ -12,40 +12,35 @@
         "model": {
           "type": "model",
           "model": "item/furnace/inferium_furnace"
-        },
-        "item_name": "Инфериевая печь"
+        }
       },
       {
         "when": "prudentium_furnace",
         "model": {
           "type": "model",
           "model": "item/furnace/prudentium_furnace"
-        },
-        "item_name": "Прудентиевая печь"
+        }
       },
       {
         "when": "tercium_furnace",
         "model": {
           "type": "model",
           "model": "item/furnace/tercium_furnace"
-        },
-        "item_name": "Терциевая печь"
+        }
       },
       {
         "when": "imperium_furnace",
         "model": {
           "type": "model",
           "model": "item/furnace/imperium_furnace"
-        },
-        "item_name": "Империевая печь"
+        }
       },
       {
         "when": "supremium_furnace",
         "model": {
           "type": "model",
           "model": "item/furnace/supremium_furnace"
-        },
-        "item_name": "Супремиевая печь"
+        }
       }
     ]
   }

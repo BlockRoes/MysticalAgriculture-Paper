@@ -701,6 +701,13 @@
           "model": "item/ingredient/supremium_ingot"
         },
         "item_name": "Супремиевый слиток"
+      },
+      {
+        "when": "insanium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/insanium_essence"
+        }
       }
     ]
   }

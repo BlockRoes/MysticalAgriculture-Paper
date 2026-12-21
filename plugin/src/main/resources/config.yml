@@ -700,6 +700,9 @@ tier_items:
   supremium:
     display_name: "Супремиевая эссенция"
     color: "#F03C32"
+  insanium:
+    display_name: "Инсаниумовая эссенция"
+    color: "#9C32FF"
   infusion_crystal:
     display_name: "Кристалл инфузии"
     color: "#55E678"
@@ -707,6 +710,11 @@ tier_items:
   master_infusion_crystal:
     display_name: "Мастер-кристалл инфузии"
     color: "#C850FF"
+
+# Mystical Agradditions (тировый уголь и тировые яблоки с баффами).
+agradditions:
+  # Длительность каждого эффекта от тирового яблока в секундах (по умолчанию 180 = 3:00, как в оригинальном моде).
+  essence_apple_duration_seconds: 180
 
 # ===========================================================================================
 # Рецепты семян (как в Mystical Agriculture 1.21, рецепт "seeds_vanilla" для верстака 3×3):

@@ -38,6 +38,8 @@ public final class TierItems {
     public static final int DEFAULT_CRYSTAL_USES = 1000;
     /** Порядок тиров: индекс = номер тира − 1. */
     public static final List<String> TIERS = List.of("inferium", "prudentium", "tercium", "imperium", "supremium");
+    /** Все тиры эссенций, включая 6-й тир (Инсаниум из Mystical Agradditions). */
+    public static final List<String> ALL_TIERS = List.of("inferium", "prudentium", "tercium", "imperium", "supremium", "insanium");
 
     public enum Kind { ESSENCE, CRYSTAL, MASTER_CRYSTAL }
 
@@ -87,6 +89,7 @@ public final class TierItems {
         add(s, "tercium", "Терциевая эссенция", 0xFA9628, 3, Kind.ESSENCE);
         add(s, "imperium", "Империевая эссенция", 0x32AAF0, 4, Kind.ESSENCE);
         add(s, "supremium", "Супремиевая эссенция", 0xF03C32, 5, Kind.ESSENCE);
+        add(s, "insanium", "Инсаниумовая эссенция", 0x9C32FF, 6, Kind.ESSENCE);
         add(s, INFUSION_CRYSTAL, "Кристалл инфузии", 0x55E678, 0, Kind.CRYSTAL);
         add(s, MASTER_INFUSION_CRYSTAL, "Мастер-кристалл инфузии", 0xC850FF, 0, Kind.MASTER_CRYSTAL);
 
@@ -220,10 +223,14 @@ public final class TierItems {
 
     private List<Component> essenceLore(Def def) {
         List<Component> lines = new ArrayList<>();
-        String prev = TIERS.get(def.tier() - 2);
+        String prev = ALL_TIERS.get(def.tier() - 2);
         lines.add(line("Тировая эссенция · тир " + def.tier(), NamedTextColor.GRAY));
         lines.add(line("Крафт: 4 × " + nameOfTier(prev) + " крестом + Кристалл инфузии в центре", NamedTextColor.DARK_GRAY));
-        lines.add(line("ПКМ по пашне — превратить её в пашню этого тира", NamedTextColor.YELLOW));
+        if (def.tier() <= 5) {
+            lines.add(line("ПКМ по пашне — превратить её в пашню этого тира", NamedTextColor.YELLOW));
+        } else {
+            lines.add(line("Высший тир · уголь, яблоко и пробуждённое дальнобойное оружие", NamedTextColor.LIGHT_PURPLE));
+        }
         return lines;
     }
 

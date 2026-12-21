@@ -26,27 +26,31 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.plugin.Plugin;
 
 /**
- * Тировые инструменты (25 шт.) и броня (20 шт.) из оригинального Mystical Agriculture 1.21
- * ({@code ModItemTier.java} и {@code ModArmorMaterials.java}).
+ * Тировые инструменты (25 шт.), дальнобойное оружие (6 луков + 6 арбалетов) и броня (20 шт.)
+ * из оригинального Mystical Agriculture 1.21 ({@code ModItemTier.java}, {@code ModArmorMaterials.java},
+ * {@code EssenceBowItem.java}, {@code EssenceCrossbowItem.java}).
  * Для брони задаётся {@link EquippableComponent} с моделью {@code mysticalfarms:<tier>},
  * чтобы надетые доспехи отображались текстурами из ресурс-пака Paper 1.21.4.
  */
 public final class GearItems {
 
     public static final String TYPE = "gear";
+    public static final String AWAKENED_SUPREMIUM = "awakened_supremium";
 
     public enum Kind { TOOL, ARMOR }
 
     public enum Piece {
-        SWORD("sword", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_SWORD, Material.NETHERITE_SWORD, "меч", "m"),
-        PICKAXE("pickaxe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_PICKAXE, Material.NETHERITE_PICKAXE, "кирка", "f"),
-        AXE("axe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_AXE, Material.NETHERITE_AXE, "топор", "m"),
-        SHOVEL("shovel", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_SHOVEL, Material.NETHERITE_SHOVEL, "лопата", "f"),
-        HOE("hoe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_HOE, Material.NETHERITE_HOE, "мотыга", "f"),
-        HELMET("helmet", Kind.ARMOR, EquipmentSlotGroup.HEAD, EquipmentSlot.HEAD, Material.DIAMOND_HELMET, Material.NETHERITE_HELMET, "шлем", "m"),
-        CHESTPLATE("chestplate", Kind.ARMOR, EquipmentSlotGroup.CHEST, EquipmentSlot.CHEST, Material.DIAMOND_CHESTPLATE, Material.NETHERITE_CHESTPLATE, "нагрудник", "m"),
-        LEGGINGS("leggings", Kind.ARMOR, EquipmentSlotGroup.LEGS, EquipmentSlot.LEGS, Material.DIAMOND_LEGGINGS, Material.NETHERITE_LEGGINGS, "поножи", "p"),
-        BOOTS("boots", Kind.ARMOR, EquipmentSlotGroup.FEET, EquipmentSlot.FEET, Material.DIAMOND_BOOTS, Material.NETHERITE_BOOTS, "ботинки", "p");
+        SWORD("sword", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_SWORD, Material.NETHERITE_SWORD, "меч", "m", false),
+        PICKAXE("pickaxe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_PICKAXE, Material.NETHERITE_PICKAXE, "кирка", "f", false),
+        AXE("axe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_AXE, Material.NETHERITE_AXE, "топор", "m", false),
+        SHOVEL("shovel", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_SHOVEL, Material.NETHERITE_SHOVEL, "лопата", "f", false),
+        HOE("hoe", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.DIAMOND_HOE, Material.NETHERITE_HOE, "мотыга", "f", false),
+        BOW("bow", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.BOW, Material.BOW, "лук", "m", true),
+        CROSSBOW("crossbow", Kind.TOOL, EquipmentSlotGroup.MAINHAND, null, Material.CROSSBOW, Material.CROSSBOW, "арбалет", "m", true),
+        HELMET("helmet", Kind.ARMOR, EquipmentSlotGroup.HEAD, EquipmentSlot.HEAD, Material.DIAMOND_HELMET, Material.NETHERITE_HELMET, "шлем", "m", false),
+        CHESTPLATE("chestplate", Kind.ARMOR, EquipmentSlotGroup.CHEST, EquipmentSlot.CHEST, Material.DIAMOND_CHESTPLATE, Material.NETHERITE_CHESTPLATE, "нагрудник", "m", false),
+        LEGGINGS("leggings", Kind.ARMOR, EquipmentSlotGroup.LEGS, EquipmentSlot.LEGS, Material.DIAMOND_LEGGINGS, Material.NETHERITE_LEGGINGS, "поножи", "p", false),
+        BOOTS("boots", Kind.ARMOR, EquipmentSlotGroup.FEET, EquipmentSlot.FEET, Material.DIAMOND_BOOTS, Material.NETHERITE_BOOTS, "ботинки", "p", false);
 
         public final String key;
         public final Kind kind;
@@ -56,9 +60,10 @@ public final class GearItems {
         public final Material netheriteBase;
         public final String ruNoun;
         public final String gender;
+        public final boolean ranged;
 
         Piece(String key, Kind kind, EquipmentSlotGroup slotGroup, EquipmentSlot equipSlot,
-              Material diamondBase, Material netheriteBase, String ruNoun, String gender) {
+              Material diamondBase, Material netheriteBase, String ruNoun, String gender, boolean ranged) {
             this.key = key;
             this.kind = kind;
             this.slotGroup = slotGroup;
@@ -67,6 +72,7 @@ public final class GearItems {
             this.netheriteBase = netheriteBase;
             this.ruNoun = ruNoun;
             this.gender = gender;
+            this.ranged = ranged;
         }
     }
 
@@ -85,7 +91,9 @@ public final class GearItems {
             int bootsDef,
             double toughness,
             double knockbackRes,
-            boolean unbreakable) {
+            boolean unbreakable,
+            float drawSpeedMulti,
+            float rangedBonusDamage) {
         public String adjective(String gender) {
             return switch (gender) {
                 case "f" -> adjF;
@@ -136,34 +144,53 @@ public final class GearItems {
         this.gearKindKey = new NamespacedKey(plugin, "gear_kind");
         this.tiers = List.of(
                 new TierStats("inferium", "Инфериевый", "Инфериевая", "Инфериевые", 0x82D628,
-                        2000, 4.0, 40, 3, 8, 6, 4, 2.0, 0.0, false),
+                        2000, 4.0, 40, 3, 8, 6, 4, 2.0, 0.0, false, 1.10f, 1.0f),
                 new TierStats("prudentium", "Прудентиевый", "Прудентиевая", "Прудентиевые", 0x46BE3C,
-                        2800, 6.0, 60, 4, 8, 7, 4, 2.25, 0.0, false),
+                        2800, 6.0, 60, 4, 8, 7, 4, 2.25, 0.0, false, 1.20f, 1.5f),
                 new TierStats("tercium", "Терциевый", "Терциевая", "Терциевые", 0xE68228,
-                        4000, 9.0, 80, 4, 9, 8, 5, 2.5, 0.0, false),
+                        4000, 9.0, 80, 4, 9, 8, 5, 2.5, 0.0, false, 1.35f, 2.0f),
                 new TierStats("imperium", "Империевый", "Империевая", "Империевые", 0x3CB4F0,
-                        6000, 13.0, 140, 5, 9, 8, 5, 2.75, 0.0, false),
+                        6000, 13.0, 140, 5, 9, 8, 5, 2.75, 0.0, false, 1.55f, 2.5f),
                 new TierStats("supremium", "Супремиевый", "Супремиевая", "Супремиевые", 0xF03C32,
-                        0, 20.0, 280, 5, 10, 8, 6, 3.0, 0.1, true)
+                        0, 20.0, 280, 5, 10, 8, 6, 3.0, 0.1, true, 1.80f, 3.0f)
         );
+        TierStats awakened = new TierStats(
+                AWAKENED_SUPREMIUM, "Пробуждённый Супремиевый", "Пробуждённая Супремиевая", "Пробуждённые Супремиевые",
+                0xFF5522, 0, 25.0, 320, 6, 11, 9, 7, 3.5, 0.15, true, 2.10f, 4.0f);
+
         for (TierStats t : tiers) {
             for (Piece p : Piece.values()) {
-                String id = t.tier() + "_" + p.key;
-                Material base = "supremium".equals(t.tier()) ? p.netheriteBase : p.diamondBase;
-                String name = t.adjective(p.gender) + " " + p.ruNoun;
-                Def def = new Def(id, t, p, base, name);
-                defs.put(id, def);
-                if (p.kind == Kind.TOOL) {
-                    toolIds.add(id);
-                } else {
-                    armorIds.add(id);
-                }
+                registerPiece(t, p);
             }
+        }
+        // Пробуждённый Супремиевый лук и арбалет (6-я ступень дальнобойного оружия)
+        registerPiece(awakened, Piece.BOW);
+        registerPiece(awakened, Piece.CROSSBOW);
+    }
+
+    private void registerPiece(TierStats t, Piece p) {
+        String id = t.tier() + "_" + p.key;
+        Material base = ("supremium".equals(t.tier()) || AWAKENED_SUPREMIUM.equals(t.tier()))
+                ? p.netheriteBase : p.diamondBase;
+        String name = t.adjective(p.gender) + " " + p.ruNoun;
+        Def def = new Def(id, t, p, base, name);
+        defs.put(id, def);
+        if (p.kind == Kind.TOOL) {
+            toolIds.add(id);
+        } else {
+            armorIds.add(id);
         }
     }
 
     public Def get(String id) {
-        return id == null ? null : defs.get(id.toLowerCase(Locale.ROOT));
+        if (id == null) {
+            return null;
+        }
+        String k = id.toLowerCase(Locale.ROOT).trim();
+        if (k.startsWith("tertium_")) {
+            k = "tercium_" + k.substring("tertium_".length());
+        }
+        return defs.get(k);
     }
 
     public List<String> toolIds() {
@@ -198,7 +225,9 @@ public final class GearItems {
         meta.setCustomModelDataComponent(cmd);
 
         List<Component> lore = new ArrayList<>();
-        if (p.kind == Kind.TOOL) {
+        if (p.ranged) {
+            applyRangedMeta(meta, def, lore);
+        } else if (p.kind == Kind.TOOL) {
             applyToolMeta(meta, def, lore);
         } else {
             applyArmorMeta(meta, def, lore);
@@ -213,6 +242,30 @@ public final class GearItems {
 
         stack.setItemMeta(meta);
         return stack;
+    }
+
+    private void applyRangedMeta(ItemMeta meta, Def def, List<Component> lore) {
+        TierStats t = def.tier();
+        Piece p = def.piece();
+
+        if (t.unbreakable()) {
+            meta.setUnbreakable(true);
+        } else if (meta instanceof Damageable dmg) {
+            dmg.setMaxDamage(t.toolDurability());
+        }
+
+        lore.add(line("Дальнобойное оружие Mystical Agriculture", NamedTextColor.GRAY));
+        lore.add(line("Бонус урона стрелы: +" + String.format(Locale.US, "%.1f", t.rangedBonusDamage()), NamedTextColor.GREEN));
+        lore.add(line("Ускорение выстрела: ×" + String.format(Locale.US, "%.2f", t.drawSpeedMulti()), NamedTextColor.AQUA));
+        if (t.unbreakable()) {
+            lore.add(line("Прочность: неразрушимый", NamedTextColor.GOLD));
+        } else {
+            lore.add(line("Прочность: " + t.toolDurability(), NamedTextColor.DARK_GRAY));
+        }
+        if (AWAKENED_SUPREMIUM.equals(t.tier())) {
+            String prevName = p == Piece.BOW ? "Супремиевый лук" : "Супремиевый арбалет";
+            lore.add(line("Крафт: 2 × Инсаниумовая эссенция + 2 × Супремиевый слиток + " + prevName, NamedTextColor.DARK_GRAY));
+        }
     }
 
     private void applyToolMeta(ItemMeta meta, Def def, List<Component> lore) {
@@ -301,7 +354,7 @@ public final class GearItems {
         }
     }
 
-    /** Возвращает gear_id ("inferium_sword".."supremium_boots"), если это предмет снаряжения, иначе null. */
+    /** Возвращает gear_id ("inferium_sword".."awakened_supremium_crossbow"), если это предмет снаряжения, иначе null. */
     public String gearId(ItemStack stack) {
         if (stack == null || stack.getType().isAir() || !stack.hasItemMeta()) {
             return null;
@@ -314,7 +367,7 @@ public final class GearItems {
         return id != null && defs.containsKey(id) ? id : null;
     }
 
-    /** Возвращает тир снаряжения ("inferium".."supremium"), если это наш предмет, иначе null. */
+    /** Возвращает тир снаряжения ("inferium".."awakened_supremium"), если это наш предмет, иначе null. */
     public String gearTier(ItemStack stack) {
         String id = gearId(stack);
         if (id == null) {
@@ -324,7 +377,7 @@ public final class GearItems {
         return d == null ? null : d.tier().tier();
     }
 
-    /** Обычный ванильный алмазный предмет (без нашего PDC gear_id; чары разрешены). */
+    /** Обычный ванильный предмет-основа (без нашего PDC gear_id; чары разрешены). */
     public boolean isPlainVanillaBase(ItemStack stack, Material expected) {
         return stack != null && stack.getType() == expected && gearId(stack) == null;
     }

@@ -25,7 +25,7 @@ import org.bukkit.inventory.meta.ItemMeta;
  *
  * <p>Раскладка меню (27 слотов):
  * верхний ряд категорий — 10 «Семена», 12 «Эссенции», 14 «Пашни», 16 «Ингредиенты»;
- * нижний ряд категорий — 20 «Печи», 22 «Инструменты», 24 «Броня».
+ * нижний ряд категорий — 19 «Печи», 21 «Инструменты», 23 «Броня», 25 «Уголь и еда».
  */
 public final class MfGui implements Listener {
 
@@ -40,11 +40,12 @@ public final class MfGui implements Listener {
     private static final int SLOT_ESSENCES = 12;
     private static final int SLOT_FARMLANDS = 14;
     private static final int SLOT_INGREDIENTS = 16;
-    private static final int SLOT_FURNACES = 20;
-    private static final int SLOT_TOOLS = 22;
-    private static final int SLOT_ARMOR = 24;
+    private static final int SLOT_FURNACES = 19;
+    private static final int SLOT_TOOLS = 21;
+    private static final int SLOT_ARMOR = 23;
+    private static final int SLOT_COAL_FOOD = 25;
 
-    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS, FURNACES, TOOLS, ARMOR }
+    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS, FURNACES, TOOLS, ARMOR, COAL_FOOD }
 
     public static final class Holder implements InventoryHolder {
         private final View view;
@@ -74,10 +75,12 @@ public final class MfGui implements Listener {
     private final IngredientItems ingredients;
     private final EssenceFurnaceItems furnaces;
     private final GearItems gear;
+    private final AgradditionsItems agradditions;
 
     public MfGui(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                  FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
-                 IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear) {
+                 IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
+                 AgradditionsItems agradditions) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -88,6 +91,7 @@ public final class MfGui implements Listener {
         this.ingredients = ingredients;
         this.furnaces = furnaces;
         this.gear = gear;
+        this.agradditions = agradditions;
     }
 
     public void open(Player player) {
@@ -132,6 +136,11 @@ public final class MfGui implements Listener {
         inv.setItem(SLOT_ARMOR, icon(armorIcon != null ? armorIcon : new ItemStack(Material.NETHERITE_CHESTPLATE),
                 "Броня", NamedTextColor.BLUE,
                 "Комплектов: 5 (" + gear.armorIds().size() + " предметов)", "Нажмите, чтобы открыть каталог"));
+        ItemStack coalFoodIcon = agradditions.createApple("insanium", 1);
+        inv.setItem(SLOT_COAL_FOOD, icon(coalFoodIcon != null ? coalFoodIcon : new ItemStack(Material.APPLE),
+                "Уголь и еда", NamedTextColor.DARK_PURPLE,
+                "Угля: " + agradditions.coalIds().size() + " · Яблок: " + agradditions.appleIds().size(),
+                "Нажмите, чтобы открыть каталог"));
 
         player.openInventory(inv);
     }
@@ -145,6 +154,7 @@ public final class MfGui implements Listener {
             case FURNACES -> "Печи";
             case TOOLS -> "Инструменты";
             case ARMOR -> "Броня";
+            case COAL_FOOD -> "Уголь и еда";
             default -> "MysticalFarms";
         };
     }
@@ -161,6 +171,7 @@ public final class MfGui implements Listener {
             case FURNACES -> ids.addAll(furnaces.tiers());
             case TOOLS -> ids.addAll(gear.toolIds());
             case ARMOR -> ids.addAll(gear.armorIds());
+            case COAL_FOOD -> ids.addAll(agradditions.allIds());
             case ESSENCES -> {
                 ids.addAll(tierItems.ids());
                 for (CropDefinition def : registry.all()) {
@@ -189,6 +200,14 @@ public final class MfGui implements Listener {
                 break;
             }
             String id = ids.get(index);
+            if (view == View.COAL_FOOD) {
+                ItemStack stack = id.endsWith("_coal") ? agradditions.createCoal(id, 1) : agradditions.createApple(id, 1);
+                if (stack != null) {
+                    appendHint(stack, id);
+                    inv.setItem(slot, stack);
+                }
+                continue;
+            }
             if (view == View.FURNACES) {
                 ItemStack stack = furnaces.create(id, 1);
                 if (stack != null) {
@@ -324,6 +343,7 @@ public final class MfGui implements Listener {
                 case SLOT_FURNACES -> later(() -> openCatalog(player, View.FURNACES, 0));
                 case SLOT_TOOLS -> later(() -> openCatalog(player, View.TOOLS, 0));
                 case SLOT_ARMOR -> later(() -> openCatalog(player, View.ARMOR, 0));
+                case SLOT_COAL_FOOD -> later(() -> openCatalog(player, View.COAL_FOOD, 0));
                 default -> { }
             }
             return;
@@ -357,6 +377,20 @@ public final class MfGui implements Listener {
             return;
         }
         String id = holder.ids.get(index);
+        if (holder.view == View.COAL_FOOD) {
+            if (id.endsWith("_coal")) {
+                AgradditionsItems.CoalDef c = agradditions.getCoal(id);
+                if (c != null) {
+                    deliver(player, agradditions.createCoal(c.tier(), 1), c.displayName());
+                }
+            } else {
+                AgradditionsItems.AppleDef a = agradditions.getApple(id);
+                if (a != null) {
+                    deliver(player, agradditions.createApple(a.tier(), 1), a.displayName());
+                }
+            }
+            return;
+        }
         if (holder.view == View.FURNACES) {
             EssenceFurnaceItems.Def def = furnaces.get(id);
             if (def != null) {

@@ -5,11 +5,14 @@ import java.util.Set;
 import java.util.UUID;
 import org.bukkit.Bukkit;
 import org.bukkit.GameMode;
+import org.bukkit.entity.AbstractArrow;
+import org.bukkit.entity.Entity;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
 import org.bukkit.event.Listener;
 import org.bukkit.event.entity.EntityDamageEvent;
+import org.bukkit.event.entity.EntityShootBowEvent;
 import org.bukkit.event.player.PlayerQuitEvent;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.potion.PotionEffect;
@@ -17,8 +20,8 @@ import org.bukkit.potion.PotionEffectType;
 import org.bukkit.scheduler.BukkitTask;
 
 /**
- * Бонус полного комплекта Супремиевой брони (как в Mystical Agriculture):
- * полёт в выживании, постоянная огнестойкость и отсутствие урона от падения.
+ * Бонусы полного комплекта Супремиевой брони (полёт в выживании, огнестойкость, иммунитет к падению)
+ * и усиление выстрелов из тировых луков и арбалетов (бонусный урон стрелы и ускорение полёта).
  */
 public final class GearListener implements Listener {
 
@@ -34,7 +37,7 @@ public final class GearListener implements Listener {
 
     public void start() {
         stop();
-        task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 20L, 20L);
+        task = Bukkit.getScheduler().runTaskTimer(plugin, this::tick, 10L, 10L);
     }
 
     public void stop() {
@@ -42,8 +45,8 @@ public final class GearListener implements Listener {
             task.cancel();
             task = null;
         }
-        for (UUID uuid : Set.copyOf(flightGranted)) {
-            Player p = Bukkit.getPlayer(uuid);
+        for (UUID id : flightGranted) {
+            Player p = Bukkit.getPlayer(id);
             if (p != null) {
                 revokeFlight(p);
             }
@@ -85,6 +88,27 @@ public final class GearListener implements Listener {
         if (gm == GameMode.SURVIVAL || gm == GameMode.ADVENTURE) {
             player.setFlying(false);
             player.setAllowFlight(false);
+        }
+    }
+
+    @EventHandler(priority = EventPriority.HIGH, ignoreCancelled = true)
+    public void onShootBow(EntityShootBowEvent event) {
+        ItemStack bow = event.getBow();
+        String id = gear.gearId(bow);
+        if (id == null) {
+            return;
+        }
+        GearItems.Def def = gear.get(id);
+        if (def == null || !def.piece().ranged) {
+            return;
+        }
+        GearItems.TierStats t = def.tier();
+        Entity projectile = event.getProjectile();
+        // Плавное ускорение полёта снаряда (1.025x для Инфериевого .. 1.275x для Пробуждённого Супремиевого)
+        double velMul = 1.0 + (t.drawSpeedMulti() - 1.0) * 0.25;
+        projectile.setVelocity(projectile.getVelocity().multiply(velMul));
+        if (projectile instanceof AbstractArrow arrow) {
+            arrow.setDamage(arrow.getDamage() + t.rangedBonusDamage());
         }
     }
 

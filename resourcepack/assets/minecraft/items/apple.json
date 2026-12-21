@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:select",
+    "property": "minecraft:custom_model_data",
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "minecraft:item/apple"
+    },
+    "cases": [
+      {
+        "when": "inferium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/inferium_apple"
+        }
+      },
+      {
+        "when": "prudentium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/prudentium_apple"
+        }
+      },
+      {
+        "when": "tercium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/tercium_apple"
+        }
+      },
+      {
+        "when": "imperium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/imperium_apple"
+        }
+      },
+      {
+        "when": "supremium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/supremium_apple"
+        }
+      },
+      {
+        "when": "insanium_apple",
+        "model": {
+          "type": "minecraft:model",
+          "model": "minecraft:item/agradditions/insanium_apple"
+        }
+      }
+    ]
+  }
+}
