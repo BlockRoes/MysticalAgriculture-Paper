@@ -278,9 +278,42 @@ public final class SeedRecipes implements Listener {
                 continue;
             }
             int amount = Math.max(1, Math.min(mat.getMaxStackSize(), c.getInt("amount", 1)));
-            List<String> rows = c.getStringList("shape");
+            Material outMat = mat;
+            if (c.isList("shapeless")) {
+                List<Ing> list = new ArrayList<>();
+                for (String spec : c.getStringList("shapeless")) {
+                    Ing ing = ing(spec, where + ".shapeless");
+                    if (ing == null) {
+                        list = null;
+                        break;
+                    }
+                    list.add(ing);
+                    if (crops.byId(ing.spec()) != null) {
+                        coveredEssences.add(ing.spec());
+                    }
+                }
+                if (list == null || list.isEmpty() || list.size() > 9) {
+                    continue;
+                }
+                List<String> sorted = new ArrayList<>();
+                for (Ing i : list) {
+                    sorted.add(i.spec());
+                }
+                sorted.sort(null);
+                String patternKey = "shapeless:" + String.join(",", sorted);
+                if (!seenPatterns.add(patternKey)) {
+                    log.warning(where + ": дублирующийся бесформенный рецепт — пропущен.");
+                    continue;
+                }
+                recipes.add(new Def(id.toLowerCase(Locale.ROOT), Kind.ESSENCE, null, null, list,
+                        () -> new ItemStack(outMat, 1), amount, outMat.name(),
+                        "shapeless " + specs(list)));
+                essenceCount++;
+                continue;
+            }
+            List<String> rows = trimShape(c.getStringList("shape"));
             if (rows.isEmpty() || rows.size() > 3) {
-                log.warning(where + ": shape должен содержать 1..3 строки — пропущен.");
+                log.warning(where + ": shape должен содержать 1..3 непустых строки — пропущен.");
                 continue;
             }
             Map<Character, Ing> map;
@@ -309,19 +342,23 @@ public final class SeedRecipes implements Listener {
                     log.warning(where + ": при указании essence в shape допустимы только 'E' и пробел — пропущен.");
                     continue;
                 }
-                String patternKey = essenceId + "|" + String.join("/", rows);
-                if (!seenPatterns.add(patternKey)) {
-                    log.warning(where + ": дублирующаяся форма рецепта для " + essenceId + " (" + String.join("/", rows) + ") — пропущен.");
-                    continue;
-                }
                 coveredEssences.add(essenceId);
             } else {
                 map = shapedKeys(rows, c.getConfigurationSection("keys"), where);
                 if (map == null) {
                     continue;
                 }
+                for (Ing i : map.values()) {
+                    if (crops.byId(i.spec()) != null) {
+                        coveredEssences.add(i.spec());
+                    }
+                }
             }
-            Material outMat = mat;
+            String patternKey = canonicalShapedKey(rows, map);
+            if (!seenPatterns.add(patternKey)) {
+                log.warning(where + ": дублирующаяся форма рецепта (" + String.join("/", rows) + ") — пропущен.");
+                continue;
+            }
             recipes.add(new Def(id.toLowerCase(Locale.ROOT), Kind.ESSENCE, rows, map, null,
                     () -> new ItemStack(outMat, 1), amount, outMat.name(),
                     String.join("/", rows) + " " + keyDesc(map)));
@@ -332,6 +369,68 @@ public final class SeedRecipes implements Listener {
                 log.warning("Эссенция " + crop.id() + " не имеет рецепта крафта предмета (essence_recipes).");
             }
         }
+    }
+
+    /** Убирает ведущие/хвостовые пустые строки и столбцы шаблона (как ванильный ShapedRecipePattern.shrink). */
+    private static List<String> trimShape(List<String> raw) {
+        if (raw == null || raw.isEmpty()) {
+            return List.of();
+        }
+        int top = 0;
+        int bottom = raw.size() - 1;
+        while (top <= bottom && raw.get(top).trim().isEmpty()) {
+            top++;
+        }
+        while (bottom >= top && raw.get(bottom).trim().isEmpty()) {
+            bottom--;
+        }
+        if (top > bottom) {
+            return List.of();
+        }
+        int minC = Integer.MAX_VALUE;
+        int maxC = -1;
+        for (int r = top; r <= bottom; r++) {
+            String row = raw.get(r);
+            for (int c = 0; c < row.length(); c++) {
+                if (row.charAt(c) != ' ') {
+                    minC = Math.min(minC, c);
+                    maxC = Math.max(maxC, c);
+                }
+            }
+        }
+        if (maxC < minC) {
+            return List.of();
+        }
+        List<String> out = new ArrayList<>(bottom - top + 1);
+        for (int r = top; r <= bottom; r++) {
+            String row = raw.get(r);
+            StringBuilder sb = new StringBuilder(maxC - minC + 1);
+            for (int c = minC; c <= maxC; c++) {
+                sb.append(c < row.length() ? row.charAt(c) : ' ');
+            }
+            out.add(sb.toString());
+        }
+        return out;
+    }
+
+    /** Канонический ключ shaped-рецепта с учётом горизонтального зеркалирования. */
+    private static String canonicalShapedKey(List<String> rows, Map<Character, Ing> map) {
+        String a = encodeShaped(rows, map, false);
+        String b = encodeShaped(rows, map, true);
+        return "shaped:" + (a.compareTo(b) <= 0 ? a : b);
+    }
+
+    private static String encodeShaped(List<String> rows, Map<Character, Ing> map, boolean mirror) {
+        StringBuilder sb = new StringBuilder();
+        for (String row : rows) {
+            int len = row.length();
+            for (int c = 0; c < len; c++) {
+                char ch = row.charAt(mirror ? len - 1 - c : c);
+                sb.append(ch == ' ' ? "_" : map.get(ch).spec()).append(',');
+            }
+            sb.append('|');
+        }
+        return sb.toString();
     }
 
     private Map<Character, Ing> shapedKeys(List<String> rows, ConfigurationSection k, String where) {
@@ -474,10 +573,20 @@ public final class SeedRecipes implements Listener {
     // Bukkit-шаблоны
     // =====================================================================================
 
+    /** Сигнатуры Bukkit-шаблонов TierRecipes (крест из сахара) — их не дублируем, чтобы TierRecipes срабатывал первым. */
+    private static final Set<String> TIER_TEMPLATE_SIGNATURES = Set.of(
+            "shaped:_,SUGAR,_,|SUGAR,_,SUGAR,|_,SUGAR,_,|",
+            "shaped:_,SUGAR,_,|SUGAR,SUGAR,SUGAR,|_,SUGAR,_,|",
+            "shaped:_,SUGAR,_,|SUGAR,DIAMOND,SUGAR,|_,SUGAR,_,|"
+    );
+
     private void registerTemplates() {
         Map<String, Def> unique = new LinkedHashMap<>();
         for (Def d : recipes) {
-            unique.putIfAbsent(signature(d), d);
+            String sig = signature(d);
+            if (!TIER_TEMPLATE_SIGNATURES.contains(sig)) {
+                unique.putIfAbsent(sig, d);
+            }
         }
         int n = 0;
         for (Map.Entry<String, Def> e : unique.entrySet()) {
@@ -674,8 +783,15 @@ public final class SeedRecipes implements Listener {
         if (recipe == null) {
             return;
         }
-        // рецепты MysticalFarms (тиры/камень инфузии) обрабатывает TierRecipes
+        // рецепты MysticalFarms (тиры/камень инфузии) обрабатывает TierRecipes (HIGH);
+        // если TierRecipes не нашёл тировый рецепт (result == null), проверяем наши эссенции в форме креста
         if (recipe instanceof Keyed keyed && keyed.getKey().getNamespace().equals(anyMfMarker.getNamespace())) {
+            if (inv.getResult() == null) {
+                Match match = match(inv.getMatrix());
+                if (match != null) {
+                    inv.setResult(resultOf(match));
+                }
+            }
             return;
         }
         // ингредиенты/семена/эссенции MysticalFarms не годятся как ванильный сахар или семена пшеницы
@@ -689,7 +805,15 @@ public final class SeedRecipes implements Listener {
 
     @EventHandler(priority = EventPriority.HIGHEST)
     public void onCraft(CraftItemEvent e) {
-        if (!isOurs(e.getRecipe())) {
+        Recipe recipe = e.getRecipe();
+        boolean ours = isOurs(recipe);
+        boolean ourNs = !ours && recipe instanceof Keyed keyed
+                && keyed.getKey().getNamespace().equals(anyMfMarker.getNamespace());
+        if (!ours && !ourNs) {
+            return;
+        }
+        if (ourNs && e.isCancelled()) {
+            // Уже обработано TierRecipes (HIGH)
             return;
         }
         e.setCancelled(true);

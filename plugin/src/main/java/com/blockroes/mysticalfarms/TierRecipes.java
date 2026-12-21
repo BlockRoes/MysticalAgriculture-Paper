@@ -173,16 +173,16 @@ public final class TierRecipes implements Listener {
         if (!isOurs(e.getRecipe())) {
             return;
         }
-        // выдачу делаем вручную: так камень инфузии точно остаётся в сетке при любом клике
-        e.setCancelled(true);
-        if (!(e.getWhoClicked() instanceof Player player)) {
-            return;
-        }
         CraftingInventory inv = e.getInventory();
         ItemStack[] m = inv.getMatrix();
         Match match = match(m);
         if (match == null) {
-            inv.setResult(null);
+            // Официальные рецепты из эссенций в форме креста (снег, пурпур, гранит и т.д.) обработает SeedRecipes (HIGHEST)
+            return;
+        }
+        // выдачу делаем вручную: так камень инфузии точно остаётся в сетке при любом клике
+        e.setCancelled(true);
+        if (!(e.getWhoClicked() instanceof Player player)) {
             return;
         }
         ItemStack one = resultOf(match);

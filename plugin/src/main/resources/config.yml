@@ -1008,83 +1008,216 @@ seed_recipes:
     breeze_essence: {tier: 4, material: "mf:soul_jar_breeze"}
 
 # ===========================================================================================
-# Крафт ванильных предметов и ресурсов из эссенций всех 50 ресурсных и мобьих культур.
-# Все формы уникальны в пределах одной эссенции и не пересекаются с тировым крафтом (крест).
+# Официальные рецепты крафта ванильных предметов и ресурсов из эссенций (Mystical Agriculture 1.21).
+# 205 оригинальных рецептов BlakeBr0/MysticalAgriculture (ветка 1.21, recipe/essence/minecraft/)
+# + 3 прямых рецепта для basalt_essence = 208 рецептов (покрыты все 50/50 эссенций культур).
 # ===========================================================================================
 essence_recipes:
-  dirt: {essence: "dirt_essence", shape: ["EEE"], result: "DIRT", amount: 24}
-  grass_block: {essence: "dirt_essence", shape: ["EE", "EE"], result: "GRASS_BLOCK", amount: 12}
-  cobblestone: {essence: "stone_essence", shape: ["EEE"], result: "COBBLESTONE", amount: 32}
-  stone: {essence: "stone_essence", shape: ["EEE", "E E", "EEE"], result: "STONE", amount: 16}
-  oak_log: {essence: "wood_essence", shape: ["EEE"], result: "OAK_LOG", amount: 16}
-  oak_planks: {essence: "wood_essence", shape: ["EE", "EE"], result: "OAK_PLANKS", amount: 32}
-  ice: {essence: "ice_essence", shape: ["EEE"], result: "ICE", amount: 16}
-  packed_ice: {essence: "ice_essence", shape: ["EEE", "E E", "EEE"], result: "PACKED_ICE", amount: 8}
-  cobbled_deepslate: {essence: "dipslate_essence", shape: ["EEE"], result: "COBBLED_DEEPSLATE", amount: 24}
-  deepslate: {essence: "dipslate_essence", shape: ["EEE", "E E", "EEE"], result: "DEEPSLATE", amount: 16}
-  magma_block: {essence: "fire_essence", shape: ["EEE"], result: "MAGMA_BLOCK", amount: 8}
-  fire_charge: {essence: "fire_essence", shape: ["EEE", "E E", "EEE"], result: "FIRE_CHARGE", amount: 6}
-  clay_ball: {essence: "water_essence", shape: ["EEE"], result: "CLAY_BALL", amount: 24}
-  snow_block: {essence: "water_essence", shape: ["EE", "EE"], result: "SNOW_BLOCK", amount: 12}
-  coal: {essence: "coal_essence", shape: ["EEE", "E E", "EEE"], result: "COAL", amount: 12}
-  amethyst_shard: {essence: "amethyst_essence", shape: ["EEE", "E E", "EEE"], result: "AMETHYST_SHARD", amount: 20}
-  basalt: {essence: "basalt_essence", shape: ["EEE"], result: "BASALT", amount: 24}
-  brain_coral_block: {essence: "coral_essence", shape: ["EEE"], result: "BRAIN_CORAL_BLOCK", amount: 8}
-  tube_coral_block: {essence: "coral_essence", shape: ["EE", "EE"], result: "TUBE_CORAL_BLOCK", amount: 8}
-  honeycomb: {essence: "honey_essence", shape: ["EEE"], result: "HONEYCOMB", amount: 8}
-  honey_block: {essence: "honey_essence", shape: ["EEE", "EEE", "EEE"], result: "HONEY_BLOCK", amount: 4}
-  white_dye: {essence: "dye_essence", shape: ["EEE"], result: "WHITE_DYE", amount: 12}
-  red_dye: {essence: "dye_essence", shape: ["E", "E", "E"], result: "RED_DYE", amount: 12}
-  blue_dye: {essence: "dye_essence", shape: ["EE", "EE"], result: "BLUE_DYE", amount: 12}
-  yellow_dye: {essence: "dye_essence", shape: ["E  ", " E ", "  E"], result: "YELLOW_DYE", amount: 12}
-  wheat: {essence: "nature_essence", shape: ["EEE"], result: "WHEAT", amount: 16}
-  sugar_cane: {essence: "nature_essence", shape: ["E", "E", "E"], result: "SUGAR_CANE", amount: 16}
-  oak_sapling: {essence: "nature_essence", shape: ["EE", "EE"], result: "OAK_SAPLING", amount: 8}
-  netherrack: {essence: "nether_essence", shape: ["EEE"], result: "NETHERRACK", amount: 24}
-  soul_sand: {essence: "nether_essence", shape: ["EE", "EE"], result: "SOUL_SAND", amount: 12}
-  nether_wart: {essence: "nether_essence", shape: ["EEE", "E E", "EEE"], result: "NETHER_WART", amount: 8}
-  copper_ingot: {essence: "copper_essence", shape: ["EEE", "E E", "EEE"], result: "COPPER_INGOT", amount: 6}
-  iron_ingot: {essence: "iron_essence", shape: ["EEE", "E E", "EEE"], result: "IRON_INGOT", amount: 6}
-  obsidian: {essence: "obsidian_essence", shape: ["EEE", "E E", "EEE"], result: "OBSIDIAN", amount: 8}
-  quartz: {essence: "quartz_essence", shape: ["EEE", "E E", "EEE"], result: "QUARTZ", amount: 12}
-  redstone: {essence: "redstone_essence", shape: ["EEE", "E E", "EEE"], result: "REDSTONE", amount: 12}
-  glowstone_dust: {essence: "glowstone_essence", shape: ["EEE", "E E", "EEE"], result: "GLOWSTONE_DUST", amount: 16}
-  prismarine_shard: {essence: "prismarine_essence", shape: ["EEE", "E E", "EEE"], result: "PRISMARINE_SHARD", amount: 16}
-  prismarine_crystals: {essence: "prismarine_essence", shape: ["EEE", "EEE", "EEE"], result: "PRISMARINE_CRYSTALS", amount: 12}
-  sculk: {essence: "sculk_essence", shape: ["EEE", "E E", "EEE"], result: "SCULK", amount: 8}
-  gold_ingot: {essence: "gold_essence", shape: ["EEE", "E E", "EEE"], result: "GOLD_INGOT", amount: 4}
-  lapis_lazuli: {essence: "lapis_lazuli_essence", shape: ["EEE", "E E", "EEE"], result: "LAPIS_LAZULI", amount: 12}
-  end_stone: {essence: "end_essence", shape: ["EEE"], result: "END_STONE", amount: 16}
-  chorus_fruit: {essence: "end_essence", shape: ["EEE", "E E", "EEE"], result: "CHORUS_FRUIT", amount: 8}
-  experience_bottle: {essence: "experience_essence", shape: ["EEE", "E E", "EEE"], result: "EXPERIENCE_BOTTLE", amount: 12}
-  diamond: {essence: "diamond_essence", shape: ["EEE", "EEE", "EEE"], result: "DIAMOND", amount: 1}
-  emerald: {essence: "emerald_essence", shape: ["EEE", "EEE", "EEE"], result: "EMERALD", amount: 1}
-  netherite_scrap: {essence: "netherite_essence", shape: ["EEE", "E E", "EEE"], result: "NETHERITE_SCRAP", amount: 1}
-  netherite_ingot: {essence: "netherite_essence", shape: ["EEE", "EEE", "EEE"], result: "NETHERITE_INGOT", amount: 1}
-  chicken: {essence: "chicken_essence", shape: ["EEE"], result: "CHICKEN", amount: 8}
-  feather: {essence: "chicken_essence", shape: ["E  ", " E ", "  E"], result: "FEATHER", amount: 8}
-  beef: {essence: "cow_essence", shape: ["EEE"], result: "BEEF", amount: 8}
-  leather: {essence: "cow_essence", shape: ["EEE", "E E", "EEE"], result: "LEATHER", amount: 8}
-  cod: {essence: "fish_essence", shape: ["EEE"], result: "COD", amount: 8}
-  salmon: {essence: "fish_essence", shape: ["E  ", " E ", "  E"], result: "SALMON", amount: 8}
-  slime_ball: {essence: "slime_essence", shape: ["EEE", "E E", "EEE"], result: "SLIME_BALL", amount: 8}
-  ink_sac: {essence: "squid_essence", shape: ["EEE"], result: "INK_SAC", amount: 8}
-  porkchop: {essence: "pig_essence", shape: ["EEE"], result: "PORKCHOP", amount: 8}
-  white_wool: {essence: "sheep_essence", shape: ["EEE"], result: "WHITE_WOOL", amount: 8}
-  mutton: {essence: "sheep_essence", shape: ["EE", "EE"], result: "MUTTON", amount: 8}
-  turtle_scute: {essence: "turtle_essence", shape: ["EEE", "E E", "EEE"], result: "TURTLE_SCUTE", amount: 4}
+  acacia_log: {essence: "wood_essence", shape: ["E ", "E ", " E"], result: "ACACIA_LOG", amount: 16}
+  acacia_sapling: {shape: ["E ", "F ", " E"], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "ACACIA_SAPLING", amount: 8}
+  amethyst: {essence: "amethyst_essence", shape: ["EEE", "E E", "EEE"], result: "AMETHYST_SHARD", amount: 20}
+  andesite: {shape: [" E ", "EEE", " Q "], keys: {E: "mf:stone_essence", Q: "mf:quartz_essence"}, result: "ANDESITE", amount: 16}
+  apple: {essence: "nature_essence", shape: ["E  ", " E ", "  E"], result: "APPLE", amount: 8}
   armadillo_scute: {essence: "armadillo_essence", shape: ["EEE", "E E", "EEE"], result: "ARMADILLO_SCUTE", amount: 4}
-  gunpowder: {essence: "creeper_essence", shape: ["EEE"], result: "GUNPOWDER", amount: 6}
-  bone: {essence: "skeleton_essence", shape: ["EEE"], result: "BONE", amount: 8}
-  arrow: {essence: "skeleton_essence", shape: ["E  ", " E ", "  E"], result: "ARROW", amount: 8}
-  string: {essence: "spider_essence", shape: ["EEE"], result: "STRING", amount: 8}
-  spider_eye: {essence: "spider_essence", shape: ["EE", "EE"], result: "SPIDER_EYE", amount: 4}
-  rotten_flesh: {essence: "zombie_essence", shape: ["EEE"], result: "ROTTEN_FLESH", amount: 12}
-  phantom_membrane: {essence: "phantom_essence", shape: ["EEE", "E E", "EEE"], result: "PHANTOM_MEMBRANE", amount: 4}
-  rabbit_hide: {essence: "rabbit_essence", shape: ["EEE"], result: "RABBIT_HIDE", amount: 6}
-  rabbit_foot: {essence: "rabbit_essence", shape: ["EEE", "E E", "EEE"], result: "RABBIT_FOOT", amount: 2}
+  arrow: {essence: "skeleton_essence", shape: ["EEE"], result: "ARROW", amount: 8}
+  bamboo: {essence: "nature_essence", shape: [" E", "E ", " E"], result: "BAMBOO", amount: 12}
+  basalt: {shape: ["EEE", "EFE", "EEE"], keys: {E: "mf:nether_essence", F: "mf:ice_essence"}, result: "BASALT", amount: 20}
+  basalt_from_essence: {essence: "basalt_essence", shape: ["EEE", "E E", "EEE"], result: "BASALT", amount: 24}
+  beef: {essence: "cow_essence", shape: ["EEE"], result: "BEEF", amount: 6}
+  beetroot: {essence: "nature_essence", shape: ["E ", " E", " E"], result: "BEETROOT", amount: 8}
+  birch_log: {essence: "wood_essence", shape: ["  E", "EE "], result: "BIRCH_LOG", amount: 16}
+  birch_sapling: {shape: ["  E", "EF "], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "BIRCH_SAPLING", amount: 8}
+  black_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "BLACK_CONCRETE_POWDER"}, result: "BLACK_CONCRETE", amount: 8}
+  black_dye: {essence: "dye_essence", shape: ["EE ", "  E"], result: "BLACK_DYE", amount: 6}
+  blackstone: {shape: ["EEE", "EFE", "EEE"], keys: {E: "mf:nether_essence", F: "mf:stone_essence"}, result: "BLACKSTONE", amount: 24}
+  blackstone_from_essence: {essence: "basalt_essence", shape: ["EEE", "EEE", "EEE"], result: "BLACKSTONE", amount: 16}
   blaze_rod: {essence: "blaze_essence", shape: ["EEE", "E E", "EEE"], result: "BLAZE_ROD", amount: 6}
-  ender_pearl: {essence: "enderman_essence", shape: ["EEE", "E E", "EEE"], result: "ENDER_PEARL", amount: 4}
-  ghast_tear: {essence: "ghast_essence", shape: ["EEE", "E E", "EEE"], result: "GHAST_TEAR", amount: 2}
+  blue_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "BLUE_CONCRETE_POWDER"}, result: "BLUE_CONCRETE", amount: 8}
+  blue_dye: {essence: "dye_essence", shape: [" E ", "E E"], result: "BLUE_DYE", amount: 6}
+  bone: {essence: "skeleton_essence", shape: ["EEE", "E E", "EEE"], result: "BONE", amount: 12}
+  brain_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "PINK_DYE"}, result: "BRAIN_CORAL", amount: 8}
+  brain_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "PINK_DYE"}, result: "BRAIN_CORAL_BLOCK", amount: 12}
+  brain_coral_fan: {shape: ["E E", " D ", "E E"], keys: {E: "mf:coral_essence", D: "PINK_DYE"}, result: "BRAIN_CORAL_FAN", amount: 6}
   breeze_rod: {essence: "breeze_essence", shape: ["EEE", "E E", "EEE"], result: "BREEZE_ROD", amount: 4}
-  wither_skeleton_skull: {essence: "wither_skeleton_essence", shape: ["EEE", "EEE", "EEE"], result: "WITHER_SKELETON_SKULL", amount: 1}
+  brown_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "BROWN_CONCRETE_POWDER"}, result: "BROWN_CONCRETE", amount: 8}
+  brown_dye: {essence: "dye_essence", shape: [" E", "E ", " E"], result: "BROWN_DYE", amount: 6}
+  brown_mushroom: {shape: ["EFE"], keys: {E: "mf:nature_essence", F: "mf:dirt_essence"}, result: "BROWN_MUSHROOM", amount: 8}
+  bubble_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "MAGENTA_DYE"}, result: "BUBBLE_CORAL", amount: 8}
+  bubble_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "MAGENTA_DYE"}, result: "BUBBLE_CORAL_BLOCK", amount: 12}
+  bubble_coral_fan: {shape: ["E E", " D ", "E E"], keys: {E: "mf:coral_essence", D: "MAGENTA_DYE"}, result: "BUBBLE_CORAL_FAN", amount: 6}
+  cactus: {essence: "nature_essence", shape: ["EEE", " E ", "EEE"], result: "CACTUS", amount: 16}
+  calcite: {shape: ["EEE", "EAE", "EEE"], keys: {E: "mf:stone_essence", A: "mf:amethyst_essence"}, result: "CALCITE", amount: 20}
+  carrot: {essence: "nature_essence", shape: ["  E", "EE "], result: "CARROT", amount: 8}
+  charcoal: {shape: ["EEE", "ECE", "EEE"], keys: {E: "mf:wood_essence", C: "mf:coal_essence"}, result: "CHARCOAL", amount: 12}
+  cherry_log: {essence: "wood_essence", shape: ["  E", " E ", "E  "], result: "CHERRY_LOG", amount: 16}
+  cherry_sapling: {shape: ["  E", " F ", "E  "], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "CHERRY_SAPLING", amount: 8}
+  chicken: {essence: "chicken_essence", shape: ["EEE"], result: "CHICKEN", amount: 6}
+  chorus_fruit: {shape: ["ENE"], keys: {E: "mf:end_essence", N: "mf:nature_essence"}, result: "CHORUS_FRUIT", amount: 8}
+  clay_ball: {shape: ["EF", "FE"], keys: {E: "mf:water_essence", F: "mf:dirt_essence"}, result: "CLAY_BALL", amount: 24}
+  coal: {essence: "coal_essence", shape: ["EEE", "E E", "EEE"], result: "COAL", amount: 12}
+  cobbled_deepslate: {essence: "dipslate_essence", shape: ["EEE", "E E", "EEE"], result: "COBBLED_DEEPSLATE", amount: 24}
+  cobblestone: {essence: "stone_essence", shape: ["EEE", "E E", "EEE"], result: "COBBLESTONE", amount: 24}
+  cocoa_beans: {essence: "nature_essence", shape: ["E  ", "E  ", "  E"], result: "COCOA_BEANS", amount: 8}
+  cod: {essence: "fish_essence", shape: ["E  ", " E ", "  E"], result: "COD", amount: 6}
+  copper_ingot: {essence: "copper_essence", shape: ["EEE", "E E", "EEE"], result: "COPPER_INGOT", amount: 6}
+  creeper_head: {shape: ["EEE", "ESE", "EEE"], keys: {E: "mf:creeper_essence", S: "BONE_BLOCK"}, result: "CREEPER_HEAD", amount: 1}
+  crimson_fungus: {shape: ["EFE"], keys: {E: "mf:nature_essence", F: "mf:nether_essence"}, result: "CRIMSON_FUNGUS", amount: 4}
+  crimson_nylium: {shape: ["ENE", "ENE", "ENE"], keys: {E: "mf:nether_essence", N: "mf:nature_essence"}, result: "CRIMSON_NYLIUM", amount: 20}
+  crimson_stem: {shape: ["ENE"], keys: {E: "mf:wood_essence", N: "mf:nether_essence"}, result: "CRIMSON_STEM", amount: 12}
+  cyan_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "CYAN_CONCRETE_POWDER"}, result: "CYAN_CONCRETE", amount: 8}
+  cyan_dye: {essence: "dye_essence", shape: ["E E", " E "], result: "CYAN_DYE", amount: 6}
+  dark_oak_log: {essence: "wood_essence", shape: ["E", "E", "E"], result: "DARK_OAK_LOG", amount: 16}
+  dark_oak_sapling: {shape: ["E", "F", "E"], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "DARK_OAK_SAPLING", amount: 8}
+  deepslate: {shape: ["EEE", "ECE", "EEE"], keys: {E: "mf:dipslate_essence", C: "mf:coal_essence"}, result: "DEEPSLATE", amount: 20}
+  diamond: {essence: "diamond_essence", shape: ["EEE", "EEE", "EEE"], result: "DIAMOND", amount: 1}
+  diorite: {shape: [" Q ", "EEE", " E "], keys: {E: "mf:stone_essence", Q: "mf:quartz_essence"}, result: "DIORITE", amount: 16}
+  dirt: {essence: "dirt_essence", shape: ["EEE", "E E", "EEE"], result: "DIRT", amount: 24}
+  dripstone: {shape: [" E ", "EAE", " E "], keys: {E: "mf:stone_essence", A: "mf:water_essence"}, result: "DRIPSTONE_BLOCK", amount: 12}
+  egg: {essence: "chicken_essence", shape: ["E E", " E "], result: "EGG", amount: 8}
+  emerald: {essence: "emerald_essence", shape: ["EEE", "EEE", "EEE"], result: "EMERALD", amount: 1}
+  end_stone: {essence: "end_essence", shape: ["EEE", "E E", "EEE"], result: "END_STONE", amount: 24}
+  ender_eye: {shape: ["EEE", "EBE", "EEE"], keys: {E: "mf:enderman_essence", B: "mf:blaze_essence"}, result: "ENDER_EYE", amount: 3}
+  ender_pearl: {essence: "enderman_essence", shape: ["EEE", "E E", "EEE"], result: "ENDER_PEARL", amount: 4}
+  experience_droplet: {essence: "experience_essence", shape: ["EEE", "E E", "EEE"], result: "MYSTICALAGRICULTURE:EXPERIENCE_DROPLET", amount: 8}
+  feather: {essence: "chicken_essence", shape: ["E  ", " E ", "  E"], result: "FEATHER", amount: 8}
+  fire_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "RED_DYE"}, result: "FIRE_CORAL", amount: 8}
+  fire_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "RED_DYE"}, result: "FIRE_CORAL_BLOCK", amount: 12}
+  fire_coral_fan: {shape: ["E E", " D ", "E E"], keys: {E: "mf:coral_essence", D: "RED_DYE"}, result: "FIRE_CORAL_FAN", amount: 6}
+  flint: {shape: ["EF", "FE"], keys: {E: "mf:stone_essence", F: "mf:fire_essence"}, result: "FLINT", amount: 8}
+  ghast_tear: {essence: "ghast_essence", shape: ["EEE", "E E", "EEE"], result: "GHAST_TEAR", amount: 2}
+  glow_ink_sac: {essence: "squid_essence", shape: ["E", "E", "E"], result: "GLOW_INK_SAC", amount: 4}
+  glowstone_dust: {essence: "glowstone_essence", shape: ["EEE", "E E", "EEE"], result: "GLOWSTONE_DUST", amount: 12}
+  gold_ingot: {essence: "gold_essence", shape: ["EEE", "E E", "EEE"], result: "GOLD_INGOT", amount: 4}
+  granite: {shape: [" E ", "EQE", " E "], keys: {E: "mf:stone_essence", Q: "mf:quartz_essence"}, result: "GRANITE", amount: 16}
+  grass_block: {shape: ["EEE", "EFE", "EEE"], keys: {E: "mf:dirt_essence", F: "mf:nature_essence"}, result: "GRASS_BLOCK", amount: 20}
+  gravel: {shape: ["EF", "FE"], keys: {E: "mf:dirt_essence", F: "mf:stone_essence"}, result: "GRAVEL", amount: 16}
+  gray_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "GRAY_CONCRETE_POWDER"}, result: "GRAY_CONCRETE", amount: 8}
+  gray_dye: {essence: "dye_essence", shape: ["  E", " E ", "E  "], result: "GRAY_DYE", amount: 6}
+  green_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "GREEN_CONCRETE_POWDER"}, result: "GREEN_CONCRETE", amount: 8}
+  green_dye: {essence: "dye_essence", shape: ["  E", "EE "], result: "GREEN_DYE", amount: 6}
+  gunpowder: {essence: "creeper_essence", shape: ["EEE"], result: "GUNPOWDER", amount: 6}
+  heart_of_the_sea: {shape: ["GEF", "ESE", "FEG"], keys: {E: "mf:diamond_essence", F: "mf:prismarine_essence", G: "mf:squid_essence", S: "NAUTILUS_SHELL"}, result: "HEART_OF_THE_SEA", amount: 1}
+  honey_bottle: {shapeless: ["GLASS_BOTTLE", "mf:honey_essence"], result: "HONEY_BOTTLE", amount: 1}
+  honeycomb: {essence: "honey_essence", shape: ["EEE"], result: "HONEYCOMB", amount: 6}
+  horn_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "YELLOW_DYE"}, result: "HORN_CORAL", amount: 8}
+  horn_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "YELLOW_DYE"}, result: "HORN_CORAL_BLOCK", amount: 12}
+  horn_coral_fan: {shape: ["E E", " D ", "E E"], keys: {E: "mf:coral_essence", D: "YELLOW_DYE"}, result: "HORN_CORAL_FAN", amount: 6}
+  ice: {essence: "ice_essence", shape: ["EEE", "E E", "EEE"], result: "ICE", amount: 24}
+  ink_sac: {essence: "squid_essence", shape: ["EEE"], result: "INK_SAC", amount: 6}
+  iron_ingot: {essence: "iron_essence", shape: ["EEE", "E E", "EEE"], result: "IRON_INGOT", amount: 6}
+  jungle_log: {essence: "wood_essence", shape: ["E ", " E", " E"], result: "JUNGLE_LOG", amount: 16}
+  jungle_sapling: {shape: ["E ", " F", " E"], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "JUNGLE_SAPLING", amount: 8}
+  kelp: {shape: ["EWE"], keys: {E: "mf:nature_essence", W: "mf:water_essence"}, result: "KELP", amount: 8}
+  lapis_lazuli: {essence: "lapis_lazuli_essence", shape: ["EEE", "E E", "EEE"], result: "LAPIS_LAZULI", amount: 12}
+  lava_bucket: {shape: [" E ", "EBE", " E "], keys: {E: "mf:fire_essence", B: "BUCKET"}, result: "LAVA_BUCKET", amount: 1}
+  leather: {essence: "cow_essence", shape: ["E  ", " E ", "  E"], result: "LEATHER", amount: 6}
+  light_blue_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "LIGHT_BLUE_CONCRETE_POWDER"}, result: "LIGHT_BLUE_CONCRETE", amount: 8}
+  light_blue_dye: {essence: "dye_essence", shape: ["EE ", "   ", "  E"], result: "LIGHT_BLUE_DYE", amount: 6}
+  light_gray_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "LIGHT_GRAY_CONCRETE_POWDER"}, result: "LIGHT_GRAY_CONCRETE", amount: 8}
+  light_gray_dye: {essence: "dye_essence", shape: ["E ", "E ", " E"], result: "LIGHT_GRAY_DYE", amount: 6}
+  lily_pad: {essence: "nature_essence", shape: ["EEE", "EEE", " E "], result: "LILY_PAD", amount: 8}
+  lime_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "LIME_CONCRETE_POWDER"}, result: "LIME_CONCRETE", amount: 8}
+  lime_dye: {essence: "dye_essence", shape: ["  E", "  E", "E  "], result: "LIME_DYE", amount: 6}
+  magenta_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "MAGENTA_CONCRETE_POWDER"}, result: "MAGENTA_CONCRETE", amount: 8}
+  magenta_dye: {essence: "dye_essence", shape: [" E ", "  E", "E  "], result: "MAGENTA_DYE", amount: 6}
+  magma_cream: {shape: [" E ", "EBE", " E "], keys: {E: "mf:slime_essence", B: "mf:blaze_essence"}, result: "MAGMA_CREAM", amount: 6}
+  mangrove_log: {essence: "wood_essence", shape: ["E ", "EE"], result: "MANGROVE_LOG", amount: 16}
+  mangrove_propagule: {shape: ["E ", "EF"], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "MANGROVE_PROPAGULE", amount: 8}
+  melon: {essence: "nature_essence", shape: ["EEE", "EEE", "EEE"], result: "MELON", amount: 16}
+  milk_bucket: {shape: [" E ", "EBE", " E "], keys: {E: "mf:cow_essence", B: "BUCKET"}, result: "MILK_BUCKET", amount: 1}
+  mud: {shape: [" E ", "EWE", " E "], keys: {E: "mf:dirt_essence", W: "mf:water_essence"}, result: "MUD", amount: 12}
+  music_disc_11: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "GRAY_DYE"}, result: "MUSIC_DISC_11", amount: 1}
+  music_disc_13: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "YELLOW_DYE"}, result: "MUSIC_DISC_13", amount: 1}
+  music_disc_5: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:dipslate_essence", S: "mf:end_essence", D: "CYAN_DYE"}, result: "MUSIC_DISC_5", amount: 1}
+  music_disc_blocks: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "ORANGE_DYE"}, result: "MUSIC_DISC_BLOCKS", amount: 1}
+  music_disc_cat: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "LIME_DYE"}, result: "MUSIC_DISC_CAT", amount: 1}
+  music_disc_chirp: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "RED_DYE"}, result: "MUSIC_DISC_CHIRP", amount: 1}
+  music_disc_creator: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:copper_essence", S: "mf:gold_essence", D: "CYAN_DYE"}, result: "MUSIC_DISC_CREATOR", amount: 1}
+  music_disc_creator_music_box: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:copper_essence", S: "mf:gold_essence", D: "ORANGE_DYE"}, result: "MUSIC_DISC_CREATOR_MUSIC_BOX", amount: 1}
+  music_disc_far: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "CYAN_DYE"}, result: "MUSIC_DISC_FAR", amount: 1}
+  music_disc_mall: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "PURPLE_DYE"}, result: "MUSIC_DISC_MALL", amount: 1}
+  music_disc_mellohi: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "MAGENTA_DYE"}, result: "MUSIC_DISC_MELLOHI", amount: 1}
+  music_disc_otherside: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:stone_essence", S: "mf:enderman_essence", D: "CYAN_DYE"}, result: "MUSIC_DISC_OTHERSIDE", amount: 1}
+  music_disc_pigstep: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:nether_essence", S: "mf:netherite_essence", D: "mf:gold_essence"}, result: "MUSIC_DISC_PIGSTEP", amount: 1}
+  music_disc_precipice: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:copper_essence", S: "mf:stone_essence", D: "CYAN_DYE"}, result: "MUSIC_DISC_PRECIPICE", amount: 1}
+  music_disc_relic: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:stone_essence", S: "mf:copper_essence", D: "mf:diamond_essence"}, result: "MUSIC_DISC_RELIC", amount: 1}
+  music_disc_stal: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "BLACK_DYE"}, result: "MUSIC_DISC_STAL", amount: 1}
+  music_disc_strad: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "WHITE_DYE"}, result: "MUSIC_DISC_STRAD", amount: 1}
+  music_disc_wait: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "LIGHT_BLUE_DYE"}, result: "MUSIC_DISC_WAIT", amount: 1}
+  music_disc_ward: {shape: ["RC", "SD"], keys: {R: "COAL_BLOCK", C: "mf:creeper_essence", S: "mf:skeleton_essence", D: "GREEN_DYE"}, result: "MUSIC_DISC_WARD", amount: 1}
+  mutton: {essence: "sheep_essence", shape: ["EEE"], result: "MUTTON", amount: 6}
+  mycelium: {shape: ["ENE", "ENE", "ENE"], keys: {E: "mf:dirt_essence", N: "mf:nature_essence"}, result: "MYCELIUM", amount: 20}
+  nautilus_shell: {shape: ["EFE", "FEF", "EFE"], keys: {E: "mf:prismarine_essence", F: "mf:fish_essence"}, result: "NAUTILUS_SHELL", amount: 1}
+  nether_bricks: {essence: "nether_essence", shape: [" E ", "E E", " E "], result: "NETHER_BRICKS", amount: 8}
+  nether_wart: {shape: ["ENE"], keys: {E: "mf:nether_essence", N: "mf:nature_essence"}, result: "NETHER_WART", amount: 8}
+  netherite_ingot: {essence: "netherite_essence", shape: ["EEE", "E E", "EEE"], result: "NETHERITE_INGOT", amount: 1}
+  netherrack: {essence: "nether_essence", shape: ["EEE", "E E", "EEE"], result: "NETHERRACK", amount: 24}
+  oak_log: {essence: "wood_essence", shape: ["EEE"], result: "OAK_LOG", amount: 16}
+  oak_sapling: {shape: ["EFE"], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "OAK_SAPLING", amount: 8}
+  obsidian: {essence: "obsidian_essence", shape: ["EEE", "E E", "EEE"], result: "OBSIDIAN", amount: 8}
+  orange_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "ORANGE_CONCRETE_POWDER"}, result: "ORANGE_CONCRETE", amount: 8}
+  orange_dye: {essence: "dye_essence", shape: ["  E", "   ", "EE "], result: "ORANGE_DYE", amount: 6}
+  packed_ice: {essence: "ice_essence", shape: ["EEE", "EEE", "EEE"], result: "PACKED_ICE", amount: 20}
+  phantom_membrane: {essence: "phantom_essence", shape: ["EEE", "E E", "EEE"], result: "PHANTOM_MEMBRANE", amount: 4}
+  pink_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "PINK_CONCRETE_POWDER"}, result: "PINK_CONCRETE", amount: 8}
+  pink_dye: {essence: "dye_essence", shape: ["E  ", "   ", "E E"], result: "PINK_DYE", amount: 6}
+  podzol: {shape: [" E ", "ENE", " E "], keys: {E: "mf:dirt_essence", N: "mf:nature_essence"}, result: "PODZOL", amount: 12}
+  pointed_dripstone: {shape: ["EEE", " A ", " E "], keys: {E: "mf:stone_essence", A: "mf:water_essence"}, result: "POINTED_DRIPSTONE", amount: 16}
+  poisonous_potato: {shape: ["PE"], keys: {P: "POTATO", E: "mf:nature_essence"}, result: "POISONOUS_POTATO", amount: 1}
+  porkchop: {essence: "pig_essence", shape: ["EEE"], result: "PORKCHOP", amount: 6}
+  potato: {essence: "nature_essence", shape: ["EEE"], result: "POTATO", amount: 8}
+  prismarine_crystals: {essence: "prismarine_essence", shape: ["E  ", " E ", "  E"], result: "PRISMARINE_CRYSTALS", amount: 8}
+  prismarine_shard: {essence: "prismarine_essence", shape: ["EEE"], result: "PRISMARINE_SHARD", amount: 8}
+  pufferfish: {essence: "fish_essence", shape: ["EEE", "E E", "EEE"], result: "PUFFERFISH", amount: 6}
+  pumpkin: {essence: "nature_essence", shape: ["EEE", "E E", "EEE"], result: "PUMPKIN", amount: 16}
+  purple_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "PURPLE_CONCRETE_POWDER"}, result: "PURPLE_CONCRETE", amount: 8}
+  purple_dye: {essence: "dye_essence", shape: ["  E", "E E"], result: "PURPLE_DYE", amount: 6}
+  purpur_block: {essence: "end_essence", shape: [" E ", "E E", " E "], result: "PURPUR_BLOCK", amount: 8}
+  quartz: {essence: "quartz_essence", shape: ["EEE", "E E", "EEE"], result: "QUARTZ", amount: 12}
+  rabbit: {essence: "rabbit_essence", shape: ["EEE"], result: "RABBIT", amount: 6}
+  rabbit_foot: {essence: "rabbit_essence", shape: [" E ", "E E"], result: "RABBIT_FOOT", amount: 3}
+  rabbit_hide: {essence: "rabbit_essence", shape: ["  E", " E ", "E  "], result: "RABBIT_HIDE", amount: 8}
+  red_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "RED_CONCRETE_POWDER"}, result: "RED_CONCRETE", amount: 8}
+  red_dye: {essence: "dye_essence", shape: [" E", "E ", "E "], result: "RED_DYE", amount: 6}
+  red_mushroom: {shape: ["E", "F", "E"], keys: {E: "mf:nature_essence", F: "mf:dirt_essence"}, result: "RED_MUSHROOM", amount: 8}
+  red_sand: {shape: [" E ", "F F", " E "], keys: {E: "mf:fire_essence", F: "mf:dirt_essence"}, result: "RED_SAND", amount: 16}
+  redstone: {essence: "redstone_essence", shape: ["EEE", "E E", "EEE"], result: "REDSTONE", amount: 12}
+  rotten_flesh: {essence: "zombie_essence", shape: ["EEE"], result: "ROTTEN_FLESH", amount: 12}
+  salmon: {essence: "fish_essence", shape: ["EEE"], result: "SALMON", amount: 6}
+  sand: {shape: ["EF", "FE"], keys: {E: "mf:fire_essence", F: "mf:dirt_essence"}, result: "SAND", amount: 16}
+  sculk: {essence: "sculk_essence", shape: ["EEE"], result: "SCULK", amount: 16}
+  sculk_catalyst: {essence: "sculk_essence", shape: ["EEE", "E E", "EEE"], result: "SCULK_CATALYST", amount: 3}
+  sculk_sensor: {essence: "sculk_essence", shape: ["EEE", " E ", "EEE"], result: "SCULK_SENSOR", amount: 2}
+  sculk_shrieker: {essence: "sculk_essence", shape: ["E E", "EEE", "E E"], result: "SCULK_SHRIEKER", amount: 2}
+  sculk_vein: {essence: "sculk_essence", shape: ["E", "E", "E"], result: "SCULK_VEIN", amount: 12}
+  skeleton_skull: {shape: ["EEE", "ESE", "EEE"], keys: {E: "mf:skeleton_essence", S: "BONE_BLOCK"}, result: "SKELETON_SKULL", amount: 1}
+  slime_ball: {essence: "slime_essence", shape: ["EEE"], result: "SLIME_BALL", amount: 8}
+  smooth_basalt_from_essence: {essence: "basalt_essence", shape: ["EEE"], result: "SMOOTH_BASALT", amount: 16}
+  snow_block: {essence: "ice_essence", shape: [" E ", "E E", " E "], result: "SNOW_BLOCK", amount: 12}
+  soul_sand: {shape: ["EEE", "EFE", "EEE"], keys: {E: "mf:nether_essence", F: "mf:fire_essence"}, result: "SOUL_SAND", amount: 16}
+  soul_soil: {shape: ["EEE", "EFE", "EEE"], keys: {E: "mf:nether_essence", F: "mf:dirt_essence"}, result: "SOUL_SOIL", amount: 16}
+  spider_eye: {essence: "spider_essence", shape: ["EEE", "E E", "EEE"], result: "SPIDER_EYE", amount: 4}
+  spruce_log: {essence: "wood_essence", shape: [" EE", "E  "], result: "SPRUCE_LOG", amount: 16}
+  spruce_sapling: {shape: [" FE", "E  "], keys: {E: "mf:wood_essence", F: "mf:nature_essence"}, result: "SPRUCE_SAPLING", amount: 8}
+  stone: {shape: ["EEE", "ECE", "EEE"], keys: {E: "mf:stone_essence", C: "mf:coal_essence"}, result: "STONE", amount: 20}
+  string: {essence: "spider_essence", shape: ["EEE"], result: "STRING", amount: 8}
+  sugar_cane: {essence: "nature_essence", shape: [" E ", "EEE", "E E"], result: "SUGAR_CANE", amount: 16}
+  tropical_fish: {essence: "fish_essence", shape: ["E E", " E "], result: "TROPICAL_FISH", amount: 6}
+  tube_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "BLUE_DYE"}, result: "TUBE_CORAL", amount: 8}
+  tube_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "BLUE_DYE"}, result: "TUBE_CORAL_BLOCK", amount: 12}
+  tube_coral_fan: {shape: ["E E", " D ", "E E"], keys: {E: "mf:coral_essence", D: "BLUE_DYE"}, result: "TUBE_CORAL_FAN", amount: 6}
+  tuff: {shape: [" E ", "EAE", " E "], keys: {E: "mf:stone_essence", A: "mf:fire_essence"}, result: "TUFF", amount: 12}
+  turtle_scute: {essence: "turtle_essence", shape: ["EEE", "E E", "EEE"], result: "TURTLE_SCUTE", amount: 4}
+  vine: {essence: "nature_essence", shape: ["E", "E", "E"], result: "VINE", amount: 12}
+  warped_fungus: {shape: ["E", "F", "E"], keys: {E: "mf:nature_essence", F: "mf:nether_essence"}, result: "WARPED_FUNGUS", amount: 4}
+  warped_nylium: {shape: ["EEE", "NNN", "EEE"], keys: {E: "mf:nether_essence", N: "mf:nature_essence"}, result: "WARPED_NYLIUM", amount: 20}
+  warped_stem: {shape: ["E", "N", "E"], keys: {E: "mf:wood_essence", N: "mf:nether_essence"}, result: "WARPED_STEM", amount: 12}
+  water_bucket: {shape: [" E ", "EBE", " E "], keys: {E: "mf:water_essence", B: "BUCKET"}, result: "WATER_BUCKET", amount: 1}
+  wheat: {essence: "nature_essence", shape: ["EE ", "  E"], result: "WHEAT", amount: 8}
+  white_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "WHITE_CONCRETE_POWDER"}, result: "WHITE_CONCRETE", amount: 8}
+  white_dye: {essence: "dye_essence", shape: ["EEE"], result: "WHITE_DYE", amount: 6}
+  white_wool: {essence: "sheep_essence", shape: ["EEE", "E E", "EEE"], result: "WHITE_WOOL", amount: 6}
+  wither_skeleton_skull: {shape: ["EEE", "ESE", "EEE"], keys: {E: "mf:wither_skeleton_essence", S: "BONE_BLOCK"}, result: "WITHER_SKELETON_SKULL", amount: 1}
+  yellow_concrete: {shape: ["CCC", "CEC", "CCC"], keys: {E: "mf:water_essence", C: "YELLOW_CONCRETE_POWDER"}, result: "YELLOW_CONCRETE", amount: 8}
+  yellow_dye: {essence: "dye_essence", shape: ["  E", "E  ", " E "], result: "YELLOW_DYE", amount: 6}
+  zombie_head: {shape: ["EEE", "ESE", "EEE"], keys: {E: "mf:zombie_essence", S: "BONE_BLOCK"}, result: "ZOMBIE_HEAD", amount: 1}
