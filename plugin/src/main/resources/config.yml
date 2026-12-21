@@ -1078,7 +1078,7 @@ essence_recipes:
   end_stone: {essence: "end_essence", shape: ["EEE", "E E", "EEE"], result: "END_STONE", amount: 24}
   ender_eye: {shape: ["EEE", "EBE", "EEE"], keys: {E: "mf:enderman_essence", B: "mf:blaze_essence"}, result: "ENDER_EYE", amount: 3}
   ender_pearl: {essence: "enderman_essence", shape: ["EEE", "E E", "EEE"], result: "ENDER_PEARL", amount: 4}
-  experience_droplet: {essence: "experience_essence", shape: ["EEE", "E E", "EEE"], result: "MYSTICALAGRICULTURE:EXPERIENCE_DROPLET", amount: 8}
+  experience_droplet: {essence: "experience_essence", shape: ["EEE", "E E", "EEE"], result: "EXPERIENCE_BOTTLE", amount: 8}
   feather: {essence: "chicken_essence", shape: ["E  ", " E ", "  E"], result: "FEATHER", amount: 8}
   fire_coral: {shape: [" E ", "EDE", " E "], keys: {E: "mf:coral_essence", D: "RED_DYE"}, result: "FIRE_CORAL", amount: 8}
   fire_coral_block: {shape: ["EEE", "EDE", "EEE"], keys: {E: "mf:coral_essence", D: "RED_DYE"}, result: "FIRE_CORAL_BLOCK", amount: 12}
