@@ -22,6 +22,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
     private SeedRecipes seedRecipes;
     private FarmlandManager farmlandManager;
     private FarmManager farmManager;
+    private MobDropListener mobDropListener;
 
     @Override
     public void onEnable() {
@@ -57,6 +58,10 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
                 new FarmListener(cropRegistry, farmManager, seedItem,
                         farmlandRegistry, farmlandManager, farmlandItem, essenceItem, tierItems), this);
 
+        mobDropListener = new MobDropListener(this, cropRegistry, essenceItem);
+        mobDropListener.load(getConfig());
+        getServer().getPluginManager().registerEvents(mobDropListener, this);
+
         tierRecipes = new TierRecipes(this, tierItems);
         int templates = tierRecipes.register();
         getServer().getPluginManager().registerEvents(tierRecipes, this);
@@ -75,7 +80,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         PluginCommand command = getCommand("mf");
         if (command != null) {
             MfCommand mf = new MfCommand(this, cropRegistry, seedItem, essenceItem,
-                    farmlandRegistry, farmlandItem, tierItems, ingredientItems, gui);
+                    farmlandRegistry, farmlandItem, tierItems, ingredientItems, gui, mobDropListener);
             command.setExecutor(mf);
             command.setTabCompleter(mf);
         } else {
@@ -90,7 +95,8 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
                 + ", рецептов семян = " + seedRecipes.seedCount()
                 + ", рецептов ингредиентов = " + seedRecipes.ingredientCount()
                 + ", посаженных ферм = " + farmManager.size()
-                + ", кастомных пашен = " + farmlandManager.size());
+                + ", кастомных пашен = " + farmlandManager.size()
+                + ", дроп инферия с мобов = " + (mobDropListener.isEnabled() ? "вкл" : "выкл"));
     }
 
     @Override
@@ -131,6 +137,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         tierItems.load(getConfig());
         ingredientItems.load(getConfig());
         seedRecipes.load(getConfig());
+        mobDropListener.load(getConfig());
         logSeedRecipes();
         farmManager.restartTasks();
         farmlandManager.refreshAll();

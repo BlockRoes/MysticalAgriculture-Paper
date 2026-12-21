@@ -125,7 +125,7 @@
                                                   "type":  "model",
                                                   "model":  "item/seeds/inferium_seeds"
                                               },
-                                    "item_name":  "Инфериум семя"
+                                    "item_name":  "Инфериевое семя"
                                 },
                                 {
                                     "when":  "ice_seeds",

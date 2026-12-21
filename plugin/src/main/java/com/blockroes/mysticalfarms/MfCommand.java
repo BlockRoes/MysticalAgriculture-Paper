@@ -16,7 +16,7 @@ import org.bukkit.entity.Player;
 import org.bukkit.inventory.ItemStack;
 
 /**
- * Команда /mf give, /mf gui и /mf reload.
+ * Команда /mf give, /mf gui, /mf mobdrops и /mf reload.
  *
  * <p>Выдача: {@code /mf give <essence|seed|farmland|item> <ключ> [игрок]}; игрока можно указать и первым
  * ({@code /mf give BlockRoes essence prudentium}), а тип можно опустить для тировых предметов:
@@ -25,7 +25,7 @@ import org.bukkit.inventory.ItemStack;
 public final class MfCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "mysticalfarms.admin";
-    private static final String USAGE = "/mf give [игрок] <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_stone|ингредиент> [игрок] | /mf gui | /mf reload";
+    private static final String USAGE = "/mf give [игрок] <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_stone|ингредиент> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload";
     private static final Set<String> TYPES = Set.of("essence", "seed", "farmland", "item");
 
     private final MysticalFarmsPlugin plugin;
@@ -37,11 +37,13 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     private final TierItems tierItems;
     private final IngredientItems ingredients;
     private final MfGui gui;
+    private final MobDropListener mobDrops;
 
     public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry,
                      SeedItem seedItem, EssenceItem essenceItem,
                      FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem,
-                     TierItems tierItems, IngredientItems ingredients, MfGui gui) {
+                     TierItems tierItems, IngredientItems ingredients, MfGui gui,
+                     MobDropListener mobDrops) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -51,6 +53,7 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         this.tierItems = tierItems;
         this.ingredients = ingredients;
         this.gui = gui;
+        this.mobDrops = mobDrops;
     }
 
     private static void msg(CommandSender to, String text, NamedTextColor color) {
@@ -83,11 +86,51 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
             gui.open(self);
             return true;
         }
+        if (sub.equals("mobdrops")) {
+            return mobDrops(sender, args);
+        }
         if (!sub.equals("give")) {
             msg(sender, "Неизвестная подкоманда. Использование: " + USAGE, NamedTextColor.RED);
             return true;
         }
         return give(sender, new ArrayList<>(Arrays.asList(args).subList(1, args.length)));
+    }
+
+    private boolean mobDrops(CommandSender sender, String[] args) {
+        if (args.length == 1 || args[1].equalsIgnoreCase("status")) {
+            String state = mobDrops.isEnabled() ? "включён" : "выключен";
+            int hostilePct = (int) Math.round(mobDrops.hostileChance() * 100.0);
+            int passivePct = (int) Math.round(mobDrops.passiveChance() * 100.0);
+            String amountRange = mobDrops.minAmount() == mobDrops.maxAmount()
+                    ? String.valueOf(mobDrops.minAmount())
+                    : mobDrops.minAmount() + "–" + mobDrops.maxAmount();
+            msg(sender, "Дроп Инфериевой эссенции с мобов: " + state
+                    + " (враждебные: " + hostilePct + "%, мирные: " + passivePct + "%"
+                    + ", боссы: " + mobDrops.bossGuaranteedAmount() + " шт., кол-во: " + amountRange
+                    + ", только от игрока: " + (mobDrops.isRequirePlayerKill() ? "да" : "нет") + ").",
+                    mobDrops.isEnabled() ? NamedTextColor.GREEN : NamedTextColor.YELLOW);
+            return true;
+        }
+        String action = args[1].toLowerCase(Locale.ROOT);
+        switch (action) {
+            case "on", "enable", "true" -> {
+                mobDrops.setEnabled(true);
+                msg(sender, "Дроп Инфериевой эссенции с мобов включён (сохранено в config.yml).", NamedTextColor.GREEN);
+            }
+            case "off", "disable", "false" -> {
+                mobDrops.setEnabled(false);
+                msg(sender, "Дроп Инфериевой эссенции с мобов выключен (сохранено в config.yml).", NamedTextColor.YELLOW);
+            }
+            case "toggle" -> {
+                boolean next = !mobDrops.isEnabled();
+                mobDrops.setEnabled(next);
+                msg(sender, "Дроп Инфериевой эссенции с мобов " + (next ? "включён" : "выключен")
+                        + " (сохранено в config.yml).",
+                        next ? NamedTextColor.GREEN : NamedTextColor.YELLOW);
+            }
+            default -> msg(sender, "Использование: /mf mobdrops [on|off|toggle|status]", NamedTextColor.RED);
+        }
+        return true;
     }
 
     private boolean give(CommandSender sender, List<String> t) {
@@ -226,7 +269,15 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         if (args.length == 1) {
             options.add("give");
             options.add("gui");
+            options.add("mobdrops");
             options.add("reload");
+        } else if (args[0].equalsIgnoreCase("mobdrops")) {
+            if (args.length == 2) {
+                options.add("on");
+                options.add("off");
+                options.add("toggle");
+                options.add("status");
+            }
         } else if (args[0].equalsIgnoreCase("give")) {
             // базовый индекс типа: 1, либо 2, если первым указан игрок
             int base = 1;

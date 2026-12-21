@@ -10,6 +10,22 @@ settings:
   # Как часто (в минутах) автосохранять farms.yml. 0 = только при выключении.
   autosave_minutes: 5
 
+# Выпадение Инфериевой эссенции с мобов (переключается также командой /mf mobdrops on|off|toggle|status).
+mob_inferium_drops:
+  # Включить/выключить дроп Инфериевой эссенции с мобов.
+  enabled: true
+  # Выпадает ли эссенция только при убийстве игроком (true — защита от автоферм без игрока).
+  require_player_kill: true
+  # Шанс выпадения с враждебных мобов (0.0–1.0; 0.20 = 20%, как в оригинальном Mystical Agriculture).
+  hostile_chance: 0.20
+  # Шанс выпадения с мирных мобов (0.0–1.0; по умолчанию 0.0 — отключено).
+  passive_chance: 0.0
+  # Гарантированное количество эссенции с боссов (Визер, Эндер-дракон). 0 — отключить.
+  boss_guaranteed_amount: 10
+  # Минимальное и максимальное количество эссенции с обычного моба.
+  min_amount: 1
+  max_amount: 1
+
 # 3D-модели фермы. Ферма — это ItemDisplay (предмет display_material со строковым
 # custom_model_data) + невидимый хитбокс Interaction над грядкой; блок над грядкой остаётся воздухом.
 # Ключи должны совпадать с "when" в lol/assets/minecraft/items/paper.json.
@@ -211,9 +227,9 @@ crops:
     flower_type: ingot
     color: "#4D3F40"
   inferium_essence:
-    display_name: "Инфериум эссенция"
+    display_name: "Инфериевая эссенция"
     seed_key: "inferium_seeds"
-    seed_name: "Инфериум семя"
+    seed_name: "Инфериевое семя"
     growth_stages: 6
     growth_chance: 0.15
     drop_amount: 1
@@ -610,7 +626,7 @@ crops:
 farmlands:
   # Inferium — 1 эссенция за сбор (yield 1.0), первый (низший) тир кастомных пашен
   inferium:
-    display_name: "Инфириумная пашня"
+    display_name: "Инфериевая пашня"
     tier: 1
     model_key: "farmland_inferium"
     growth_speed_multiplier: 1.1
@@ -620,7 +636,7 @@ farmlands:
     allowed_crops: ["*"]
   # Prudentium — 1 эссенция за сбор (yield 1.0)
   prudentium:
-    display_name: "Пашня Prudentium"
+    display_name: "Прудентиевая пашня"
     tier: 2
     model_key: "farmland_prudentium"
     growth_speed_multiplier: 1.25
@@ -630,7 +646,7 @@ farmlands:
     allowed_crops: ["*"]
   # Tercium — 2 эссенции за сбор (yield 2.0)
   tercium:
-    display_name: "Пашня Tercium"
+    display_name: "Терциевая пашня"
     tier: 3
     model_key: "farmland_tercium"
     growth_speed_multiplier: 1.5
@@ -640,7 +656,7 @@ farmlands:
     allowed_crops: ["*"]
   # Imperium — 3 эссенции за сбор (yield 3.0)
   imperium:
-    display_name: "Пашня Imperium"
+    display_name: "Империевая пашня"
     tier: 4
     model_key: "farmland_imperium"
     growth_speed_multiplier: 1.75
@@ -650,7 +666,7 @@ farmlands:
     allowed_crops: ["*"]
   # Supremium — 4 эссенции за сбор (yield 4.0)
   supremium:
-    display_name: "Пашня Supremium"
+    display_name: "Супремиевая пашня"
     tier: 5
     model_key: "farmland_supremium"
     growth_speed_multiplier: 2.0
@@ -670,16 +686,16 @@ farmlands:
 # ПКМ любой эссенцией тира (inferium…supremium) по пашне превращает её в пашню этого тира (тратится 1 эссенция).
 tier_items:
   prudentium:
-    display_name: "Эссенция прудентиума"
+    display_name: "Прудентиевая эссенция"
     color: "#46BE3C"
   tercium:
-    display_name: "Эссенция терциума"
+    display_name: "Терциевая эссенция"
     color: "#FA9628"
   imperium:
-    display_name: "Эссенция империума"
+    display_name: "Империевая эссенция"
     color: "#32AAF0"
   supremium:
-    display_name: "Эссенция супремиума"
+    display_name: "Супремиевая эссенция"
     color: "#F03C32"
   infusion_stone:
     display_name: "Камень инфузии"
@@ -718,7 +734,7 @@ ingredient_items:
     display_name: "Пыль сулиума"
     color: "#A0785A"
     lore:
-      - "Крафт (без руды в Paper): песок душ + почва душ + Инфериум эссенция → 2 шт."
+      - "Крафт (без руды в Paper): песок душ + почва душ + Инфериевая эссенция → 2 шт."
   soulium_seed_base:
     display_name: "Основа семян сулиума"
     color: "#C8966E"

@@ -7,7 +7,7 @@ description: Эссенции и семена в стиле Mystical Agriculture
 commands:
   mf:
     description: Команды MysticalFarms
-    usage: /mf give <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_stone> [игрок] | /mf gui | /mf reload
+    usage: /mf give <essence|seed|farmland|item> <ключ> [игрок] | /mf give <prudentium|tercium|imperium|supremium|infusion_stone> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload
     permission: mysticalfarms.admin
 permissions:
   mysticalfarms.admin:

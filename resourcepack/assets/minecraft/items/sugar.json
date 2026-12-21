@@ -125,7 +125,7 @@
           "type": "model",
           "model": "item/essence/inferium_essence"
         },
-        "item_name": "Инфериум эссенция"
+        "item_name": "Инфериевая эссенция"
       },
       {
         "when": "ice_essence",
@@ -421,7 +421,7 @@
           "type": "model",
           "model": "item/essence/prudentium_essence"
         },
-        "item_name": "Эссенция прудентиума"
+        "item_name": "Прудентиевая эссенция"
       },
       {
         "when": "tercium_essence",
@@ -429,7 +429,7 @@
           "type": "model",
           "model": "item/essence/tercium_essence"
         },
-        "item_name": "Эссенция терциума"
+        "item_name": "Терциевая эссенция"
       },
       {
         "when": "imperium_essence",
@@ -437,7 +437,7 @@
           "type": "model",
           "model": "item/essence/imperium_essence"
         },
-        "item_name": "Эссенция империума"
+        "item_name": "Империевая эссенция"
       },
       {
         "when": "supremium_essence",
@@ -445,7 +445,7 @@
           "type": "model",
           "model": "item/essence/supremium_essence"
         },
-        "item_name": "Эссенция супремиума"
+        "item_name": "Супремиевая эссенция"
       },
       {
         "when": "infusion_stone",

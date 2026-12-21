@@ -67,10 +67,10 @@ public final class TierItems {
     public void load(FileConfiguration config) {
         defs.clear();
         ConfigurationSection s = config.getConfigurationSection("tier_items");
-        add(s, "prudentium", "Эссенция прудентиума", 0x46BE3C, 2, false);
-        add(s, "tercium", "Эссенция терциума", 0xFA9628, 3, false);
-        add(s, "imperium", "Эссенция империума", 0x32AAF0, 4, false);
-        add(s, "supremium", "Эссенция супремиума", 0xF03C32, 5, false);
+        add(s, "prudentium", "Прудентиевая эссенция", 0x46BE3C, 2, false);
+        add(s, "tercium", "Терциевая эссенция", 0xFA9628, 3, false);
+        add(s, "imperium", "Империевая эссенция", 0x32AAF0, 4, false);
+        add(s, "supremium", "Супремиевая эссенция", 0xF03C32, 5, false);
         add(s, INFUSION_STONE, "Камень инфузии", 0xC850FF, 0, true);
         log.info("Загружено тировых предметов: " + defs.size() + " " + defs.keySet());
     }
@@ -155,7 +155,7 @@ public final class TierItems {
     private String nameOfTier(String tierId) {
         if (tierId.equals(INFERIUM)) {
             CropDefinition inf = crops.byId(INFERIUM_ESSENCE);
-            return inf == null ? "Инфериум эссенция" : inf.displayName();
+            return inf == null ? "Инфериевая эссенция" : inf.displayName();
         }
         Def d = defs.get(tierId);
         return d == null ? tierId : d.displayName();
