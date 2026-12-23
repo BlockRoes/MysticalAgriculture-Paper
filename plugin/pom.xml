@@ -6,7 +6,7 @@
 
     <groupId>com.blockroes</groupId>
     <artifactId>MysticalFarms</artifactId>
-    <version>0.5.0</version>
+    <version>0.6.0</version>
     <packaging>jar</packaging>
     <name>MysticalFarms</name>
     <description>Mystical Agriculture-style essences and seeds for Paper 1.21.4</description>
@@ -64,6 +64,28 @@
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-jar-plugin</artifactId>
                 <version>3.4.2</version>
+            </plugin>
+            <plugin>
+                <groupId>org.codehaus.mojo</groupId>
+                <artifactId>exec-maven-plugin</artifactId>
+                <version>3.5.0</version>
+                <executions>
+                    <execution>
+                        <id>bundle-resourcepack</id>
+                        <phase>prepare-package</phase>
+                        <goals>
+                            <goal>exec</goal>
+                        </goals>
+                        <configuration>
+                            <executable>python3</executable>
+                            <arguments>
+                                <argument>${project.basedir}/../scripts/zip_resourcepack.py</argument>
+                                <argument>${project.basedir}/../resourcepack</argument>
+                                <argument>${project.build.outputDirectory}/MysticalFarms-ResourcePack.zip</argument>
+                            </arguments>
+                        </configuration>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
     </build>
