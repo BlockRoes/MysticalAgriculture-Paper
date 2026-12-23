@@ -10,6 +10,81 @@ settings:
   # Как часто (в минутах) автосохранять farms.yml. 0 = только при выключении.
   autosave_minutes: 5
 
+# Полный URL ресурс-пака, который плагин отправит игроку при входе.
+# После изменения перезапустите сервер.
+# Пустая строка — собрать URL самим: http://<хост>:8163/MysticalFarms-ResourcePack.zip
+# Хост берётся из resource_pack.public_host, а если и он пуст — из адреса,
+# по которому игрок подключился к серверу. Для игроков из интернета не оставляйте
+# localhost: укажите публичный URL, например
+# "http://play.example.com:8163/MysticalFarms-ResourcePack.zip"
+resource-pack-url: ""
+
+# Встроенная раздача ресурс-пака. Плагин поднимает HTTP на порту 8163
+# и при входе игрока отправляет клиенту URL и SHA-1 через Paper API.
+# Порт 8163 должен быть открыт снаружи, если игроки заходят не с этой же машины.
+resource_pack:
+  enabled: true
+  port: 8163
+  # Используется только когда resource-pack-url пуст.
+  # Публичный адрес или домен без http:// и без порта.
+  # Пустая строка — взять адрес, по которому игрок подключился к серверу.
+  public_host: ""
+  # true — клиент обязан принять пак, иначе его отключат.
+  required: false
+
+# Инфериевая руда. Числа совпадают с оригиналом:
+#   Mystical Agriculture 1.21 — обычный мир, жила 8, 16 попыток, Y -32..64
+#     заменяет камень и глубинный сланец (как stone/deepslate ore replaceables)
+#   Mystical Agradditions 1.21 — ад, жила 8, 16 попыток, Y 10..100
+#     заменяет незерак
+# Генерация только в новых чанках; уже исследованные чанки не перезаписываются.
+inferium_ore:
+  generate_overworld: true
+  generate_nether: true
+  overworld_count: 16
+  overworld_size: 8
+  overworld_min_y: -32
+  overworld_max_y: 64
+  nether_count: 16
+  nether_size: 8
+  nether_min_y: 10
+  nether_max_y: 100
+  # Энд: Mystical Agradditions 1.21, жила 8, 16 попыток, Y 10..100, замена эндерняка.
+  # Ключевой блок END_STONE, тип хранится отдельно от эндер-руды процветания.
+  generate_end: true
+  end_count: 16
+  end_size: 8
+  end_min_y: 10
+  end_max_y: 100
+
+# Руда процветания. Обычный мир: Mystical Agriculture 1.21, жила 8, 12 попыток, Y -60..24,
+# замена камня и глубинного сланца, ключевой блок DEEPSLATE.
+# Ад и Энд: Mystical Agradditions 1.21, жила 8, 12 попыток, Y 10..100.
+# Ад заменяет незерак, Энд заменяет эндерняк.
+prosperity_ore:
+  generate_overworld: true
+  generate_nether: true
+  generate_end: true
+  count: 12
+  size: 8
+  overworld_min_y: -60
+  overworld_max_y: 24
+  nether_min_y: 10
+  nether_max_y: 100
+  end_min_y: 10
+  end_max_y: 100
+
+# Камень душ в аду: 4 попытки, кластер 64, Y 0..128, замена незерака.
+# Сулиум не генерируется отдельной жилой: каждый поставленный блок камня душ
+# с шансом 0.05 становится сулиумовой рудой.
+soulstone:
+  generate: true
+  count: 4
+  size: 64
+  min_y: 0
+  max_y: 128
+  soulium_chance: 0.05
+
 # Выпадение Инфериевой эссенции с мобов (переключается также командой /mf mobdrops on|off|toggle|status).
 mob_inferium_drops:
   # Включить/выключить дроп Инфериевой эссенции с мобов.
@@ -812,6 +887,36 @@ ingredient_items:
     color: "#F03C32"
     lore:
       - "Крафт: Слиток процветания + 2 × Супремиевая эссенция"
+  mystical_fertilizer:
+    display_name: "Мистическое удобрение"
+    color: "#82D628"
+    lore:
+      - "Крафт: 4 × костная мука + 4 × Инфериевая эссенция + алмаз → 4 шт."
+  air_essence:
+    display_name: "Эссенция воздуха"
+    color: "#E8E8E8"
+    lore:
+      - "Нужна для пробуждения. В плагине нет культуры воздуха."
+  earth_essence:
+    display_name: "Эссенция земли"
+    color: "#8B5A2B"
+    lore:
+      - "Нужна для пробуждения. В плагине нет культуры земли."
+  awakened_supremium_essence:
+    display_name: "Пробуждённая супремиевая эссенция"
+    color: "#FF5522"
+    lore:
+      - "Замена алтаря: Супремиевая эссенция + звезда Незера"
+  awakened_supremium_ingot:
+    display_name: "Пробуждённый супремиевый слиток"
+    color: "#FF5522"
+    lore:
+      - "Крафт: слиток процветания + 2 × пробуждённая супремиевая эссенция"
+  awakened_supremium_gemstone:
+    display_name: "Пробуждённый супремиевый самоцвет"
+    color: "#FF5522"
+    lore:
+      - "Крафт: самоцвет процветания + 2 × пробуждённая супремиевая эссенция"
   soulium_dust:
     display_name: "Пыль сулиума"
     color: "#A0785A"

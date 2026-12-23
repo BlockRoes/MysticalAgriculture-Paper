@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/shears"
+    },
+    "cases": [
+      {
+        "when": "inferium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/inferium_shears"
+        }
+      },
+      {
+        "when": "prudentium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/prudentium_shears"
+        }
+      },
+      {
+        "when": "tercium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/tercium_shears"
+        }
+      },
+      {
+        "when": "imperium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/imperium_shears"
+        }
+      },
+      {
+        "when": "supremium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/supremium_shears"
+        }
+      },
+      {
+        "when": "awakened_supremium_shears",
+        "model": {
+          "type": "model",
+          "model": "item/utility/awakened_supremium_shears"
+        }
+      }
+    ]
+  }
+}

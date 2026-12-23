@@ -22,8 +22,8 @@ import org.bukkit.inventory.ItemStack;
 public final class MfCommand implements CommandExecutor, TabCompleter {
 
     private static final String PERMISSION = "mysticalfarms.admin";
-    private static final Set<String> TYPES = Set.of("seed", "essence", "farmland", "item", "furnace", "tool", "armor", "coal", "apple");
-    private static final String USAGE = "/mf give <seed|essence|farmland|item|furnace|tool|armor|coal|apple> <ключ> [игрок]";
+    private static final Set<String> TYPES = Set.of("seed", "essence", "farmland", "ore", "item", "furnace", "tool", "armor", "coal", "apple");
+    private static final String USAGE = "/mf give <seed|essence|farmland|ore|item|furnace|tool|armor|coal|apple> <ключ> [игрок]";
 
     private final MysticalFarmsPlugin plugin;
     private final CropRegistry registry;
@@ -36,13 +36,16 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     private final EssenceFurnaceItems furnaces;
     private final GearItems gear;
     private final AgradditionsItems agradditions;
+    private final OreItem oreItem;
+    private final UtilityItems utilityItems;
     private final MfGui gui;
     private final MobDropListener mobDrops;
 
     public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                      FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
                      IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
-                     AgradditionsItems agradditions, MfGui gui, MobDropListener mobDrops) {
+                     AgradditionsItems agradditions, OreItem oreItem, UtilityItems utilityItems,
+                     MfGui gui, MobDropListener mobDrops) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -54,6 +57,8 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         this.furnaces = furnaces;
         this.gear = gear;
         this.agradditions = agradditions;
+        this.oreItem = oreItem;
+        this.utilityItems = utilityItems;
         this.gui = gui;
         this.mobDrops = mobDrops;
     }
@@ -142,7 +147,8 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 || furnaces.get(token) != null
                 || gear.get(token) != null
                 || (low.endsWith("_coal") && agradditions.getCoal(low) != null)
-                || (low.endsWith("_apple") && agradditions.getApple(low) != null);
+                || (low.endsWith("_apple") && agradditions.getApple(low) != null)
+                || OreType.byId(low) != null;
     }
 
     private boolean give(CommandSender sender, List<String> t) {
@@ -195,6 +201,16 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 }
                 stack = seedItem.create(def, 1);
                 name = def.seedName();
+            }
+            case "ore" -> {
+                OreType ore = OreType.byId(key);
+                if (ore == null) {
+                    msg(sender, "Неизвестный блок: «" + key + "». Нажмите Tab для списка.",
+                            NamedTextColor.RED);
+                    return true;
+                }
+                stack = oreItem.create(ore, 1);
+                name = ore.displayName();
             }
             case "furnace" -> {
                 EssenceFurnaceItems.Def f = furnaces.get(key);
@@ -279,6 +295,20 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                     if (g != null) {
                         stack = gear.create(g.id());
                         name = g.displayName();
+                    }
+                }
+                if (stack == null && utilityItems != null) {
+                    UtilityItems.Def util = utilityItems.get(key);
+                    if (util != null) {
+                        stack = utilityItems.create(util.id());
+                        name = util.displayName();
+                    }
+                }
+                if (stack == null) {
+                    OreType ore = OreType.byId(key);
+                    if (ore != null) {
+                        stack = oreItem.create(ore, 1);
+                        name = ore.displayName();
                     }
                 }
                 if (stack == null && key.toLowerCase(Locale.ROOT).endsWith("_furnace")) {
@@ -377,6 +407,12 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 options.addAll(furnaces.ids());
                 options.addAll(gear.allIds());
                 options.addAll(agradditions.allIds());
+                for (OreType ore : OreType.values()) {
+                    options.add(ore.id());
+                }
+                if (utilityItems != null) {
+                    options.addAll(utilityItems.ids());
+                }
                 if (base == 1) {
                     options.addAll(players());
                 }
@@ -394,6 +430,11 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                                 options.addAll(ingredients.ids());
                             }
                             case "seed" -> options.addAll(registry.seedKeys());
+                            case "ore" -> {
+                                for (OreType ore : OreType.values()) {
+                                    options.add(ore.id());
+                                }
+                            }
                             case "furnace" -> options.addAll(furnaces.tiers());
                             case "tool" -> options.addAll(gear.toolIds());
                             case "armor" -> options.addAll(gear.armorIds());

@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "block/blast_furnace"
+    },
+    "cases": [
+      {
+        "when": "inferium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/inferium_growth_accelerator"
+        }
+      },
+      {
+        "when": "prudentium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/prudentium_growth_accelerator"
+        }
+      },
+      {
+        "when": "tercium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/tercium_growth_accelerator"
+        }
+      },
+      {
+        "when": "imperium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/imperium_growth_accelerator"
+        }
+      },
+      {
+        "when": "supremium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/supremium_growth_accelerator"
+        }
+      },
+      {
+        "when": "awakened_supremium_growth_accelerator",
+        "model": {
+          "type": "model",
+          "model": "item/accelerator/awakened_supremium_growth_accelerator"
+        }
+      }
+    ]
+  }
+}

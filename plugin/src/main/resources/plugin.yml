@@ -1,5 +1,5 @@
 name: MysticalFarms
-version: 0.5.0
+version: 0.7.0
 main: com.blockroes.mysticalfarms.MysticalFarmsPlugin
 api-version: '1.21'
 author: BlockRoes
@@ -7,7 +7,7 @@ description: Эссенции и семена в стиле Mystical Agriculture
 commands:
   mf:
     description: Команды MysticalFarms
-    usage: /mf give <essence|seed|farmland|item|furnace|tool|armor|coal|apple> <ключ> [игрок] | /mf give <ключ> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload
+    usage: /mf give <essence|seed|farmland|ore|item|furnace|tool|armor|coal|apple> <ключ> [игрок] | /mf give <ключ> [игрок] | /mf gui | /mf mobdrops [on|off|toggle|status] | /mf reload
     permission: mysticalfarms.admin
 permissions:
   mysticalfarms.admin:
