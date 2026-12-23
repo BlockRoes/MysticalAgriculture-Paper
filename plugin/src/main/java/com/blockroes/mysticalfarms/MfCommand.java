@@ -37,13 +37,15 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
     private final GearItems gear;
     private final AgradditionsItems agradditions;
     private final OreItem oreItem;
+    private final UtilityItems utilityItems;
     private final MfGui gui;
     private final MobDropListener mobDrops;
 
     public MfCommand(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                      FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
                      IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
-                     AgradditionsItems agradditions, OreItem oreItem, MfGui gui, MobDropListener mobDrops) {
+                     AgradditionsItems agradditions, OreItem oreItem, UtilityItems utilityItems,
+                     MfGui gui, MobDropListener mobDrops) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -56,6 +58,7 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
         this.gear = gear;
         this.agradditions = agradditions;
         this.oreItem = oreItem;
+        this.utilityItems = utilityItems;
         this.gui = gui;
         this.mobDrops = mobDrops;
     }
@@ -294,6 +297,13 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                         name = g.displayName();
                     }
                 }
+                if (stack == null && utilityItems != null) {
+                    UtilityItems.Def util = utilityItems.get(key);
+                    if (util != null) {
+                        stack = utilityItems.create(util.id());
+                        name = util.displayName();
+                    }
+                }
                 if (stack == null) {
                     OreType ore = OreType.byId(key);
                     if (ore != null) {
@@ -399,6 +409,9 @@ public final class MfCommand implements CommandExecutor, TabCompleter {
                 options.addAll(agradditions.allIds());
                 for (OreType ore : OreType.values()) {
                     options.add(ore.id());
+                }
+                if (utilityItems != null) {
+                    options.addAll(utilityItems.ids());
                 }
                 if (base == 1) {
                     options.addAll(players());

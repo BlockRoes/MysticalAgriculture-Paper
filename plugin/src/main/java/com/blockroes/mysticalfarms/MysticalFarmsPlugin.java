@@ -7,7 +7,9 @@ import java.nio.file.Files;
 import java.util.HashSet;
 import java.util.Set;
 import org.bukkit.command.PluginCommand;
+import org.bukkit.entity.Player;
 import org.bukkit.plugin.java.JavaPlugin;
+import org.bukkit.scheduler.BukkitTask;
 
 /**
  * Главный класс плагина MysticalFarms (Paper 1.21.4).
@@ -38,6 +40,11 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
     private OreGenerator oreGenerator;
     private OreListener oreListener;
     private ResourcePackHost resourcePackHost;
+    private UtilityItems utilityItems;
+    private UtilityRecipes utilityRecipes;
+    private AcceleratorManager accelerators;
+    private BukkitTask wateringTask;
+    private UtilityListener utilityListener;
     /** Миры, которых ещё не было на диске до загрузки. Только их спавн можно заполнить рудой при первом включении. */
     private final Set<String> freshWorlds = new HashSet<>();
 
@@ -158,6 +165,21 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         getLogger().info("Рецептов Mystical Agradditions (уголь и яблоки): " + AgradditionsRecipes.recipeCount()
                 + " (шаблонов Bukkit: " + agrTemplates + ")");
 
+        utilityItems = new UtilityItems(this);
+        accelerators = new AcceleratorManager(this, utilityItems, farmManager);
+        accelerators.load();
+        accelerators.start();
+        utilityListener = new UtilityListener(utilityItems, farmManager, accelerators);
+        getServer().getPluginManager().registerEvents(utilityListener, this);
+        wateringTask = getServer().getScheduler().runTaskTimer(this, () -> {
+            for (Player player : getServer().getOnlinePlayers()) {
+                utilityListener.tickAuto(player);
+            }
+        }, 5L, 5L);
+        utilityRecipes = new UtilityRecipes(this, utilityItems, ingredientItems, gearItems, essenceItem, tierItems);
+        utilityRecipes.register();
+        getServer().getPluginManager().registerEvents(utilityRecipes, this);
+
         seedRecipes = new SeedRecipes(this, cropRegistry, seedItem, essenceItem, tierItems, ingredientItems);
         seedRecipes.load(getConfig());
         getServer().getPluginManager().registerEvents(seedRecipes, this);
@@ -171,7 +193,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         if (command != null) {
             MfCommand mf = new MfCommand(this, cropRegistry, seedItem, essenceItem,
                     farmlandRegistry, farmlandItem, tierItems, ingredientItems,
-                    furnaceItems, gearItems, agradditionsItems, oreItem, gui, mobDropListener);
+                    furnaceItems, gearItems, agradditionsItems, oreItem, utilityItems, gui, mobDropListener);
             command.setExecutor(mf);
             command.setTabCompleter(mf);
         } else {
@@ -220,6 +242,16 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         }
         if (resourcePackHost != null) {
             resourcePackHost.stop();
+        }
+        if (wateringTask != null) {
+            wateringTask.cancel();
+        }
+        if (accelerators != null) {
+            accelerators.stop();
+            accelerators.save();
+        }
+        if (utilityRecipes != null) {
+            utilityRecipes.unregister();
         }
         getLogger().info("MysticalFarms выключен.");
     }

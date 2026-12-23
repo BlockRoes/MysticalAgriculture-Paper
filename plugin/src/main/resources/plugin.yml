@@ -1,5 +1,5 @@
 name: MysticalFarms
-version: 0.6.0
+version: 0.7.0
 main: com.blockroes.mysticalfarms.MysticalFarmsPlugin
 api-version: '1.21'
 author: BlockRoes

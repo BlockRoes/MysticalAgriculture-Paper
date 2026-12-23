@@ -887,6 +887,36 @@ ingredient_items:
     color: "#F03C32"
     lore:
       - "Крафт: Слиток процветания + 2 × Супремиевая эссенция"
+  mystical_fertilizer:
+    display_name: "Мистическое удобрение"
+    color: "#82D628"
+    lore:
+      - "Крафт: 4 × костная мука + 4 × Инфериевая эссенция + алмаз → 4 шт."
+  air_essence:
+    display_name: "Эссенция воздуха"
+    color: "#E8E8E8"
+    lore:
+      - "Нужна для пробуждения. В плагине нет культуры воздуха."
+  earth_essence:
+    display_name: "Эссенция земли"
+    color: "#8B5A2B"
+    lore:
+      - "Нужна для пробуждения. В плагине нет культуры земли."
+  awakened_supremium_essence:
+    display_name: "Пробуждённая супремиевая эссенция"
+    color: "#FF5522"
+    lore:
+      - "Замена алтаря: Супремиевая эссенция + звезда Незера"
+  awakened_supremium_ingot:
+    display_name: "Пробуждённый супремиевый слиток"
+    color: "#FF5522"
+    lore:
+      - "Крафт: слиток процветания + 2 × пробуждённая супремиевая эссенция"
+  awakened_supremium_gemstone:
+    display_name: "Пробуждённый супремиевый самоцвет"
+    color: "#FF5522"
+    lore:
+      - "Крафт: самоцвет процветания + 2 × пробуждённая супремиевая эссенция"
   soulium_dust:
     display_name: "Пыль сулиума"
     color: "#A0785A"

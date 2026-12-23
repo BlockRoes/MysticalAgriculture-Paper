@@ -13,7 +13,7 @@
           "type": "model",
           "model": "item/essence/copper_essence"
         },
-        "item_name": "Медная эссенция"
+        "item_name": "\u041c\u0435\u0434\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "iron_essence",
@@ -21,7 +21,7 @@
           "type": "model",
           "model": "item/essence/iron_essence"
         },
-        "item_name": "Железная эссенция"
+        "item_name": "\u0416\u0435\u043b\u0435\u0437\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "gold_essence",
@@ -29,7 +29,7 @@
           "type": "model",
           "model": "item/essence/gold_essence"
         },
-        "item_name": "Золотая эссенция"
+        "item_name": "\u0417\u043e\u043b\u043e\u0442\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "coal_essence",
@@ -37,7 +37,7 @@
           "type": "model",
           "model": "item/essence/coal_essence"
         },
-        "item_name": "Угольная эссенция"
+        "item_name": "\u0423\u0433\u043e\u043b\u044c\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "lapis_lazuli_essence",
@@ -45,7 +45,7 @@
           "type": "model",
           "model": "item/essence/lapis_lazuli_essence"
         },
-        "item_name": "Лазуритовая эссенция"
+        "item_name": "\u041b\u0430\u0437\u0443\u0440\u0438\u0442\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "diamond_essence",
@@ -53,7 +53,7 @@
           "type": "model",
           "model": "item/essence/diamond_essence"
         },
-        "item_name": "Алмазная эссенция"
+        "item_name": "\u0410\u043b\u043c\u0430\u0437\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "emerald_essence",
@@ -61,7 +61,7 @@
           "type": "model",
           "model": "item/essence/emerald_essence"
         },
-        "item_name": "Изумрудная эссенция"
+        "item_name": "\u0418\u0437\u0443\u043c\u0440\u0443\u0434\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "obsidian_essence",
@@ -69,7 +69,7 @@
           "type": "model",
           "model": "item/essence/obsidian_essence"
         },
-        "item_name": "Обсидиановая эссенция"
+        "item_name": "\u041e\u0431\u0441\u0438\u0434\u0438\u0430\u043d\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "dirt_essence",
@@ -77,7 +77,7 @@
           "type": "model",
           "model": "item/essence/dirt_essence"
         },
-        "item_name": "Земляная эссенция"
+        "item_name": "\u0417\u0435\u043c\u043b\u044f\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "stone_essence",
@@ -85,7 +85,7 @@
           "type": "model",
           "model": "item/essence/stone_essence"
         },
-        "item_name": "Каменная эссенция"
+        "item_name": "\u041a\u0430\u043c\u0435\u043d\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "quartz_essence",
@@ -93,7 +93,7 @@
           "type": "model",
           "model": "item/essence/quartz_essence"
         },
-        "item_name": "Кварцевая эссенция"
+        "item_name": "\u041a\u0432\u0430\u0440\u0446\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "redstone_essence",
@@ -101,7 +101,7 @@
           "type": "model",
           "model": "item/essence/redstone_essence"
         },
-        "item_name": "Редстоуновая эссенция"
+        "item_name": "\u0420\u0435\u0434\u0441\u0442\u043e\u0443\u043d\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "wood_essence",
@@ -109,7 +109,7 @@
           "type": "model",
           "model": "item/essence/wood_essence"
         },
-        "item_name": "Деревянная эссенция"
+        "item_name": "\u0414\u0435\u0440\u0435\u0432\u044f\u043d\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "netherite_essence",
@@ -117,7 +117,7 @@
           "type": "model",
           "model": "item/essence/netherite_essence"
         },
-        "item_name": "Незеритовая эссенция"
+        "item_name": "\u041d\u0435\u0437\u0435\u0440\u0438\u0442\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "inferium_essence",
@@ -125,7 +125,7 @@
           "type": "model",
           "model": "item/essence/inferium_essence"
         },
-        "item_name": "Инфериевая эссенция"
+        "item_name": "\u0418\u043d\u0444\u0435\u0440\u0438\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "ice_essence",
@@ -133,7 +133,7 @@
           "type": "model",
           "model": "item/essence/ice_essence"
         },
-        "item_name": "Ледяная эссенция"
+        "item_name": "\u041b\u0435\u0434\u044f\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "amethyst_essence",
@@ -141,7 +141,7 @@
           "type": "model",
           "model": "item/essence/amethyst_essence"
         },
-        "item_name": "Аметистовая эссенция"
+        "item_name": "\u0410\u043c\u0435\u0442\u0438\u0441\u0442\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "end_essence",
@@ -149,7 +149,7 @@
           "type": "model",
           "model": "item/essence/end_essence"
         },
-        "item_name": "Эссенция Энда"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u042d\u043d\u0434\u0430"
       },
       {
         "when": "glowstone_essence",
@@ -157,7 +157,7 @@
           "type": "model",
           "model": "item/essence/glowstone_essence"
         },
-        "item_name": "Эссенция светокамня"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0441\u0432\u0435\u0442\u043e\u043a\u0430\u043c\u043d\u044f"
       },
       {
         "when": "basalt_essence",
@@ -165,7 +165,7 @@
           "type": "model",
           "model": "item/essence/basalt_essence"
         },
-        "item_name": "Базальтовая эссенция"
+        "item_name": "\u0411\u0430\u0437\u0430\u043b\u044c\u0442\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "blaze_essence",
@@ -173,7 +173,7 @@
           "type": "model",
           "model": "item/essence/blaze_essence"
         },
-        "item_name": "Пылающая эссенция"
+        "item_name": "\u041f\u044b\u043b\u0430\u044e\u0449\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "chicken_essence",
@@ -181,7 +181,7 @@
           "type": "model",
           "model": "item/essence/chicken_essence"
         },
-        "item_name": "Куриная эссенция"
+        "item_name": "\u041a\u0443\u0440\u0438\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "coral_essence",
@@ -189,7 +189,7 @@
           "type": "model",
           "model": "item/essence/coral_essence"
         },
-        "item_name": "Коралловая эссенция"
+        "item_name": "\u041a\u043e\u0440\u0430\u043b\u043b\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "cow_essence",
@@ -197,7 +197,7 @@
           "type": "model",
           "model": "item/essence/cow_essence"
         },
-        "item_name": "Коровья эссенция"
+        "item_name": "\u041a\u043e\u0440\u043e\u0432\u044c\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "creeper_essence",
@@ -205,7 +205,7 @@
           "type": "model",
           "model": "item/essence/creeper_essence"
         },
-        "item_name": "Эссенция крипера"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u043a\u0440\u0438\u043f\u0435\u0440\u0430"
       },
       {
         "when": "dipslate_essence",
@@ -213,7 +213,7 @@
           "type": "model",
           "model": "item/essence/dipslate_essence"
         },
-        "item_name": "Эссенция глубинного сланца"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0433\u043b\u0443\u0431\u0438\u043d\u043d\u043e\u0433\u043e \u0441\u043b\u0430\u043d\u0446\u0430"
       },
       {
         "when": "enderman_essence",
@@ -221,7 +221,7 @@
           "type": "model",
           "model": "item/essence/enderman_essence"
         },
-        "item_name": "Эссенция эндермена"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u044d\u043d\u0434\u0435\u0440\u043c\u0435\u043d\u0430"
       },
       {
         "when": "experience_essence",
@@ -229,7 +229,7 @@
           "type": "model",
           "model": "item/essence/experience_essence"
         },
-        "item_name": "Эссенция опыта"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u043e\u043f\u044b\u0442\u0430"
       },
       {
         "when": "fire_essence",
@@ -237,7 +237,7 @@
           "type": "model",
           "model": "item/essence/fire_essence"
         },
-        "item_name": "Огненная эссенция"
+        "item_name": "\u041e\u0433\u043d\u0435\u043d\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "fish_essence",
@@ -245,7 +245,7 @@
           "type": "model",
           "model": "item/essence/fish_essence"
         },
-        "item_name": "Рыбная эссенция"
+        "item_name": "\u0420\u044b\u0431\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "ghast_essence",
@@ -253,7 +253,7 @@
           "type": "model",
           "model": "item/essence/ghast_essence"
         },
-        "item_name": "Эссенция гаста"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0433\u0430\u0441\u0442\u0430"
       },
       {
         "when": "honey_essence",
@@ -261,7 +261,7 @@
           "type": "model",
           "model": "item/essence/honey_essence"
         },
-        "item_name": "Медовая эссенция"
+        "item_name": "\u041c\u0435\u0434\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "dye_essence",
@@ -269,7 +269,7 @@
           "type": "model",
           "model": "item/essence/dye_essence"
         },
-        "item_name": "Эссенция красителя"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u043a\u0440\u0430\u0441\u0438\u0442\u0435\u043b\u044f"
       },
       {
         "when": "nature_essence",
@@ -277,7 +277,7 @@
           "type": "model",
           "model": "item/essence/nature_essence"
         },
-        "item_name": "Природная эссенция"
+        "item_name": "\u041f\u0440\u0438\u0440\u043e\u0434\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "nether_essence",
@@ -285,7 +285,7 @@
           "type": "model",
           "model": "item/essence/nether_essence"
         },
-        "item_name": "Эссенция Незера"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u041d\u0435\u0437\u0435\u0440\u0430"
       },
       {
         "when": "water_essence",
@@ -293,7 +293,7 @@
           "type": "model",
           "model": "item/essence/water_essence"
         },
-        "item_name": "Водяная эссенция"
+        "item_name": "\u0412\u043e\u0434\u044f\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "prismarine_essence",
@@ -301,7 +301,7 @@
           "type": "model",
           "model": "item/essence/prismarine_essence"
         },
-        "item_name": "Призмариновая эссенция"
+        "item_name": "\u041f\u0440\u0438\u0437\u043c\u0430\u0440\u0438\u043d\u043e\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "sculk_essence",
@@ -309,7 +309,7 @@
           "type": "model",
           "model": "item/essence/sculk_essence"
         },
-        "item_name": "Эссенция скалка"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0441\u043a\u0430\u043b\u043a\u0430"
       },
       {
         "when": "skeleton_essence",
@@ -317,7 +317,7 @@
           "type": "model",
           "model": "item/essence/skeleton_essence"
         },
-        "item_name": "Эссенция скелета"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0441\u043a\u0435\u043b\u0435\u0442\u0430"
       },
       {
         "when": "wither_skeleton_essence",
@@ -325,7 +325,7 @@
           "type": "model",
           "model": "item/essence/wither_skeleton_essence"
         },
-        "item_name": "Эссенция визер-скелета"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0432\u0438\u0437\u0435\u0440-\u0441\u043a\u0435\u043b\u0435\u0442\u0430"
       },
       {
         "when": "spider_essence",
@@ -333,7 +333,7 @@
           "type": "model",
           "model": "item/essence/spider_essence"
         },
-        "item_name": "Эссенция паука"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u043f\u0430\u0443\u043a\u0430"
       },
       {
         "when": "zombie_essence",
@@ -341,7 +341,7 @@
           "type": "model",
           "model": "item/essence/zombie_essence"
         },
-        "item_name": "Эссенция зомби"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0437\u043e\u043c\u0431\u0438"
       },
       {
         "when": "slime_essence",
@@ -349,7 +349,7 @@
           "type": "model",
           "model": "item/essence/slime_essence"
         },
-        "item_name": "Эссенция слизи"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0441\u043b\u0438\u0437\u0438"
       },
       {
         "when": "squid_essence",
@@ -357,7 +357,7 @@
           "type": "model",
           "model": "item/essence/squid_essence"
         },
-        "item_name": "Эссенция спрута"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0441\u043f\u0440\u0443\u0442\u0430"
       },
       {
         "when": "phantom_essence",
@@ -365,7 +365,7 @@
           "type": "model",
           "model": "item/essence/phantom_essence"
         },
-        "item_name": "Эссенция фантома"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0444\u0430\u043d\u0442\u043e\u043c\u0430"
       },
       {
         "when": "pig_essence",
@@ -373,7 +373,7 @@
           "type": "model",
           "model": "item/essence/pig_essence"
         },
-        "item_name": "Свиная эссенция"
+        "item_name": "\u0421\u0432\u0438\u043d\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "sheep_essence",
@@ -381,7 +381,7 @@
           "type": "model",
           "model": "item/essence/sheep_essence"
         },
-        "item_name": "Овечья эссенция"
+        "item_name": "\u041e\u0432\u0435\u0447\u044c\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "rabbit_essence",
@@ -389,7 +389,7 @@
           "type": "model",
           "model": "item/essence/rabbit_essence"
         },
-        "item_name": "Кроличья эссенция"
+        "item_name": "\u041a\u0440\u043e\u043b\u0438\u0447\u044c\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "turtle_essence",
@@ -397,7 +397,7 @@
           "type": "model",
           "model": "item/essence/turtle_essence"
         },
-        "item_name": "Черепашья эссенция"
+        "item_name": "\u0427\u0435\u0440\u0435\u043f\u0430\u0448\u044c\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "armadillo_essence",
@@ -405,7 +405,7 @@
           "type": "model",
           "model": "item/essence/armadillo_essence"
         },
-        "item_name": "Эссенция броненосца"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0431\u0440\u043e\u043d\u0435\u043d\u043e\u0441\u0446\u0430"
       },
       {
         "when": "breeze_essence",
@@ -413,7 +413,7 @@
           "type": "model",
           "model": "item/essence/breeze_essence"
         },
-        "item_name": "Эссенция вихря"
+        "item_name": "\u042d\u0441\u0441\u0435\u043d\u0446\u0438\u044f \u0432\u0438\u0445\u0440\u044f"
       },
       {
         "when": "prudentium_essence",
@@ -421,7 +421,7 @@
           "type": "model",
           "model": "item/essence/prudentium_essence"
         },
-        "item_name": "Прудентиевая эссенция"
+        "item_name": "\u041f\u0440\u0443\u0434\u0435\u043d\u0442\u0438\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "tercium_essence",
@@ -429,7 +429,7 @@
           "type": "model",
           "model": "item/essence/tercium_essence"
         },
-        "item_name": "Терциевая эссенция"
+        "item_name": "\u0422\u0435\u0440\u0446\u0438\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "imperium_essence",
@@ -437,7 +437,7 @@
           "type": "model",
           "model": "item/essence/imperium_essence"
         },
-        "item_name": "Империевая эссенция"
+        "item_name": "\u0418\u043c\u043f\u0435\u0440\u0438\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "supremium_essence",
@@ -445,7 +445,7 @@
           "type": "model",
           "model": "item/essence/supremium_essence"
         },
-        "item_name": "Супремиевая эссенция"
+        "item_name": "\u0421\u0443\u043f\u0440\u0435\u043c\u0438\u0435\u0432\u0430\u044f \u044d\u0441\u0441\u0435\u043d\u0446\u0438\u044f"
       },
       {
         "when": "infusion_stone",
@@ -453,7 +453,7 @@
           "type": "model",
           "model": "item/essence/infusion_stone"
         },
-        "item_name": "Камень инфузии"
+        "item_name": "\u041a\u0430\u043c\u0435\u043d\u044c \u0438\u043d\u0444\u0443\u0437\u0438\u0438"
       },
       {
         "when": "prosperity_shard",
@@ -461,7 +461,7 @@
           "type": "model",
           "model": "item/ingredient/prosperity_shard"
         },
-        "item_name": "Осколок процветания"
+        "item_name": "\u041e\u0441\u043a\u043e\u043b\u043e\u043a \u043f\u0440\u043e\u0446\u0432\u0435\u0442\u0430\u043d\u0438\u044f"
       },
       {
         "when": "prosperity_seed_base",
@@ -469,7 +469,7 @@
           "type": "model",
           "model": "item/ingredient/prosperity_seed_base"
         },
-        "item_name": "Основа семян процветания"
+        "item_name": "\u041e\u0441\u043d\u043e\u0432\u0430 \u0441\u0435\u043c\u044f\u043d \u043f\u0440\u043e\u0446\u0432\u0435\u0442\u0430\u043d\u0438\u044f"
       },
       {
         "when": "soulium_dust",
@@ -477,7 +477,7 @@
           "type": "model",
           "model": "item/ingredient/soulium_dust"
         },
-        "item_name": "Пыль сулиума"
+        "item_name": "\u041f\u044b\u043b\u044c \u0441\u0443\u043b\u0438\u0443\u043c\u0430"
       },
       {
         "when": "soulium_seed_base",
@@ -485,7 +485,7 @@
           "type": "model",
           "model": "item/ingredient/soulium_seed_base"
         },
-        "item_name": "Основа семян сулиума"
+        "item_name": "\u041e\u0441\u043d\u043e\u0432\u0430 \u0441\u0435\u043c\u044f\u043d \u0441\u0443\u043b\u0438\u0443\u043c\u0430"
       },
       {
         "when": "water_agglomeratio",
@@ -493,7 +493,7 @@
           "type": "model",
           "model": "item/ingredient/water_agglomeratio"
         },
-        "item_name": "Агломератио воды"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u0432\u043e\u0434\u044b"
       },
       {
         "when": "fire_agglomeratio",
@@ -501,7 +501,7 @@
           "type": "model",
           "model": "item/ingredient/fire_agglomeratio"
         },
-        "item_name": "Агломератио огня"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043e\u0433\u043d\u044f"
       },
       {
         "when": "nature_agglomeratio",
@@ -509,7 +509,7 @@
           "type": "model",
           "model": "item/ingredient/nature_agglomeratio"
         },
-        "item_name": "Агломератио природы"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043f\u0440\u0438\u0440\u043e\u0434\u044b"
       },
       {
         "when": "dye_agglomeratio",
@@ -517,7 +517,7 @@
           "type": "model",
           "model": "item/ingredient/dye_agglomeratio"
         },
-        "item_name": "Агломератио красителей"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043a\u0440\u0430\u0441\u0438\u0442\u0435\u043b\u0435\u0439"
       },
       {
         "when": "nether_agglomeratio",
@@ -525,7 +525,7 @@
           "type": "model",
           "model": "item/ingredient/nether_agglomeratio"
         },
-        "item_name": "Агломератио Незера"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u041d\u0435\u0437\u0435\u0440\u0430"
       },
       {
         "when": "coral_agglomeratio",
@@ -533,7 +533,7 @@
           "type": "model",
           "model": "item/ingredient/coral_agglomeratio"
         },
-        "item_name": "Агломератио кораллов"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043a\u043e\u0440\u0430\u043b\u043b\u043e\u0432"
       },
       {
         "when": "honey_agglomeratio",
@@ -541,7 +541,7 @@
           "type": "model",
           "model": "item/ingredient/honey_agglomeratio"
         },
-        "item_name": "Агломератио мёда"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043c\u0451\u0434\u0430"
       },
       {
         "when": "prismarine_agglomeratio",
@@ -549,7 +549,7 @@
           "type": "model",
           "model": "item/ingredient/prismarine_agglomeratio"
         },
-        "item_name": "Агломератио призмарина"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u043f\u0440\u0438\u0437\u043c\u0430\u0440\u0438\u043d\u0430"
       },
       {
         "when": "end_agglomeratio",
@@ -557,7 +557,7 @@
           "type": "model",
           "model": "item/ingredient/end_agglomeratio"
         },
-        "item_name": "Агломератио Энда"
+        "item_name": "\u0410\u0433\u043b\u043e\u043c\u0435\u0440\u0430\u0442\u0438\u043e \u042d\u043d\u0434\u0430"
       },
       {
         "when": "soul_jar",
@@ -565,7 +565,7 @@
           "type": "model",
           "model": "item/ingredient/soul_jar"
         },
-        "item_name": "Сосуд душ"
+        "item_name": "\u0421\u043e\u0441\u0443\u0434 \u0434\u0443\u0448"
       },
       {
         "when": "experience_capsule",
@@ -573,7 +573,7 @@
           "type": "model",
           "model": "item/ingredient/experience_capsule"
         },
-        "item_name": "Капсула опыта"
+        "item_name": "\u041a\u0430\u043f\u0441\u0443\u043b\u0430 \u043e\u043f\u044b\u0442\u0430"
       },
       {
         "when": "soul_jar_filled",
@@ -588,7 +588,7 @@
             }
           ]
         },
-        "item_name": "Сосуд душ (наполненный)"
+        "item_name": "\u0421\u043e\u0441\u0443\u0434 \u0434\u0443\u0448 (\u043d\u0430\u043f\u043e\u043b\u043d\u0435\u043d\u043d\u044b\u0439)"
       },
       {
         "when": "infusion_crystal",
@@ -596,7 +596,7 @@
           "type": "model",
           "model": "item/essence/infusion_crystal"
         },
-        "item_name": "Кристалл инфузии"
+        "item_name": "\u041a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0438\u043d\u0444\u0443\u0437\u0438\u0438"
       },
       {
         "when": "master_infusion_crystal",
@@ -604,7 +604,7 @@
           "type": "model",
           "model": "item/essence/master_infusion_crystal"
         },
-        "item_name": "Мастер-кристалл инфузии"
+        "item_name": "\u041c\u0430\u0441\u0442\u0435\u0440-\u043a\u0440\u0438\u0441\u0442\u0430\u043b\u043b \u0438\u043d\u0444\u0443\u0437\u0438\u0438"
       },
       {
         "when": "prosperity_gemstone",
@@ -612,7 +612,7 @@
           "type": "model",
           "model": "item/ingredient/prosperity_gemstone"
         },
-        "item_name": "Самоцвет процветания"
+        "item_name": "\u0421\u0430\u043c\u043e\u0446\u0432\u0435\u0442 \u043f\u0440\u043e\u0446\u0432\u0435\u0442\u0430\u043d\u0438\u044f"
       },
       {
         "when": "supremium_gemstone",
@@ -620,7 +620,7 @@
           "type": "model",
           "model": "item/ingredient/supremium_gemstone"
         },
-        "item_name": "Супремиевый самоцвет"
+        "item_name": "\u0421\u0443\u043f\u0440\u0435\u043c\u0438\u0435\u0432\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442"
       },
       {
         "when": "prosperity_ingot",
@@ -628,7 +628,7 @@
           "type": "model",
           "model": "item/ingredient/prosperity_ingot"
         },
-        "item_name": "Слиток процветания"
+        "item_name": "\u0421\u043b\u0438\u0442\u043e\u043a \u043f\u0440\u043e\u0446\u0432\u0435\u0442\u0430\u043d\u0438\u044f"
       },
       {
         "when": "inferium_ingot",
@@ -636,7 +636,7 @@
           "type": "model",
           "model": "item/ingredient/inferium_ingot"
         },
-        "item_name": "Инфериевый слиток"
+        "item_name": "\u0418\u043d\u0444\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u0441\u043b\u0438\u0442\u043e\u043a"
       },
       {
         "when": "inferium_gemstone",
@@ -644,7 +644,7 @@
           "type": "model",
           "model": "item/ingredient/inferium_gemstone"
         },
-        "item_name": "Инфериевый самоцвет"
+        "item_name": "\u0418\u043d\u0444\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442"
       },
       {
         "when": "prudentium_ingot",
@@ -652,7 +652,7 @@
           "type": "model",
           "model": "item/ingredient/prudentium_ingot"
         },
-        "item_name": "Прудентиевый слиток"
+        "item_name": "\u041f\u0440\u0443\u0434\u0435\u043d\u0442\u0438\u0435\u0432\u044b\u0439 \u0441\u043b\u0438\u0442\u043e\u043a"
       },
       {
         "when": "prudentium_gemstone",
@@ -660,7 +660,7 @@
           "type": "model",
           "model": "item/ingredient/prudentium_gemstone"
         },
-        "item_name": "Прудентиевый самоцвет"
+        "item_name": "\u041f\u0440\u0443\u0434\u0435\u043d\u0442\u0438\u0435\u0432\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442"
       },
       {
         "when": "tercium_ingot",
@@ -668,7 +668,7 @@
           "type": "model",
           "model": "item/ingredient/tercium_ingot"
         },
-        "item_name": "Терциевый слиток"
+        "item_name": "\u0422\u0435\u0440\u0446\u0438\u0435\u0432\u044b\u0439 \u0441\u043b\u0438\u0442\u043e\u043a"
       },
       {
         "when": "tercium_gemstone",
@@ -676,7 +676,7 @@
           "type": "model",
           "model": "item/ingredient/tercium_gemstone"
         },
-        "item_name": "Терциевый самоцвет"
+        "item_name": "\u0422\u0435\u0440\u0446\u0438\u0435\u0432\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442"
       },
       {
         "when": "imperium_ingot",
@@ -684,7 +684,7 @@
           "type": "model",
           "model": "item/ingredient/imperium_ingot"
         },
-        "item_name": "Империевый слиток"
+        "item_name": "\u0418\u043c\u043f\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u0441\u043b\u0438\u0442\u043e\u043a"
       },
       {
         "when": "imperium_gemstone",
@@ -692,7 +692,7 @@
           "type": "model",
           "model": "item/ingredient/imperium_gemstone"
         },
-        "item_name": "Империевый самоцвет"
+        "item_name": "\u0418\u043c\u043f\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u0441\u0430\u043c\u043e\u0446\u0432\u0435\u0442"
       },
       {
         "when": "supremium_ingot",
@@ -700,13 +700,55 @@
           "type": "model",
           "model": "item/ingredient/supremium_ingot"
         },
-        "item_name": "Супремиевый слиток"
+        "item_name": "\u0421\u0443\u043f\u0440\u0435\u043c\u0438\u0435\u0432\u044b\u0439 \u0441\u043b\u0438\u0442\u043e\u043a"
       },
       {
         "when": "insanium_essence",
         "model": {
           "type": "model",
           "model": "item/essence/insanium_essence"
+        }
+      },
+      {
+        "when": "mystical_fertilizer",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/mystical_fertilizer"
+        }
+      },
+      {
+        "when": "awakened_supremium_ingot",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/awakened_supremium_ingot"
+        }
+      },
+      {
+        "when": "awakened_supremium_gemstone",
+        "model": {
+          "type": "model",
+          "model": "item/ingredient/awakened_supremium_gemstone"
+        }
+      },
+      {
+        "when": "awakened_supremium_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/awakened_supremium_essence"
+        }
+      },
+      {
+        "when": "air_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/air_essence"
+        }
+      },
+      {
+        "when": "earth_essence",
+        "model": {
+          "type": "model",
+          "model": "item/essence/earth_essence"
         }
       }
     ]
