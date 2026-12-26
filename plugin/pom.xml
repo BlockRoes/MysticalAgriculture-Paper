@@ -6,10 +6,10 @@
 
     <groupId>com.blockroes</groupId>
     <artifactId>MysticalFarms</artifactId>
-    <version>0.7.0</version>
+    <version>0.8.0</version>
     <packaging>jar</packaging>
-    <name>MysticalFarms</name>
-    <description>Mystical Agriculture-style essences and seeds for Paper 1.21.4</description>
+    <name>Mystical Farm Add-on</name>
+    <description>Mystical Farm Add-on for LAFun1 on Paper 1.21.4</description>
 
     <properties>
         <maven.compiler.source>21</maven.compiler.source>
@@ -17,6 +17,8 @@
         <maven.compiler.release>21</maven.compiler.release>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
+        <!-- Clean checkouts compile against the API stub. A local LAFun1 jar overrides this. -->
+        <lafun1.jar>${project.basedir}/lib/lafun1-api-compile.jar</lafun1.jar>
     </properties>
 
     <repositories>
@@ -32,6 +34,13 @@
             <artifactId>paper-api</artifactId>
             <version>1.21.4-R0.1-SNAPSHOT</version>
             <scope>provided</scope>
+        </dependency>
+        <dependency>
+            <groupId>dev.allayfun</groupId>
+            <artifactId>LAFun1</artifactId>
+            <version>1.0.0</version>
+            <scope>system</scope>
+            <systemPath>${lafun1.jar}</systemPath>
         </dependency>
     </dependencies>
 
@@ -89,4 +98,18 @@
             </plugin>
         </plugins>
     </build>
+
+    <profiles>
+        <profile>
+            <id>lafun1-local-jar</id>
+            <activation>
+                <file>
+                    <exists>${project.basedir}/../../LAFun1/target/LAFun1-1.0.0.jar</exists>
+                </file>
+            </activation>
+            <properties>
+                <lafun1.jar>${project.basedir}/../../LAFun1/target/LAFun1-1.0.0.jar</lafun1.jar>
+            </properties>
+        </profile>
+    </profiles>
 </project>

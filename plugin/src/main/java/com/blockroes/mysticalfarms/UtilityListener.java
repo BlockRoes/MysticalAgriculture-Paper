@@ -6,14 +6,20 @@ import java.util.Map;
 import java.util.Random;
 import java.util.Set;
 import java.util.UUID;
+import org.bukkit.FluidCollisionMode;
 import org.bukkit.GameMode;
 import org.bukkit.Material;
+import org.bukkit.Sound;
 import org.bukkit.Tag;
 import org.bukkit.block.Block;
 import org.bukkit.block.BlockFace;
 import org.bukkit.block.data.Ageable;
+import org.bukkit.block.data.BlockData;
 import org.bukkit.block.data.Levelled;
+import org.bukkit.block.data.Waterlogged;
 import org.bukkit.block.data.type.Farmland;
+import org.bukkit.event.Event;
+import org.bukkit.util.RayTraceResult;
 import org.bukkit.entity.Player;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -44,6 +50,13 @@ public final class UtilityListener implements Listener {
 
     @EventHandler(priority = EventPriority.HIGH)
     public void onInteract(PlayerInteractEvent event) {
+        UtilityItems.Def held = items.defOf(event.getItem());
+        if (event.getAction() == Action.RIGHT_CLICK_BLOCK && event.getClickedBlock() != null
+                && held != null && "sickle".equals(held.kind())
+                && tillableByHoe(event.getClickedBlock().getType())) {
+            event.setUseInteractedBlock(Event.Result.DENY);
+            return;
+        }
         if (event.getHand() != EquipmentSlot.HAND) {
             return;
         }
@@ -87,10 +100,12 @@ public final class UtilityListener implements Listener {
             return;
         }
         Block clicked = event.getClickedBlock();
-        if (clicked != null && clicked.getType() == Material.WATER
-                && clicked.getBlockData() instanceof Levelled level && level.getLevel() == 0) {
+        if (!items.filled(hand) && lookingAtWater(player, clicked, event.getBlockFace())) {
             event.setCancelled(true);
             items.setFilled(hand, true);
+            player.getInventory().setItemInMainHand(hand);
+            player.swingMainHand();
+            player.playSound(player.getLocation(), Sound.ITEM_BUCKET_FILL, 0.8f, 1.0f);
             player.sendActionBar(net.kyori.adventure.text.Component.text("Лейка наполнена"));
             return;
         }
@@ -138,8 +153,6 @@ public final class UtilityListener implements Listener {
                     FarmBlock farm = farms.get(block);
                     if (farm != null) {
                         farms.advance(farm, 1);
-                    } else {
-                        block.applyBoneMeal(BlockFace.UP);
                     }
                 }
             }
@@ -250,6 +263,37 @@ public final class UtilityListener implements Listener {
                 || type == Material.FERN || type == Material.LARGE_FERN || type == Material.VINE
                 || type == Material.SUGAR_CANE || type == Material.NETHER_WART || type == Material.SWEET_BERRY_BUSH
                 || type == Material.CAVE_VINES || type == Material.CAVE_VINES_PLANT;
+    }
+
+    private static boolean lookingAtWater(Player player, Block clicked, BlockFace face) {
+        if (isWaterSource(clicked)) {
+            return true;
+        }
+        RayTraceResult hit = player.rayTraceBlocks(5.0, FluidCollisionMode.SOURCE_ONLY);
+        if (hit != null && isWaterSource(hit.getHitBlock())) {
+            return true;
+        }
+        return clicked != null && face != null && isWaterSource(clicked.getRelative(face));
+    }
+
+    private static boolean isWaterSource(Block block) {
+        if (block == null) {
+            return false;
+        }
+        Material type = block.getType();
+        if (type == Material.WATER) {
+            BlockData data = block.getBlockData();
+            return data instanceof Levelled level && level.getLevel() == 0;
+        }
+        if (type == Material.WATER_CAULDRON) {
+            return true;
+        }
+        return block.getBlockData() instanceof Waterlogged waterlogged && waterlogged.isWaterlogged();
+    }
+
+    private static boolean tillableByHoe(Material type) {
+        return type == Material.GRASS_BLOCK || type == Material.DIRT || type == Material.DIRT_PATH
+                || type == Material.COARSE_DIRT || type == Material.ROOTED_DIRT;
     }
 
     private static Material seedFor(Material crop) {

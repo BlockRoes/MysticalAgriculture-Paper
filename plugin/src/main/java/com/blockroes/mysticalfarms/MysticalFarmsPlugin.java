@@ -68,9 +68,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         }
         for (String name : new String[] {level, level + "_nether", level + "_the_end"}) {
             File folder = new File(container, name);
-            File region = new File(folder, "region");
-            String[] files = region.list();
-            if (!folder.exists() || !region.exists() || files == null || files.length == 0) {
+            if (!hasRegionFiles(folder)) {
                 freshWorlds.add(name);
             }
         }
@@ -116,8 +114,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(oreListener, this);
 
         resourcePackHost = new ResourcePackHost(this);
-        resourcePackHost.start();
-        getServer().getPluginManager().registerEvents(resourcePackHost, this);
+        startOwnResourcePack();
 
         getServer().getScheduler().runTask(this, () -> {
             farmlandManager.refreshAll();
@@ -168,6 +165,7 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         utilityItems = new UtilityItems(this);
         accelerators = new AcceleratorManager(this, utilityItems, farmManager);
         accelerators.load();
+        accelerators.refreshAll();
         accelerators.start();
         utilityListener = new UtilityListener(utilityItems, farmManager, accelerators);
         getServer().getPluginManager().registerEvents(utilityListener, this);
@@ -185,8 +183,17 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         getServer().getPluginManager().registerEvents(seedRecipes, this);
         logSeedRecipes();
 
+        if (lafun1Present()) {
+            MysticalFarmAddon addon = new MysticalFarmAddon(this, cropRegistry, seedItem, essenceItem,
+                    farmlandRegistry, farmlandItem, oreItem, utilityItems, tierItems, ingredientItems,
+                    furnaceItems, gearItems, agradditionsItems, seedRecipes);
+            addon.registerWithCore();
+        } else {
+            getLogger().info("LAFun1 не установлен: аддон работает сам, без регистрации в ядре.");
+        }
+
         MfGui gui = new MfGui(this, cropRegistry, seedItem, essenceItem, farmlandRegistry, farmlandItem, tierItems,
-                ingredientItems, furnaceItems, gearItems, agradditionsItems);
+                ingredientItems, furnaceItems, gearItems, agradditionsItems, utilityItems);
         getServer().getPluginManager().registerEvents(gui, this);
 
         PluginCommand command = getCommand("mf");
@@ -256,6 +263,29 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         getLogger().info("MysticalFarms выключен.");
     }
 
+    private static boolean hasRegionFiles(File folder) {
+        if (!folder.isDirectory()) {
+            return false;
+        }
+        File[] candidates = {
+                new File(folder, "region"),
+                new File(folder, "DIM-1/region"),
+                new File(folder, "DIM1/region")
+        };
+        for (File region : candidates) {
+            String[] files = region.list();
+            if (!region.isDirectory() || files == null) {
+                continue;
+            }
+            for (String file : files) {
+                if (file.endsWith(".mca")) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
+
     private void logSeedRecipes() {
         getLogger().info("Рецептов семян: " + seedRecipes.seedCount() + ", рецептов ингредиентов: "
                 + seedRecipes.ingredientCount() + ", рецептов из эссенций: "
@@ -282,8 +312,33 @@ public final class MysticalFarmsPlugin extends JavaPlugin {
         farmlandManager.refreshAll();
         farmManager.refreshAll();
         oreManager.refreshAll();
-        if (resourcePackHost != null) {
-            resourcePackHost.start();
+        startOwnResourcePack();
+    }
+
+    /** LAFun1 есть на сервере и уже включён. Проверка через менеджер плагинов, не через жёсткий depend. */
+    private boolean lafun1Present() {
+        return getServer().getPluginManager().isPluginEnabled("LAFun1");
+    }
+
+    /**
+     * Свой HTTP на 8163 поднимается только без LAFun1.
+     * Если ядро стоит, порт оставляет ему: общий пак с глифами раздаёт LAFun1.
+     */
+    private void startOwnResourcePack() {
+        if (resourcePackHost == null) {
+            return;
         }
+        if (lafun1Present()) {
+            resourcePackHost.stop();
+            getLogger().info("Собственная раздача ресурспака выключена: на сервере есть LAFun1, пак с глифами раздаёт ядро.");
+            return;
+        }
+        if (!getConfig().getBoolean("resource_pack.enabled", true)) {
+            resourcePackHost.stop();
+            getLogger().info("Собственная раздача ресурспака выключена в config.yml (resource_pack.enabled: false).");
+            return;
+        }
+        resourcePackHost.start();
+        getServer().getPluginManager().registerEvents(resourcePackHost, this);
     }
 }

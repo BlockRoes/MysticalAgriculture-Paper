@@ -10,6 +10,7 @@ import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.inventory.ItemStack;
@@ -68,7 +69,7 @@ public final class UtilityItems {
             add(tier + "_sickle", adjective(tier) + " серп", color(tier), hoe, "sickle", tier, range, 0, uses, unbreakable);
             add(tier + "_scythe", adjective(tier) + " коса", color(tier), sword, "scythe", tier, range, 0, uses, unbreakable);
             add(tier + "_growth_accelerator", adjective(tier) + " ускоритель роста", color(tier),
-                    Material.BLAST_FURNACE, "accelerator", tier, acceleratorRange(tier), 0, 0, true);
+                    Material.COAL_BLOCK, "accelerator", tier, acceleratorRange(tier), 0, 0, true);
             int paxelUses = (int) Math.round(uses * 1.5);
             add(tier + "_paxel", adjective(tier) + " паксель", color(tier), axe, "paxel", tier, 0, 0, paxelUses, unbreakable);
             add(tier + "_fishing_rod", adjective(tier) + " удочка", color(tier), Material.FISHING_ROD, "rod", tier, 0, 0, uses, unbreakable);
@@ -211,12 +212,22 @@ public final class UtilityItems {
             return;
         }
         ItemMeta meta = stack.getItemMeta();
+        List<Component> previous = meta.lore() == null ? List.of() : meta.lore();
         List<Component> lore = new ArrayList<>();
         lore.add(line("Область: " + area(def.range()) + "×" + area(def.range()), NamedTextColor.GRAY));
         lore.add(line("Шанс роста: " + Math.round(def.chance() * 100) + "%", NamedTextColor.GREEN));
         lore.add(line(filled(stack) ? "Наполнена" : "Пустая — ПКМ по источнику воды", NamedTextColor.AQUA));
         if (!def.tier().isEmpty()) {
             lore.add(line(auto(stack) ? "Автополив: вкл" : "Автополив: выкл (Shift+ПКМ в воздух)", NamedTextColor.YELLOW));
+        }
+        for (Component extra : previous) {
+            String plain = PlainTextComponentSerializer.plainText().serialize(extra);
+            if (plain.startsWith("Область:") || plain.startsWith("Шанс роста:")
+                    || plain.startsWith("Наполнена") || plain.startsWith("Пустая")
+                    || plain.startsWith("Автополив:")) {
+                continue;
+            }
+            lore.add(extra);
         }
         meta.lore(lore);
         stack.setItemMeta(meta);

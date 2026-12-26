@@ -19,6 +19,8 @@ public final class OreGenerator {
             Material.STONE, Material.GRANITE, Material.DIORITE, Material.ANDESITE, Material.TUFF);
     private static final Set<Material> DEEPSLATE_REPLACEABLES = EnumSet.of(
             Material.DEEPSLATE, Material.TUFF);
+    /** В 1.21 глубинный сланец занимает слой ниже Y 0. */
+    private static final int DEEPSLATE_MAX_Y = -1;
 
     private final OreManager ores;
     private boolean inferiumOverworld;
@@ -201,7 +203,7 @@ public final class OreGenerator {
                         if (ores.get(block) != null) {
                             continue;
                         }
-                        OreType type = replacementType(block.getType(), chunk.getWorld().getEnvironment(), kind, random);
+                        OreType type = replacementType(block.getType(), y, chunk.getWorld().getEnvironment(), kind, random);
                         if (type == null) {
                             continue;
                         }
@@ -214,28 +216,26 @@ public final class OreGenerator {
         return placed;
     }
 
-    private OreType replacementType(Material material, World.Environment env, VeinKind kind, Random random) {
+    private OreType replacementType(Material material, int y, World.Environment env, VeinKind kind, Random random) {
         return switch (kind) {
-            case INFERIUM -> inferiumReplacement(material, env);
+            case INFERIUM -> inferiumReplacement(material, y, env);
             case PROSPERITY -> prosperityReplacement(material, env);
             case SOULSTONE -> soulstoneReplacement(material, random);
         };
     }
 
-    private static OreType inferiumReplacement(Material material, World.Environment env) {
+    private static OreType inferiumReplacement(Material material, int y, World.Environment env) {
         if (env == World.Environment.NETHER) {
             return material == Material.NETHERRACK ? OreType.NETHER_INFERIUM : null;
         }
         if (env == World.Environment.THE_END) {
             return material == Material.END_STONE ? OreType.END_INFERIUM : null;
         }
-        if (DEEPSLATE_REPLACEABLES.contains(material)) {
-            return OreType.DEEPSLATE_INFERIUM;
+        boolean replaceable = STONE_REPLACEABLES.contains(material) || DEEPSLATE_REPLACEABLES.contains(material);
+        if (!replaceable) {
+            return null;
         }
-        if (STONE_REPLACEABLES.contains(material)) {
-            return OreType.INFERIUM;
-        }
-        return null;
+        return y <= DEEPSLATE_MAX_Y ? OreType.DEEPSLATE_INFERIUM : OreType.INFERIUM;
     }
 
     private static OreType prosperityReplacement(Material material, World.Environment env) {

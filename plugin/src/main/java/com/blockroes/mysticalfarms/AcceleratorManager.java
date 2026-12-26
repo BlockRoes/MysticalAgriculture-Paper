@@ -20,6 +20,7 @@ import org.bukkit.block.BlockFace;
 import org.bukkit.block.BlockState;
 import org.bukkit.block.TileState;
 import org.bukkit.configuration.file.YamlConfiguration;
+import org.bukkit.entity.Display;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.ItemDisplay;
 import org.bukkit.inventory.ItemStack;
@@ -29,8 +30,11 @@ import org.bukkit.util.Transformation;
 import org.joml.AxisAngle4f;
 import org.joml.Vector3f;
 
-/** Ускорители роста: BLAST_FURNACE + ItemDisplay, тик роста примерно раз в 10 секунд. */
+/** Ускорители роста: COAL_BLOCK + ItemDisplay, тик роста примерно раз в 10 секунд. */
 public final class AcceleratorManager {
+
+    public static final Material KEY_BLOCK = Material.COAL_BLOCK;
+    private static final Material LEGACY_BLOCK = Material.BLAST_FURNACE;
 
     private final MysticalFarmsPlugin plugin;
     private final UtilityItems items;
@@ -42,6 +46,7 @@ public final class AcceleratorManager {
     private final File file;
     private final Random random = new Random();
     private BukkitTask task;
+    private int migrated;
 
     public AcceleratorManager(MysticalFarmsPlugin plugin, UtilityItems items, FarmManager farms) {
         this.plugin = plugin;
@@ -53,26 +58,41 @@ public final class AcceleratorManager {
     }
 
     public String tierOf(Block block) {
-        if (block.getType() != Material.BLAST_FURNACE) {
-            return placed.get(FarmKey.of(block));
+        String tier = placed.get(FarmKey.of(block));
+        Material type = block.getType();
+        if (tier != null) {
+            return type == KEY_BLOCK || type == LEGACY_BLOCK ? tier : null;
         }
-        BlockState state = block.getState();
-        if (state instanceof TileState tile) {
-            String tier = tile.getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
-            if (tier != null) {
-                return tier;
+        if (type == LEGACY_BLOCK && block.getState() instanceof TileState tile) {
+            return tile.getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
+        }
+        return null;
+    }
+
+    private String migrateIfLegacy(Block block, String tier) {
+        if (block.getType() != LEGACY_BLOCK) {
+            return tier;
+        }
+        if (tier == null && block.getState() instanceof TileState tile) {
+            tier = tile.getPersistentDataContainer().get(tierKey, PersistentDataType.STRING);
+            if (tier == null) {
+                return null;
             }
+            placed.put(FarmKey.of(block), tier);
+            save();
         }
-        return placed.get(FarmKey.of(block));
+        if (tier == null) {
+            return null;
+        }
+        block.setType(KEY_BLOCK, false);
+        migrated++;
+        plugin.getLogger().info("Ускоритель роста (" + tier + ") перенесён с плавильной печи на "
+                + KEY_BLOCK + ": " + FarmKey.of(block).id());
+        return tier;
     }
 
     public void place(Block block, String tier) {
-        block.setType(Material.BLAST_FURNACE, false);
-        BlockState state = block.getState();
-        if (state instanceof TileState tile) {
-            tile.getPersistentDataContainer().set(tierKey, PersistentDataType.STRING, tier);
-            tile.update(true, false);
-        }
+        block.setType(KEY_BLOCK, false);
         FarmKey key = FarmKey.of(block);
         placed.put(key, tier);
         ensureDisplay(block, tier);
@@ -136,17 +156,62 @@ public final class AcceleratorManager {
         } else if (visual != null) {
             display.setItemStack(visual);
         }
+        Display.Brightness full = new Display.Brightness(15, 15);
+        if (!full.equals(display.getBrightness())) {
+            display.setBrightness(full);
+        }
         displays.put(key, display.getUniqueId());
     }
 
     public void refreshChunk(Chunk chunk) {
+        migrateLegacyTiles(chunk);
         for (FarmKey key : new ArrayList<>(placed.keySet())) {
             if (key.world().equals(chunk.getWorld().getName())
                     && (key.x() >> 4) == chunk.getX() && (key.z() >> 4) == chunk.getZ()) {
                 Block block = chunk.getWorld().getBlockAt(key.x(), key.y(), key.z());
-                if (block.getType() == Material.BLAST_FURNACE) {
-                    ensureDisplay(block, placed.get(key));
+                String tier = migrateIfLegacy(block, placed.get(key));
+                if (tier != null && block.getType() == KEY_BLOCK) {
+                    ensureDisplay(block, tier);
                 }
+            }
+        }
+    }
+
+    public void refreshAll() {
+        migrated = 0;
+        for (FarmKey key : new ArrayList<>(placed.keySet())) {
+            World world = Bukkit.getWorld(key.world());
+            if (world == null || !world.isChunkLoaded(key.x() >> 4, key.z() >> 4)) {
+                continue;
+            }
+            Block block = world.getBlockAt(key.x(), key.y(), key.z());
+            String tier = migrateIfLegacy(block, placed.get(key));
+            if (tier != null && block.getType() == KEY_BLOCK) {
+                ensureDisplay(block, tier);
+            }
+        }
+        for (World world : Bukkit.getWorlds()) {
+            for (Chunk chunk : world.getLoadedChunks()) {
+                migrateLegacyTiles(chunk);
+            }
+        }
+        if (migrated > 0) {
+            plugin.getLogger().info("Перенесено ускорителей роста со старой плавильной печи: " + migrated);
+        }
+    }
+
+    private void migrateLegacyTiles(Chunk chunk) {
+        for (BlockState state : chunk.getTileEntities()) {
+            if (state.getType() != LEGACY_BLOCK || !(state instanceof TileState tile)) {
+                continue;
+            }
+            if (tile.getPersistentDataContainer().get(tierKey, PersistentDataType.STRING) == null) {
+                continue;
+            }
+            Block block = state.getBlock();
+            String tier = migrateIfLegacy(block, placed.get(FarmKey.of(block)));
+            if (tier != null && block.getType() == KEY_BLOCK) {
+                ensureDisplay(block, tier);
             }
         }
     }
@@ -179,7 +244,8 @@ public final class AcceleratorManager {
                 continue;
             }
             Block block = world.getBlockAt(key.x(), key.y(), key.z());
-            if (block.getType() != Material.BLAST_FURNACE) {
+            String tier = migrateIfLegacy(block, entry.getValue());
+            if (tier == null || block.getType() != KEY_BLOCK) {
                 remove(block);
                 continue;
             }

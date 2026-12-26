@@ -48,7 +48,7 @@ public final class UtilityRecipes implements Listener {
         dummyShaped("mf_util_sickle", Material.DIAMOND_HOE, " I ", "  I", "SI ");
         dummyShaped("mf_util_scythe", Material.DIAMOND_SWORD, "IIS", " S ", "S  ");
         dummyShaped("mf_util_cross", Material.SUGAR, " G ", "ISI", " G ");
-        dummyShaped("mf_util_accel", Material.BLAST_FURNACE, "ESE", "SDS", "ESE");
+        dummyShaped("mf_util_accel", Material.COAL_BLOCK, "ESE", "SDS", "ESE");
         dummyShaped("mf_util_paxel", Material.DIAMOND_AXE, "ABC", " S ", " S ");
         dummyShaped("mf_util_awaken", Material.BOWL, "AIA", "ICI", "AEA");
         dummyShapeless("mf_util_fertilizer", Material.SUGAR);
@@ -90,6 +90,7 @@ public final class UtilityRecipes implements Listener {
                 recipe.setIngredient(c, Material.NETHERITE_HOE);
                 recipe.setIngredient(c, Material.NETHERITE_SWORD);
                 recipe.setIngredient(c, Material.BLAST_FURNACE);
+                recipe.setIngredient(c, Material.COAL_BLOCK);
             }
         }
         Bukkit.addRecipe(recipe);

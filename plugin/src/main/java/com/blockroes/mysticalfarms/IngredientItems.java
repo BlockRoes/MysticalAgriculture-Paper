@@ -97,8 +97,20 @@ public final class IngredientItems {
                         c.getString("model_key", FILLED_JAR_MODEL), mob, tint, List.copyOf(lore)));
             }
         }
+        ensureBuiltin("mystical_fertilizer", "Мистическое удобрение", 0x82D628);
+        ensureBuiltin("air_essence", "Эссенция воздуха", 0xE8E8E8);
+        ensureBuiltin("earth_essence", "Эссенция земли", 0x8B5A2B);
+        ensureBuiltin("awakened_supremium_essence", "Пробуждённая супремиевая эссенция", 0xFF5522);
+        ensureBuiltin("awakened_supremium_ingot", "Пробуждённый супремиевый слиток", 0xFF5522);
+        ensureBuiltin("awakened_supremium_gemstone", "Пробуждённый супремиевый самоцвет", 0xFF5522);
         long jarsCount = defs.values().stream().filter(Def::isSoulJar).count();
         log.info("Загружено ингредиентов семян: " + defs.size() + " (из них наполненных сосудов душ: " + jarsCount + ")");
+    }
+
+    private void ensureBuiltin(String id, String name, int color) {
+        if (!defs.containsKey(id)) {
+            defs.put(id, new Def(id, name, color, id, null, 0xFFFFFF, List.of()));
+        }
     }
 
     private int color(String raw, int def, String id) {

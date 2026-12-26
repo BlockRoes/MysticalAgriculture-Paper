@@ -1,7 +1,9 @@
 package com.blockroes.mysticalfarms;
 
+import java.util.ArrayDeque;
 import java.util.Iterator;
 import java.util.List;
+import java.util.Queue;
 import java.util.Set;
 import org.bukkit.Chunk;
 import org.bukkit.GameMode;
@@ -38,6 +40,8 @@ public final class OreListener implements Listener {
     private final OreManager ores;
     private final OreItem oreItem;
     private final OreGenerator generator;
+    private final Queue<Chunk> pending = new ArrayDeque<>();
+    private final Queue<OreNode> pendingDisplays = new ArrayDeque<>();
 
     public OreListener(MysticalFarmsPlugin plugin, OreManager ores, OreItem oreItem, OreGenerator generator) {
         this.plugin = plugin;
@@ -150,35 +154,54 @@ public final class OreListener implements Listener {
                 continue;
             }
             for (Chunk chunk : world.getLoadedChunks()) {
-                generateChunk(chunk);
+                enqueue(chunk);
             }
+            startQueue();
         }
     }
 
     @EventHandler
     public void onChunkLoad(ChunkLoadEvent e) {
         if (e.isNewChunk()) {
-            generateChunk(e.getChunk());
+            enqueue(e.getChunk());
+            startQueue();
         }
     }
 
-    private void generateChunk(Chunk chunk) {
-        if (ores.isGenerated(chunk)) {
+    private void enqueue(Chunk chunk) {
+        if (!ores.isGenerated(chunk) && !pending.contains(chunk)) {
+            pending.add(chunk);
+        }
+    }
+
+    private void startQueue() {
+        if (!plugin.isEnabled()) {
             return;
         }
-        int placed = generator.generate(chunk);
-        ores.markGenerated(chunk);
-        ores.save();
-        if (placed > 0) {
-            plugin.getLogger().info("Кастомные руды: " + placed + " блок(ов) в чанке "
-                    + chunk.getWorld().getName() + " " + chunk.getX() + "," + chunk.getZ());
+        plugin.getServer().getScheduler().runTask(plugin, this::drainQueue);
+    }
+
+    private void drainQueue() {
+        Chunk chunk = pending.poll();
+        if (chunk != null && chunk.isLoaded() && !ores.isGenerated(chunk)) {
+            int placed = generator.generate(chunk);
+            ores.markGenerated(chunk);
+            if (placed > 0) {
+                plugin.getLogger().info("Кастомные руды: " + placed + " блок(ов) в чанке "
+                        + chunk.getWorld().getName() + " " + chunk.getX() + "," + chunk.getZ());
+            }
+            pendingDisplays.addAll(ores.inChunk(chunk));
         }
-        if (plugin.isEnabled()) {
-            plugin.getServer().getScheduler().runTask(plugin, () -> {
-                for (OreNode node : ores.inChunk(chunk)) {
-                    ores.ensureDisplay(node, true);
-                }
-            });
+        int shown = 0;
+        while (shown < 12 && !pendingDisplays.isEmpty()) {
+            OreNode node = pendingDisplays.poll();
+            if (node != null) {
+                ores.ensureDisplay(node, false);
+                shown++;
+            }
+        }
+        if (!pending.isEmpty() || !pendingDisplays.isEmpty()) {
+            plugin.getServer().getScheduler().runTaskLater(plugin, this::drainQueue, 1L);
         }
     }
 

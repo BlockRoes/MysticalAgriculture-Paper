@@ -4,7 +4,7 @@
     "property": "custom_model_data",
     "fallback": {
       "type": "model",
-      "model": "block/blast_furnace"
+      "model": "block/coal_block"
     },
     "cases": [
       {
