@@ -23,8 +23,10 @@ import org.joml.Vector3f;
 
 /**
  * Установленная кастомная пашня. Блок под ней остаётся ванильным {@link org.bukkit.Material#FARMLAND}
- * (влажность 7), а внешний вид — {@link ItemDisplay} (куб 1×1×1 высотой как у грядки, 15/16)
- * плюс {@link Interaction}-хитбокс для ломания, осмотра и посадки.
+ * (влажность 7), а внешний вид — {@link ItemDisplay} (куб 1×1×1 высотой как у грядки, 15/16).
+ * Отдельный {@link Interaction}-хитбокс не используется: он перехватывал прицел, из‑за чего
+ * пропадала рамка выделения блока, а удар ломал пашню мгновенно. Ломание, осмотр и посадка
+ * идут по самому блоку FARMLAND. Старые хитбоксы снимаются при ensureEntities.
  * Ключ — координаты самого блока пашни (культура растёт в клетке над ней, ключ фермы — на блок выше).
  */
 public final class FarmlandBlock {
@@ -105,8 +107,8 @@ public final class FarmlandBlock {
     }
 
     /**
-     * Находит (по UUID, затем по PDC-тегу) или создаёт ItemDisplay + Interaction, удаляет дубликаты
-     * и приводит модель к текущему типу пашни. Ничего не делает, пока сущности чанка не загружены.
+     * Находит (по UUID, затем по PDC-тегу) или создаёт ItemDisplay, снимает устаревший Interaction-хитбокс,
+     * удаляет дубликаты и приводит модель к текущему типу пашни. Ничего не делает, пока сущности чанка не загружены.
      *
      * @return true, если сохранённые UUID изменились (нужно сохранить farmlands.yml)
      */
@@ -120,7 +122,8 @@ public final class FarmlandBlock {
         ItemDisplay display = display();
         Interaction hitbox = interaction();
 
-        if (deepScan || display == null || hitbox == null) {
+        // Всегда ищем сущности рядом: старый Interaction должен сниматься и на периодической проверке.
+        if (deepScan || !deepScan || display == null || hitbox != null || interactionUuid != null) {
             for (Entity e : world.getNearbyEntities(base.clone().add(0, HEIGHT / 2.0, 0), 0.75, 0.75, 0.75)) {
                 if (!id.equals(e.getPersistentDataContainer().get(tag, PersistentDataType.STRING))) {
                     continue;
@@ -156,20 +159,16 @@ public final class FarmlandBlock {
         }
         applyBrightness(display);
 
-        if (hitbox == null) {
-            hitbox = world.spawn(base, Interaction.class, i -> {
-                i.setInteractionWidth(1.0f);
-                i.setInteractionHeight(HEIGHT);
-                i.setResponsive(true);
-                i.setPersistent(true);
-                i.getPersistentDataContainer().set(tag, PersistentDataType.STRING, id);
-            });
+        // Хитбокс больше не нужен: он перехватывал ЛКМ и ломал пашню без времени добычи.
+        // Снимаем и уже стоящие Interaction, чтобы старые пашни после загрузки чанка тоже чинились.
+        if (hitbox != null) {
+            hitbox.remove();
+            hitbox = null;
         }
 
-        boolean changed = !display.getUniqueId().equals(displayUuid)
-                || !hitbox.getUniqueId().equals(interactionUuid);
+        boolean changed = !display.getUniqueId().equals(displayUuid) || interactionUuid != null;
         displayUuid = display.getUniqueId();
-        interactionUuid = hitbox.getUniqueId();
+        interactionUuid = null;
         return changed;
     }
 

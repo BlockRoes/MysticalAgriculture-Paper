@@ -1,0 +1,61 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/bowl"
+    },
+    "cases": [
+      {
+        "when": "watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/watering_can"
+        }
+      },
+      {
+        "when": "inferium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/inferium_watering_can"
+        }
+      },
+      {
+        "when": "prudentium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/prudentium_watering_can"
+        }
+      },
+      {
+        "when": "tercium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/tercium_watering_can"
+        }
+      },
+      {
+        "when": "imperium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/imperium_watering_can"
+        }
+      },
+      {
+        "when": "supremium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/supremium_watering_can"
+        }
+      },
+      {
+        "when": "awakened_supremium_watering_can",
+        "model": {
+          "type": "model",
+          "model": "item/utility/awakened_supremium_watering_can"
+        }
+      }
+    ]
+  }
+}

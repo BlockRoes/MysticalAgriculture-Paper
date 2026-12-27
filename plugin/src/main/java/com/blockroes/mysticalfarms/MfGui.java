@@ -44,8 +44,10 @@ public final class MfGui implements Listener {
     private static final int SLOT_TOOLS = 21;
     private static final int SLOT_ARMOR = 23;
     private static final int SLOT_COAL_FOOD = 25;
+    private static final int SLOT_UTILITIES = 22;
+    private static final int SLOT_BLOCKS = 20;
 
-    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS, FURNACES, TOOLS, ARMOR, COAL_FOOD }
+    public enum View { MENU, SEEDS, ESSENCES, FARMLANDS, INGREDIENTS, FURNACES, TOOLS, ARMOR, COAL_FOOD, UTILITIES, BLOCKS }
 
     public static final class Holder implements InventoryHolder {
         private final View view;
@@ -76,11 +78,12 @@ public final class MfGui implements Listener {
     private final EssenceFurnaceItems furnaces;
     private final GearItems gear;
     private final AgradditionsItems agradditions;
+    private final UtilityItems utilityItems;
 
     public MfGui(MysticalFarmsPlugin plugin, CropRegistry registry, SeedItem seedItem, EssenceItem essenceItem,
                  FarmlandRegistry farmlandRegistry, FarmlandItem farmlandItem, TierItems tierItems,
                  IngredientItems ingredients, EssenceFurnaceItems furnaces, GearItems gear,
-                 AgradditionsItems agradditions) {
+                 AgradditionsItems agradditions, UtilityItems utilityItems) {
         this.plugin = plugin;
         this.registry = registry;
         this.seedItem = seedItem;
@@ -92,6 +95,7 @@ public final class MfGui implements Listener {
         this.furnaces = furnaces;
         this.gear = gear;
         this.agradditions = agradditions;
+        this.utilityItems = utilityItems;
     }
 
     public void open(Player player) {
@@ -141,6 +145,16 @@ public final class MfGui implements Listener {
                 "Уголь и еда", NamedTextColor.DARK_PURPLE,
                 "Угля: " + agradditions.coalIds().size() + " · Яблок: " + agradditions.appleIds().size(),
                 "Нажмите, чтобы открыть каталог"));
+        ItemStack utilityIcon = utilityItems.create("awakened_supremium_watering_can");
+        inv.setItem(SLOT_UTILITIES, icon(utilityIcon != null ? utilityIcon : new ItemStack(Material.BOWL),
+                "Лейки и инструменты", NamedTextColor.AQUA,
+                "Леек, серпов, кос, пакселей, удочек и ножниц: " + utilityIds(false).size(),
+                "Нажмите, чтобы открыть каталог"));
+        ItemStack blockIcon = utilityItems.create("awakened_supremium_growth_accelerator");
+        inv.setItem(SLOT_BLOCKS, icon(blockIcon != null ? blockIcon : new ItemStack(Material.COAL_BLOCK),
+                "Блоки", NamedTextColor.GREEN,
+                "Ускорителей роста: " + utilityIds(true).size(),
+                "Нажмите, чтобы открыть каталог"));
 
         player.openInventory(inv);
     }
@@ -155,7 +169,9 @@ public final class MfGui implements Listener {
             case TOOLS -> "Инструменты";
             case ARMOR -> "Броня";
             case COAL_FOOD -> "Уголь и еда";
-            default -> "MysticalFarms";
+            case UTILITIES -> "Лейки и инструменты";
+            case BLOCKS -> "Блоки";
+            case MENU -> "MysticalFarms";
         };
     }
 
@@ -172,6 +188,8 @@ public final class MfGui implements Listener {
             case TOOLS -> ids.addAll(gear.toolIds());
             case ARMOR -> ids.addAll(gear.armorIds());
             case COAL_FOOD -> ids.addAll(agradditions.allIds());
+            case UTILITIES -> ids.addAll(utilityIds(false));
+            case BLOCKS -> ids.addAll(utilityIds(true));
             case ESSENCES -> {
                 ids.addAll(tierItems.ids());
                 for (CropDefinition def : registry.all()) {
@@ -242,6 +260,14 @@ public final class MfGui implements Listener {
                 }
                 continue;
             }
+            if (view == View.UTILITIES || view == View.BLOCKS) {
+                ItemStack stack = utilityItems.create(id);
+                if (stack != null) {
+                    appendHint(stack, id);
+                    inv.setItem(slot, stack);
+                }
+                continue;
+            }
             TierItems.Def tierDef = view == View.ESSENCES ? tierItems.get(id) : null;
             if (tierDef != null) {
                 ItemStack stack = tierItems.create(tierDef, 1);
@@ -277,6 +303,17 @@ public final class MfGui implements Listener {
                     NamedTextColor.YELLOW, "Страница " + (page + 2) + " из " + pages));
         }
         player.openInventory(inv);
+    }
+
+    private List<String> utilityIds(boolean accelerators) {
+        List<String> ids = new ArrayList<>();
+        for (String id : utilityItems.ids()) {
+            boolean accelerator = id.endsWith("_growth_accelerator");
+            if (accelerator == accelerators) {
+                ids.add(id);
+            }
+        }
+        return ids;
     }
 
     private static void appendHint(ItemStack stack, String key) {
@@ -344,6 +381,8 @@ public final class MfGui implements Listener {
                 case SLOT_TOOLS -> later(() -> openCatalog(player, View.TOOLS, 0));
                 case SLOT_ARMOR -> later(() -> openCatalog(player, View.ARMOR, 0));
                 case SLOT_COAL_FOOD -> later(() -> openCatalog(player, View.COAL_FOOD, 0));
+                case SLOT_UTILITIES -> later(() -> openCatalog(player, View.UTILITIES, 0));
+                case SLOT_BLOCKS -> later(() -> openCatalog(player, View.BLOCKS, 0));
                 default -> { }
             }
             return;
@@ -416,6 +455,13 @@ public final class MfGui implements Listener {
             FarmlandDefinition def = farmlandRegistry.get(id);
             if (def != null) {
                 deliver(player, farmlandItem.create(def, 1), def.displayName());
+            }
+            return;
+        }
+        if (holder.view == View.UTILITIES || holder.view == View.BLOCKS) {
+            UtilityItems.Def def = utilityItems.get(id);
+            if (def != null) {
+                deliver(player, utilityItems.create(def.id()), def.displayName());
             }
             return;
         }

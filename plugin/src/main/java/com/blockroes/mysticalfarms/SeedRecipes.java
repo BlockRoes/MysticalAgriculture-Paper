@@ -923,6 +923,32 @@ public final class SeedRecipes implements Listener {
         return space;
     }
 
+    public record GuideRecipe(String id, String kind, List<String> rows, Map<Character, String> keys,
+                              List<String> shapeless, int amount) { }
+
+    /** Уже загруженные рецепты для меню LAFun1. Новых рецептов здесь нет. */
+    public List<GuideRecipe> guideRecipes() {
+        List<GuideRecipe> out = new ArrayList<>();
+        for (Def def : recipes) {
+            Map<Character, String> keySpecs = new LinkedHashMap<>();
+            if (def.keys() != null) {
+                for (Map.Entry<Character, Ing> entry : def.keys().entrySet()) {
+                    keySpecs.put(entry.getKey(), entry.getValue().spec());
+                }
+            }
+            List<String> shapeless = new ArrayList<>();
+            if (def.shapeless() != null) {
+                for (Ing ing : def.shapeless()) {
+                    shapeless.add(ing.spec());
+                }
+            }
+            out.add(new GuideRecipe(def.id(), def.kind().name(),
+                    def.rows() == null ? List.of() : List.copyOf(def.rows()),
+                    keySpecs, shapeless, def.amount()));
+        }
+        return out;
+    }
+
     /** Строки рецептов для журнала: "copper_seeds ← MEM/ESE/MEM M=COPPER_INGOT, ...". */
     public List<String> describe() {
         List<String> out = new ArrayList<>();

@@ -13,7 +13,7 @@
           "type": "model",
           "model": "item/gear/inferium_sword"
         },
-        "item_name": "Инфериевый меч"
+        "item_name": "\u0418\u043d\u0444\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u043c\u0435\u0447"
       },
       {
         "when": "prudentium_sword",
@@ -21,7 +21,7 @@
           "type": "model",
           "model": "item/gear/prudentium_sword"
         },
-        "item_name": "Прудентиевый меч"
+        "item_name": "\u041f\u0440\u0443\u0434\u0435\u043d\u0442\u0438\u0435\u0432\u044b\u0439 \u043c\u0435\u0447"
       },
       {
         "when": "tercium_sword",
@@ -29,7 +29,7 @@
           "type": "model",
           "model": "item/gear/tercium_sword"
         },
-        "item_name": "Терциевый меч"
+        "item_name": "\u0422\u0435\u0440\u0446\u0438\u0435\u0432\u044b\u0439 \u043c\u0435\u0447"
       },
       {
         "when": "imperium_sword",
@@ -37,7 +37,42 @@
           "type": "model",
           "model": "item/gear/imperium_sword"
         },
-        "item_name": "Империевый меч"
+        "item_name": "\u0418\u043c\u043f\u0435\u0440\u0438\u0435\u0432\u044b\u0439 \u043c\u0435\u0447"
+      },
+      {
+        "when": "diamond_scythe",
+        "model": {
+          "type": "model",
+          "model": "item/utility/diamond_scythe"
+        }
+      },
+      {
+        "when": "inferium_scythe",
+        "model": {
+          "type": "model",
+          "model": "item/utility/inferium_scythe"
+        }
+      },
+      {
+        "when": "prudentium_scythe",
+        "model": {
+          "type": "model",
+          "model": "item/utility/prudentium_scythe"
+        }
+      },
+      {
+        "when": "tercium_scythe",
+        "model": {
+          "type": "model",
+          "model": "item/utility/tercium_scythe"
+        }
+      },
+      {
+        "when": "imperium_scythe",
+        "model": {
+          "type": "model",
+          "model": "item/utility/imperium_scythe"
+        }
       }
     ]
   }

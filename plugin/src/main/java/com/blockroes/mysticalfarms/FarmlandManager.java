@@ -26,8 +26,9 @@ import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.scheduler.BukkitTask;
 
 /**
- * Хранит установленные кастомные пашни, управляет их сущностями (ItemDisplay + Interaction)
+ * Хранит установленные кастомные пашни, управляет их ItemDisplay
  * и сохраняет всё в farmlands.yml (при изменении и при выключении плагина).
+ * Устаревшие Interaction-хитбоксы снимаются при обновлении сущностей.
  */
 public final class FarmlandManager {
 

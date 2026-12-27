@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "select",
+    "property": "custom_model_data",
+    "fallback": {
+      "type": "model",
+      "model": "item/fishing_rod"
+    },
+    "cases": [
+      {
+        "when": "inferium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/inferium_fishing_rod"
+        }
+      },
+      {
+        "when": "prudentium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/prudentium_fishing_rod"
+        }
+      },
+      {
+        "when": "tercium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/tercium_fishing_rod"
+        }
+      },
+      {
+        "when": "imperium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/imperium_fishing_rod"
+        }
+      },
+      {
+        "when": "supremium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/supremium_fishing_rod"
+        }
+      },
+      {
+        "when": "awakened_supremium_fishing_rod",
+        "model": {
+          "type": "model",
+          "model": "item/utility/awakened_supremium_fishing_rod"
+        }
+      }
+    ]
+  }
+}

@@ -109,6 +109,7 @@ public final class FarmListener implements Listener {
         }
         String seedCrop = seedItem.cropId(item);
         if (seedCrop == null) {
+            inspectFarmland(e, clicked);
             return;
         }
         // Семя MysticalFarms: никогда не даём посадить обычную пшеницу
@@ -283,6 +284,31 @@ public final class FarmListener implements Listener {
         }
     }
 
+    /**
+     * ПКМ по самому блоку кастомной пашни без семени/эссенции/предмета пашни:
+     * показать модификаторы. Посадка и улучшение обрабатываются выше.
+     * Блоки в руке не перехватываем — их можно ставить на грядку как обычно.
+     */
+    private void inspectFarmland(PlayerInteractEvent e, Block clicked) {
+        if (e.getHand() != EquipmentSlot.HAND) {
+            return;
+        }
+        FarmlandBlock soilBlock = farmlands.get(clicked);
+        if (soilBlock == null) {
+            return;
+        }
+        ItemStack item = e.getItem();
+        if (item != null && item.getType().isBlock()) {
+            return;
+        }
+        e.setCancelled(true);
+        Player player = e.getPlayer();
+        if (player.getGameMode() == GameMode.SPECTATOR) {
+            return;
+        }
+        useFarmland(player, soilBlock);
+    }
+
     /** ПКМ по хитбоксу кастомной пашни: семя в руке — посадить, иначе показать модификаторы пашни. */
     private void useFarmland(Player player, FarmlandBlock soilBlock) {
         Block ground = soilBlock.block();
@@ -327,12 +353,10 @@ public final class FarmListener implements Listener {
         }
         FarmlandBlock soilBlock = farmlands.getByEntity(hitbox);
         if (soilBlock != null) {
+            // Старый хитбокс ещё не снят: гасим удар, но не ломаем пашню мгновенно.
+            // После ensureEntities хитбокса нет, и блок добывается с обычной твёрдостью.
             e.setCancelled(true);
-            if (e.getDamager() instanceof Player player
-                    && player.getGameMode() != GameMode.SPECTATOR
-                    && player.getGameMode() != GameMode.ADVENTURE) {
-                breakFarmland(soilBlock, player);
-            }
+            farmlands.ensureEntities(soilBlock, true);
             return;
         }
         FarmBlock farm = manager.getByEntity(hitbox);
@@ -364,23 +388,6 @@ public final class FarmListener implements Listener {
             manager.dropSeed(def, drop);
         }
         at.getWorld().playSound(at, Sound.BLOCK_CROP_BREAK, 1f, 1f);
-    }
-
-    /** Ломает кастомную пашню (через хитбокс): ферма над ней гибнет, выпадает предмет пашни. */
-    private void breakFarmland(FarmlandBlock soilBlock, Player player) {
-        Block ground = soilBlock.block();
-        Location at = soilBlock.center();
-        if (ground == null || at == null) {
-            return;
-        }
-        FarmlandDefinition def = farmlands.definition(soilBlock);
-        dropFarmAbove(ground);
-        farmlands.remove(soilBlock);
-        ground.setType(Material.AIR, false);
-        if (player.getGameMode() != GameMode.CREATIVE) {
-            at.getWorld().dropItemNaturally(at.clone().add(0, 0.5, 0), farmlandItem.create(def, 1));
-        }
-        at.getWorld().playSound(at, Sound.BLOCK_ROOTED_DIRT_BREAK, 1f, 1f);
     }
 
     /** Убирает ферму над грядкой ground: зрелая отдаёт эссенцию, незрелая — семя. */

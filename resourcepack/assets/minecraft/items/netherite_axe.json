@@ -13,7 +13,21 @@
           "type": "model",
           "model": "item/gear/supremium_axe"
         },
-        "item_name": "Супремиевый топор"
+        "item_name": "\u0421\u0443\u043f\u0440\u0435\u043c\u0438\u0435\u0432\u044b\u0439 \u0442\u043e\u043f\u043e\u0440"
+      },
+      {
+        "when": "supremium_paxel",
+        "model": {
+          "type": "model",
+          "model": "item/utility/supremium_paxel"
+        }
+      },
+      {
+        "when": "awakened_supremium_paxel",
+        "model": {
+          "type": "model",
+          "model": "item/utility/awakened_supremium_paxel"
+        }
       }
     ]
   }

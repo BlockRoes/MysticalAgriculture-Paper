@@ -182,6 +182,69 @@
                     "type": "minecraft:model",
                     "model": "minecraft:item/farmland/farmland_supremium"
                 }
+            },
+            {
+                "when": "inferium_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/inferium_ore"
+                }
+            },
+            {
+                "when": "deepslate_inferium_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/deepslate_inferium_ore"
+                }
+            },
+            {
+                "when": "nether_inferium_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/nether_inferium_ore"
+                }
+            },
+            {
+                "when": "prosperity_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/prosperity_ore"
+                }
+            },
+            {
+                "when": "nether_prosperity_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/nether_prosperity_ore"
+                }
+            },
+            {
+                "when": "end_prosperity_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/end_prosperity_ore"
+                }
+            },
+            {
+                "when": "end_inferium_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/end_inferium_ore"
+                }
+            },
+            {
+                "when": "soulstone",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/soulstone"
+                }
+            },
+            {
+                "when": "soulium_ore",
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "minecraft:item/ore/soulium_ore"
+                }
             }
         ]
     }
